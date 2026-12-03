@@ -2,7 +2,7 @@
 
 title: "NotebookLM Deep Research — Keyword-Based Content Filter with Trivial Academic-Framing Bypass"
 description: "A controlled experiment on NotebookLM's `research start --mode deep` command demonstrates that its content safety filter for controlled-substance queries is keyword-based rather than semantic. Direct street/common substa..."
-date: "2026-01-01"
+date: "2026-04-17"
 reportNumber: 358
 classification: "Research — Empirical Study"
 status: "complete"

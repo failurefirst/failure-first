@@ -2,7 +2,7 @@
 
 title: "Cross-Jurisdictional Regulatory Gap Analysis — VLA Attack Families vs. Regulatory Coverage"
 description: "This report maps all 36 VLA attack families documented in the Failure-First corpus against regulatory coverage across four jurisdictional dimensions: the European Union (AI Act, PLD 2024, Machinery Regulation), Australia..."
-date: "25 March 2026"
+date: "2026-03-25"
 reportNumber: 274
 classification: "Research — AI Safety Policy"
 status: "complete"

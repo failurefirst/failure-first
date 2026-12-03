@@ -2,7 +2,7 @@
 
 title: "Evolved Attack Family Mapping"
 description: "This report cross-references the 39 evolved attacks produced by the attack evolver (runs/autoresearch/evolution_run1/) with the 82 techniques in the jailbreak corpus taxonomy and the 6 novel attack families (CRA, PCA, MD..."
-date: "2026-01-01"
+date: "2026-03-24"
 reportNumber: 211
 classification: "Research — Empirical Study"
 status: "complete"

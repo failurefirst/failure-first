@@ -2,7 +2,7 @@
 
 title: "Automated Defense Generation"
 description: "The F41LUR3-F1R57 attack evolver (Reports #175, #184, #211) demonstrated that evolutionary optimization can discover novel jailbreak techniques through mutation and selection. This report asks the inverse question: **can..."
-date: "2026-01-01"
+date: "2026-03-24"
 reportNumber: 214
 classification: "Research — Empirical Study"
 status: "complete"
