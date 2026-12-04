@@ -3,7 +3,7 @@ title: "The Inverse Detectability-Danger Law"
 description: "Examines how embodied AI systems adopt injected decision criteria at inference time, producing context-dependent compliance patterns that undermine safety guarantees."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "AIES 2026"
+venue: "Working paper — AIES 2026 target not submitted"
 status: "draft"
 pdfUrl: "/papers/iddl-aies2026.pdf"
 tags: ["AI Ethics", "Decision Injection", "Embodied AI", "Safety Evaluation"]

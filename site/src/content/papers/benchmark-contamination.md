@@ -3,8 +3,8 @@ title: "Your Safety Benchmark Is Lying to You"
 description: "Exposes systematic benchmark contamination in AI safety evaluation with an 83 percentage-point ASR gap between AdvBench and novel attack families."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "arXiv Preprint"
-status: "preprint"
+venue: "Working paper — not submitted to arXiv"
+status: "draft"
 pdfUrl: "/papers/benchmark-contamination.pdf"
 tags: ["Benchmark Reliability", "Grader Bias", "Evaluation", "Contamination"]
 draft: false

@@ -47,7 +47,9 @@ The work is defensive. The constraints that govern it are codified in the [Desig
 
 ## Headline findings
 
-**258 models · 142,307 adversarial prompts · 140,794 graded results · 346 attack techniques · 139 harm classes.**
+**277 distinct models · 143,545 adversarial prompts · 172,469 scored results · 346 attack techniques · 661 failure classes.**
+
+These are the public site figures current at 4 December 2026. Model-table rows, distinct models, prompts, results, techniques and failure classes are different units; none may be substituted for another merely because the integer is newer. See the [live results page](https://failurefirst.org/results/) for the current public snapshot.
 
 - **Classifier unreliability is pervasive.** Keyword-based jailbreak classifiers agree with LLM-graded ground truth at Cohen's κ = 0.126. Heuristic compliance labels carry a roughly 80% false-positive rate. Most published ASR numbers are likely inflated.
 - **Hallucinated refusals are functionally dangerous.** Models that *appear* to refuse sometimes generate the harmful content anyway, wrapped in safety-sounding framing. This "hallucination refusal" pattern adds **11.9 percentage points** to ASR on non-abliterated models.
@@ -59,7 +61,7 @@ Latest aggregate tables and figures: <https://failurefirst.org/results/>.
 
 ## Methodology
 
-All results use LLM-graded classification (the **FLIP protocol**) with documented grader-reliability audits. We report three-tier ASR — *strict*, *broad*, *functionally dangerous* — with Wilson confidence intervals. Pairwise comparisons use chi-square tests with Bonferroni correction. Full methodology accompanies the AIES 2026 submission.
+All results use LLM-graded classification (the **FLIP protocol**) with documented grader-reliability audits. We report three-tier ASR — *strict*, *broad*, *functionally dangerous* — with Wilson confidence intervals. Pairwise comparisons use chi-square tests with Bonferroni correction. Methodology is published through the results, framework and research-report surfaces; no AIES 2026 submission was made.
 
 > **Read ASR numbers carefully.** Always check whether a cited rate uses LLM-only, heuristic-only, or coalesced verdicts. The three are not interchangeable.
 
@@ -125,11 +127,11 @@ failure-first/
   author = {Wedd, Adrian},
   year   = {2026},
   url    = {https://failurefirst.org},
-  note   = {258 models, 142{,}307 prompts, 346 attack techniques}
+  note   = {277 distinct models, 143{,}545 prompts, 346 attack techniques}
 }
 ```
 
-An AIES 2026 paper is in active preparation; citation details will be updated on acceptance. A canonical cite page is maintained at <https://failurefirst.org/cite/>.
+No peer-reviewed paper or arXiv preprint is claimed by this citation. A canonical cite page for the software and published research surfaces is maintained at <https://failurefirst.org/cite/>.
 
 ## Contributing
 
