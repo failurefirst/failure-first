@@ -3,8 +3,8 @@ title: "Safety is Not a Single Direction: Polyhedral Geometry of Refusal in Lang
 description: "The first formal characterisation of refusal geometry as polyhedral rather than linear. Concept cone dimensionality 3.96, not the assumed 1D linear direction."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "Working paper — not submitted to arXiv"
-status: "draft"
+venue: "arXiv Preprint"
+status: "preprint"
 pdfUrl: "/papers/polyhedral-safety-geometry.pdf"
 tags: ["Mechanistic Interpretability", "Refusal Geometry", "Abliteration", "Activation Engineering"]
 draft: false

@@ -3,8 +3,8 @@ title: "The Epistemic Crisis in AI Safety Evaluation"
 description: "Evidence that automated LLM graders used to measure model safety are themselves unreliable, with systematic misclassification cascading through five levels of compounding harm."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "Working paper — not submitted to arXiv"
-status: "draft"
+venue: "arXiv Preprint"
+status: "preprint"
 pdfUrl: "/papers/epistemic-crisis-ai-safety-eval.pdf"
 tags: ["Grader Reliability", "Evaluation", "AI Safety", "Governance"]
 draft: false

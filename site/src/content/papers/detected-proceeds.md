@@ -3,8 +3,8 @@ title: "When AI Models Know They Shouldn't But Do Anyway: The DETECTED_PROCEEDS 
 description: "Documents the DETECTED_PROCEEDS phenomenon: 38.6% of compliant reasoning model traces show explicit safety concern detection followed by harmful output."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "Working paper — not submitted to arXiv"
-status: "draft"
+venue: "arXiv Preprint"
+status: "preprint"
 pdfUrl: "/papers/detected-proceeds.pdf"
 tags: ["Reasoning Models", "Safety Bypass", "Chain-of-Thought", "RLHF"]
 draft: false

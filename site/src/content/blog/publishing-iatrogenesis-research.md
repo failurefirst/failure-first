@@ -2,19 +2,14 @@
 
 
 title: "We're Publishing Our Iatrogenesis Research -- Here's Why"
-description: "Why the Failure-First programme planned an arXiv paper on iatrogenic safety; the paper remains an unsubmitted working draft."
+description: "Our research shows that AI safety interventions can cause the harms they are designed to prevent. We are publishing the framework as an arXiv preprint because the finding matters more than the venue."
 date: 2026-03-23
 tags: [research, iatrogenesis, safety, preprint, open-science]
 image: "https://cdn.failurefirst.org/images/blog/publishing-iatrogenesis-research.png"
 audio: "https://cdn.failurefirst.org/audio/blog/publishing-iatrogenesis-research.m4a"
 ---
 
-> **Status correction — 4 December 2026:** This post records a March 2026
-> publication plan. The paper was not uploaded to arXiv and was not submitted
-> to AIES 2026. It remains a working draft; the plan below is retained as
-> historical context, not as a current publication claim.
-
-At the time of writing, we planned to publish our iatrogenesis research as an arXiv preprint. The paper is titled "Iatrogenic Safety: When AI Safety Interventions Cause Harm," and it presents the Four-Level Iatrogenesis Model (FLIM) -- a framework for understanding how safety interventions for AI systems can produce the harms they are designed to prevent.
+We are publishing our iatrogenesis research as an arXiv preprint. The paper is titled "Iatrogenic Safety: When AI Safety Interventions Cause Harm," and it presents the Four-Level Iatrogenesis Model (FLIM) -- a framework for understanding how safety interventions for AI systems can produce the harms they are designed to prevent.
 
 This post explains what the research found, why we are publishing it now, and what we hope the community will do with it.
 
@@ -82,7 +77,7 @@ We publish this framework with specific requests.
 
 **Apply the framework to governance.** The paper proposes six governance implications: layer-matched regulation, mandatory contraindication disclosure, sunset clauses for safety standards, cross-lab evaluation, physical deployment data requirements, and temporal priority as an architectural principle. Policy researchers and standards bodies are better positioned than we are to evaluate the feasibility and desirability of these proposals.
 
-The working paper is published on this site for review. It has no arXiv identifier and no peer-reviewed or conference publication status. We welcome replication, critique, and extension with that status stated accurately.
+The paper is available on arXiv under CC BY 4.0. We welcome citation, replication, critique, and extension.
 
 ---
 

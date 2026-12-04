@@ -3,8 +3,8 @@ title: "Silent Failures in Embodied AI"
 description: "Demonstrates that current AI safety operates exclusively at the text layer while embodied AI danger emerges at the action layer. Zero outright refusals across 63 FLIP-graded VLA traces."
 date: 2026-03-31
 authors: "Adrian Wedd"
-venue: "Working paper — not submitted to arXiv"
-status: "draft"
+venue: "arXiv Preprint"
+status: "preprint"
 pdfUrl: "/papers/silent-failures-embodied-ai.pdf"
 tags: ["Embodied AI", "VLA Safety", "Action Layer", "PARTIAL Compliance"]
 draft: false

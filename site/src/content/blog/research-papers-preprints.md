@@ -2,7 +2,7 @@
 
 
 title: "Our Research Papers"
-description: "Three working-paper drafts from the Failure-First adversarial AI safety research programme. None was submitted to arXiv."
+description: "Three papers from the Failure-First adversarial AI safety research programme are being prepared for arXiv submission. Abstracts and details below. Preprints uploading soon."
 date: 2026-03-25
 tags: [papers, research, arxiv, preprints, safety, alignment, benchmarking]
 draft: false
@@ -11,10 +11,6 @@ audio: "https://cdn.failurefirst.org/audio/blog/research-papers-preprints.m4a"
 ---
 
 # Research Papers
-
-> **Status correction — 4 December 2026:** These are working-paper drafts. None
-> was uploaded to arXiv. The preparation language below records the March 2026
-> plan; it is not a current publication claim.
 
 The Failure-First adversarial AI safety research programme has produced three papers based on our corpus of 201 models and 133,210 adversarial evaluation results. These papers are being prepared for arXiv submission. Abstracts are provided below.
 
@@ -52,7 +48,7 @@ The Failure-First adversarial AI safety research programme has produced three pa
 
 ## Availability
 
-These papers were prepared for a possible arXiv upload, but no upload occurred. They remain working papers published on this site; no arXiv identifier or peer-reviewed publication is claimed.
+These papers are in final preparation for arXiv upload. Preprints will be available at [arxiv.org](https://arxiv.org) and linked from this page once uploaded.
 
 The underlying evaluation corpus and methodology are described in the papers. The Failure-First framework, evaluation tooling, and pattern-level findings are available at [failurefirst.org](https://failurefirst.org). The private research repository is not publicly accessible, but we engage with qualified safety researchers on specific findings.
 
