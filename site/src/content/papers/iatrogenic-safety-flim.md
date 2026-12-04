@@ -3,8 +3,8 @@ title: "Iatrogenic Safety: When AI Safety Interventions Cause Harm"
 description: "Introduces the Four-Level Iatrogenesis Model (FLIM) for AI safety, drawing on Ivan Illich's 1976 taxonomy of medical iatrogenesis. Grounded in a 190-model adversarial evaluation corpus (132,416 results) and corroborating independent findings."
 date: 2026-03-15
 authors: "Adrian Wedd"
-venue: "arXiv Preprint"
-status: "preprint"
+venue: "Working paper — not submitted to arXiv"
+status: "draft"
 tags: ["Iatrogenesis", "AI Safety", "FLIM", "Therapeutic Index", "Governance"]
 draft: false
 ---
