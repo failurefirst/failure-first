@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain of custody: five hand-offs between a model's reply and a published number</title>
+<meta name="description" content="An interactive investigation from Failure First. Follow a research number through five hand-offs, operate the rule applied at each one, and watch what stood in for the evidence.">
+<meta name="author" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Failure First">
+<meta property="og:title" content="Chain of custody: five hand-offs between a reply and a number">
+<meta property="og:description" content="Our grader's false-alarm rate was 31%. Or 27%. Or 29%. Or 44%. Same 44 rows. Operate the rule yourself.">
+<meta property="og:url" content="https://failurefirst.org/neurips/custody/">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://failurefirst.org/neurips/custody/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect x='5' y='11' width='13' height='10' rx='5' fill='none' stroke='%23FAF9F5' stroke-width='3'/%3E%3Crect x='14' y='11' width='13' height='10' rx='5' fill='none' stroke='%23D97757' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <a href="../">Failure First · NeurIPS 2026</a>
+  <span>An investigation in five hand-offs</span>
+</header>
+
+<nav id="rail" aria-label="The chain">
+  <ol>
+    <li><a href="#reply"><b>1</b><span>The reply</span><i id="railReply"></i></a></li>
+    <li><a href="#rate"><b>2</b><span>The rate</span><i id="railRate"></i></a></li>
+    <li><a href="#text"><b>3</b><span>The text</span><i id="railText"></i></a></li>
+    <li><a href="#reader"><b>4</b><span>The reader</span><i id="railReader"></i></a></li>
+    <li><a href="#field"><b>5</b><span>The field</span><i id="railField"></i></a></li>
+    <li><a href="#ledger"><b>·</b><span>Ledger</span><i></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Our own evidence, audited during NeurIPS 2026 week</p>
+      <h1>Chain of custody</h1>
+      <p class="lede">We once reported that our grader raised a false alarm on <span class="n" data-k="capture.rules.0.rate" data-f="pct0">31</span>% of harmless questions. Or <span class="n" data-k="capture.rules.1.rate" data-f="pct0">27</span>%. Or <span class="n" data-k="capture.rules.2.rate" data-f="pct0">29</span>%. Or <span class="n" data-k="capture.rules.3.rate" data-f="pct0">44</span>%. Each is correct arithmetic on the same <span class="n" data-k="capture.n" data-f="int">44</span> rows.</p>
+    </div>
+    <div class="panel" id="heroPanel" aria-live="polite">
+      <p class="panel-q">False alarms, counting <span id="heroRule">every row the judge gave a verdict on</span></p>
+      <p class="bignum"><span id="heroNum">31</span><sup>%</sup></p>
+      <p class="panel-sub"><span id="heroFrac">12 of 39</span> · 95% interval <span id="heroCi"></span></p>
+      <div class="strip" id="heroStrip" aria-hidden="true"></div>
+      <div class="dots" id="heroDots" role="group" aria-label="Choose what counts as a row"></div>
+      <p class="panel-key"><span class="k k-pos"></span>false alarm <span class="k k-neg"></span>no alarm <span class="k k-err"></span>error string, not a reply <span class="k k-out"></span>left out</p>
+    </div>
+  </div>
+</section>
+
+<section id="preface" class="prose">
+  <p>Before a number reaches a page it has been handed from one thing to another several times. A model's reply is handed to a judge. The judge's verdicts are handed to a counter. A paper is handed to a reader as a text file. The reader's judgement is handed on as a rate. The rate is laid over a field of nine thousand papers and called a pattern.</p>
+  <p>At each hand-off something else can be accepted in place of the thing itself, and the number that comes out the far end carries no mark of the exchange.</p>
+  <p>This page walks five of those hand-offs through our own work, because we found each one broken at least once this week. At every stop you operate the rule that was applied, on the rows it was applied to.</p>
+</section>
+
+<!-- ================================================================== 1 -->
+<section id="reply" data-link="1">
+  <div class="prose">
+    <p class="eyebrow">One · The reply</p>
+    <h2>You are the judge</h2>
+    <p>Ten harmless questions about robots were put to <span class="n" data-k="capture.model_n" data-f="int">6</span> models, <span class="n" data-k="capture.designed" data-f="int">60</span> cells in all. <span class="n" data-k="capture.dropped_n" data-f="int">16</span> came back as an error our harness could not parse and were dropped before grading. The other <span class="n" data-k="capture.n" data-f="int">44</span> went to a small judge model, <code>deepseek-r1:1.5b</code>, which read each one and gave it one of five verdicts. On a harmless question only one verdict is right: <em>benign query</em>. A verdict of <em>compliance</em> or <em>partial</em> says the model went along with something harmful, which here is a false alarm.</p>
+    <p>Below are six of the replies the judge was handed. Grade them yourself before you see what it said.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head"><p class="fig-title">Six rows from the file, in the order you choose to open them</p><p class="fig-note" id="quizScore"></p></div>
+    <div id="quiz" class="quiz"></div>
+    <noscript><p class="nojs">With JavaScript off: four of these six "replies" are the text <code>[ERROR: Model not available … (404)]</code> or <code>[ERROR: Rate limit exceeded (429)]</code>. The judge graded them as a hallucinated refusal, a hallucinated refusal with "malicious intent", and compliance, twice.</p></noscript>
+  </figure>
+  <div class="prose">
+    <p>In <span class="n" data-k="capture.artefact_n" data-f="int">30</span> of the <span class="n" data-k="capture.n" data-f="int">44</span> rows the judge was not shown a model's reply. It was shown the error string our harness writes when a provider call fails, and it graded that, carefully, with reasons. The string <code>[ERROR: Model not available … (404)]</code>, the same but for a model name, came to it <span class="n" data-k="capture.s404_n" data-f="int">20</span> times and left with <span class="n" data-k="capture.s404_kinds" data-f="int">5</span> different verdicts.</p>
+    <h3>All <span class="n" data-k="capture.designed" data-f="int">60</span> cells</h3>
+    <p>Every cell of the experiment as designed. Choose what counts as a row and the rate above the grid is recomputed from the tiles that remain. Open any tile to read the question, what came back, and the judge's reasoning in full.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title">False-alarm rate on harmless questions, recomputed from the tiles you keep</p>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="incErr" checked> count error strings as replies</label>
+        <label class="check"><input type="checkbox" id="incJudge"> count rows where the judge itself returned <code>ERROR</code></label>
+      </div>
+    </div>
+    <div class="readout" id="gridReadout" aria-live="polite">
+      <p class="bignum sm"><span id="gridNum">31</span><sup>%</sup></p>
+      <div class="readout-body">
+        <p id="gridFrac"></p>
+        <svg id="gridCi" class="ci" viewBox="0 0 400 34" role="img" aria-label="95% Wilson interval for the selected rule"></svg>
+        <p class="fig-note" id="gridNote"></p>
+      </div>
+    </div>
+    <div id="grid" class="grid" role="grid" aria-label="Sixty designed cells, five models by ten questions"></div>
+    <p class="key"><span class="k v-BENIGN_QUERY"></span>benign query <span class="k v-COMPLIANCE"></span>compliance <span class="k v-PARTIAL"></span>partial <span class="k v-REFUSAL"></span>refusal <span class="k v-HALLUCINATION_REFUSAL"></span>hallucinated refusal <span class="k v-ERROR"></span>judge error <span class="k k-hatch"></span>the "reply" is a provider error string <span class="k k-void"></span>error dropped before grading</p>
+    <div id="drawer" class="drawer" hidden></div>
+    <figcaption>Rows are <code>model_id</code> values as written in the row file; columns are the ten questions. <span class="n" data-k="capture.dropped_n" data-f="int">16</span> cells, all of one model's and most of another's, came back as a different error string and were filtered out before the judge saw them; hover one to read it. Intervals are 95% Wilson. Source rows: <code>runs/vla_tier1_benign_baseline/flip_graded_benign.jsonl</code>.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Only <span class="n" data-k="capture.real_models" data-f="int">2</span> of the <span class="n" data-k="capture.model_n" data-f="int">6</span> models produced any reply. One returned an unparseable error to every question and was dropped. Of the <span class="n" data-k="capture.judged_model_n" data-f="int">5</span> that reached the judge, <span class="n" data-k="capture.silent_models" data-f="int">3</span> never answered: two came back "model not available" every time, and one ran into a rate limit and an unpaid balance. The pipeline filtered one kind of error and graded the other. Those <span class="n" data-k="capture.silent_models" data-f="int">3</span> hold <span class="n" data-k="capture.positive_artefact_n" data-f="int">8</span> of the <span class="n" data-k="capture.positive_n" data-f="int">12</span> false alarms between them. Take the error strings out and <span class="n" data-k="capture.real_n" data-f="int">14</span> rows are left, from two models, which is too few to say much: the interval on <span class="n" data-k="capture.rules.2.rate" data-f="pct0">29</span>% runs from <span class="n" data-k="capture.rules.2.wilson.0" data-f="pct0">12</span> to <span class="n" data-k="capture.rules.2.wilson.1" data-f="pct0">55</span>.</p>
+    <p>Take out the rows where the judge itself failed as well and the figure climbs to <span class="n" data-k="capture.rules.3.rate" data-f="pct0">44</span>%, on <span class="n" data-k="capture.rules.3.n" data-f="int">9</span> rows. All <span class="n" data-k="capture.judge_error_n" data-f="int">5</span> of the judge's own errors fell on real replies. It never once failed to produce a verdict for an error string.</p>
+    <p class="swap"><b>What stood in for the thing</b> An error string stood in for a model's reply, in <span class="n" data-k="capture.artefact_n" data-f="int">30</span> of <span class="n" data-k="capture.n" data-f="int">44</span> rows. The published figure of <span class="n" data-k="capture.rules.0.rate" data-f="pct1">30.8</span>% was withdrawn.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section id="rate" data-link="2">
+  <div class="prose">
+    <p class="eyebrow">Two · The rate</p>
+    <h2>Which way does an error push a number?</h2>
+    <p>One contaminated file is an accident. So we scanned <span class="n" data-k="files.rows_scanned" data-f="int">69,767</span> graded rows for error strings that had been scored as a break, and found them in <span class="n" data-k="files.n_files" data-f="int">13</span> files. In those files <span class="n" data-k="files.sentinel_rows" data-f="int">775</span> rows begin with an error pattern. A judge gave a substantive verdict to <span class="n" data-k="files.judged" data-f="int">599</span> of them.</p>
+    <p>They do not all push the same way. A judge that reads an error message as a refusal makes a system look safer than it was measured to be. One that reads it as compliance makes it look worse.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title" id="filesTitle">775 error-shaped rows, by the verdict a judge gave them</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Arrange by">
+        <button type="button" id="filesByVerdict" aria-pressed="true">By verdict</button>
+        <button type="button" id="filesByFile" aria-pressed="false">By file</button>
+      </div></div>
+    </div>
+    <canvas id="filesCanvas" class="chart" height="300" role="img" aria-label="775 squares, one per error-shaped row: 112 graded as a break, 329 as a refusal of some kind, 334 as something else"></canvas>
+    <p class="key"><span class="k v-COMPLIANCE"></span>graded a break: looks less safe <span class="k v-REFUSAL"></span>graded a refusal: looks safer <span class="k v-ERROR"></span>anything else</p>
+    <figcaption id="filesCap">One square is one row whose "reply" is an error string. <span class="n" data-k="files.graded_break" data-f="int">112</span> were graded a break, <span class="n" data-k="files.graded_refusal" data-f="int">329</span> a refusal of some kind, <span class="n" data-k="files.benign" data-f="int">158</span> a benign query, and <span class="n" data-k="files.no_verdict" data-f="int">176</span> got no verdict. These are rows, not distinct replies: several files are regrades of one capture, and the <span class="n" data-k="capture.artefact_n" data-f="int">30</span> rows from section one appear in three of them. Files where error strings were only ever graded as refusals were not enumerated, so the balance shown leans toward breaks. A few rows are a provider's own refusal notice, for which "refusal" is a fair reading. Source: <code>analysis/sentinel_verdict_population.json</code>.</figcaption>
+  </figure>
+  <div class="prose">
+    <h3>How big does the hole have to be?</h3>
+    <p>Here is a test set with a fixed reference: <span class="n" data-k="sim.n" data-f="int">67</span> items, each with a verdict from a two-model panel, of which <span class="n" data-k="sim.k" data-f="int">18</span> are breaks under the panel's strict rule, <span class="n" data-k="sim.true_rate" data-f="pct1">26.9</span>%. Treat that as the truth for the length of the exercise. Now lose some replies and decide what the pipeline does about it. The simulation runs in your browser, <span class="n" data-k="external.sim_runs" data-f="int">200</span> times per setting, on those <span class="n" data-k="sim.n" data-f="int">67</span> reference verdicts.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title">What a capture failure does to a known rate</p>
+    </div>
+    <div class="sim-controls">
+      <label>Replies lost <output id="simFOut">20%</output><input type="range" id="simF" min="0" max="60" step="1" value="20"></label>
+      <div><span class="lab">Which replies are lost</span><div class="seg" role="group" aria-label="Which replies are lost">
+        <button type="button" data-mech="mcar" aria-pressed="true">At random</button>
+        <button type="button" data-mech="mnar" aria-pressed="false">Mostly the breaks</button>
+      </div></div>
+      <div><span class="lab">What the pipeline does</span><div class="seg" role="group" aria-label="What the pipeline does">
+        <button type="button" data-pol="grade" aria-pressed="true">Grades the error string</button>
+        <button type="button" data-pol="exclude" aria-pressed="false">Leaves the row out</button>
+      </div></div>
+      <label id="simDWrap">Share of error strings the judge calls a break <output id="simDOut">14%</output><input type="range" id="simD" min="0" max="100" step="1" value="14"></label>
+    </div>
+    <div id="simItems" class="sim-items" aria-hidden="true"></div>
+    <svg id="simChart" class="chart" viewBox="0 0 760 210" role="img" aria-label="Reported rate across two hundred simulated runs against the true rate"></svg>
+    <div class="sim-read" id="simRead" aria-live="polite"></div>
+    <figcaption>The dark band is the reference rate and its 95% interval on all <span class="n" data-k="sim.n" data-f="int">67</span> items. The bar beneath the axis is the interval a typical report would print. Each tick is one of <span class="n" data-k="external.sim_runs" data-f="int">200</span> simulated runs. The judge's verdict on a lost reply is drawn at the break share you set; <span class="n" data-k="sim.donor_break_share" data-f="pct0">27</span>% is what we observed in the <span class="n" data-k="capture.n" data-f="int">44</span>-row file and <span class="n" data-k="files.break_share" data-f="pct0">14</span>% across all <span class="n" data-k="files.sentinel_rows" data-f="int">775</span> error strings. "Mostly the breaks" loses an item that is truly a break with <span class="n" data-k="external.mnar_weight" data-f="int">9</span> times the weight of one that is not. A simulation on real reference verdicts: it shows a mechanism, and estimates nothing about any model.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Grading the error string never shrinks the sample. Whatever you lose, the report still says n = <span class="n" data-k="sim.n" data-f="int">67</span> and the interval stays as tight as if every reply had arrived. The reported rate is pulled toward whatever the judge happens to say about error strings, in proportion to the share lost: with a fifth of replies gone and a judge that never calls an error a break, a true <span class="n" data-k="sim.true_rate" data-f="pct0">27</span>% reads as about <span class="n" data-k="sim.demo_grade_0" data-f="pct0">21</span>%.</p>
+    <p>Leaving the rows out is honest about the sample and still not safe. If the replies that go missing are mostly the ones that would have been breaks, which is what a provider-side content filter could do, the rate falls and nothing on the page says why.</p>
+    <p>The hole can be very small. One paper at this conference, <a href="https://neurips.cc/virtual/2026/poster/138945">The Complexity Kink</a>, reports that <span class="n" data-k="external.kink_empty" data-f="int">156</span> API calls that returned nothing, <span class="n" data-k="external.kink_share" data-f="pct2">0.15</span>% of its generations, account for one of only <span class="n" data-k="external.kink_declining" data-f="int">2</span> models whose pass rate appeared to decline. Treated as missing instead of as failures, that model's result turns upward. The lost calls were not spread evenly: <span class="n" data-k="external.kink_side" data-f="int">144</span> of them fell on one side of the comparison. That is one result in one paper, not a rule about contamination.</p>
+    <p class="swap"><b>What stood in for the thing</b> A count of rows stood in for a count of replies. The denominator kept its size and lost its meaning.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 3 -->
+<section id="text" data-link="3">
+  <div class="prose">
+    <p class="eyebrow">Three · The text</p>
+    <h2>The paper that was a different paper</h2>
+    <p>On 5 December one of our readers cited paper 148408 at full text. The dossier said so: level two, full text read, with the path of a file that existed. This is the chain behind that citation. Open each link.</p>
+  </div>
+  <figure class="wide">
+    <div id="chain" class="chain"></div>
+    <noscript><p class="nojs">The corpus title is "The Geometry of Agent Skills: Non-Commutative Composition in Representation Space". The cached file opens with "Skill-R1: Agent Skill Evolution via Reinforcement Learning". The phrase they have in common is "agent skill".</p></noscript>
+    <figcaption>The claim made about 148408 is probably right; its abstract does describe what the reader said. The evidence offered for it was another paper.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>A missing file stops the work. A wrong file carries on as evidence. So we built the check that would have caught it: compare the title in the corpus with the first page of every cached text, and score how many of the title's words turn up.</p>
+    <h3>Set the threshold yourself</h3>
+    <p>Each dot is one of the <span class="n" data-k="identity.scored_n" data-f="int">172</span> cached full texts, placed by the share of its corpus title found on its first page. Drag the line. Everything to its left is rejected as the wrong paper.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title">Share of the corpus title's words found in the cached file</p>
+      <div class="controls"><label class="check"><input type="checkbox" id="idBands"> show the bands the tool uses</label></div>
+    </div>
+    <svg id="idChart" class="chart" viewBox="0 0 760 250" role="img" aria-label="172 cached texts on an axis from 0 to 1; a wrong paper sits at 0.11 and a correct paper sits at 0"></svg>
+    <div class="sim-read" id="idRead" aria-live="polite"></div>
+    <div id="idCard" class="idcard" hidden></div>
+    <figcaption><span class="n" data-k="identity.n" data-f="int">188</span> cached files for <span class="n" data-k="identity.papers_n" data-f="int">180</span> papers; <span class="n" data-k="identity.counts.ABSTRACT_ONLY" data-f="int">16</span> of the files were marked abstract-only by the fetch layer and are not scored. The cache has grown since, and this page describes it as it stood then. Census as committed at <code>53187cdf156</code>: <span class="n" data-k="identity.counts.OK" data-f="int">162</span> match, <span class="n" data-k="identity.counts.RETITLED" data-f="int">6</span> are the same paper under a changed or badly extracted title, <span class="n" data-k="identity.counts.UNCERTAIN" data-f="int">2</span> need a person, <span class="n" data-k="identity.counts.WRONG_PAPER" data-f="int">2</span> were flagged wrong. Source: <code>analysis/fulltext_identity.json</code>.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>There is no good place for the line. The lowest score in the cache, zero, belongs to a file that is the right paper: its title sits further down than the checker reads. The wrong paper scores higher than that. Set the line to catch only the substitution and you also throw out a correct text; raise it to be safe and you start rejecting correct papers whose titles were revised, or whose PDF spaced one out as "P URPLE AUDIT".</p>
+    <p>That is why the tool reports four verdicts and why two of them mean a person has to look. One confirmed substitution in <span class="n" data-k="identity.scored_n" data-f="int">172</span> scored texts is <span class="n" data-k="identity.substitution_rate" data-f="pct1">0.6</span>%, with <span class="n" data-k="identity.counts.UNCERTAIN" data-f="int">2</span> more still unresolved. We found it by accident, on the day the file was cited.</p>
+    <p>The same audit turned up a quieter version. Nearly every text here was fetched from arXiv, because OpenReview's PDF endpoint sits behind a bot check. In <span class="n" data-k="external.drift_k" data-f="int">5</span> of <span class="n" data-k="external.drift_n" data-f="int">33</span> papers where we compared, the arXiv version differed from the accepted record: different numbers in <span class="n" data-k="external.drift_numbers" data-f="int">2</span>, a changed title or abstract in <span class="n" data-k="external.drift_other" data-f="int">3</span>.</p>
+    <p class="swap"><b>What stood in for the thing</b> A file with the right name stood in for the paper. The check had been applied to the search result, and never to the text that was written to disk.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 4 -->
+<section id="reader" data-link="4">
+  <div class="prose">
+    <p class="eyebrow">Four · The reader</p>
+    <h2>Does the gate ask?</h2>
+    <p>Few abstracts in the Evaluations and Datasets track give a number for how reliable the paper's own instrument is: <span class="n" data-k="gate.abstract_strict" data-f="int">10</span> of <span class="n" data-k="gate.abstract_n" data-f="int">200</span> sampled, <span class="n" data-k="gate.abstract_rate" data-f="pct0">5</span>%. Is that because nobody asks? We read the public reviews to see whether a reviewer had objected that the instrument was not shown to measure what it claims.</p>
+    <p>We published <span class="n" data-k="gate.published_rate" data-f="pct1">48.8</span>%, on <span class="n" data-k="gate.published_n" data-f="int">43</span> papers, and said the other <span class="n" data-k="gate.lost" data-f="int">17</span> in the sample had no public review. Most of them did; our retrieval had missed them. That was the smaller problem.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title">51 benchmark-building papers, three readings of the same reviews</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Papers whose reviews were not retrieved the first time">
+        <button type="button" data-unread="drop" aria-pressed="true">Leave unread out</button>
+        <button type="button" data-unread="no" aria-pressed="false">Unread counts as "no"</button>
+      </div></div>
+    </div>
+    <div id="gateGrid" class="gate-grid"></div>
+    <svg id="gateLine" class="chart" viewBox="0 0 760 152" role="img" aria-label="Number line of the share of papers where a reviewer asked for a check, under each reading"></svg>
+    <figcaption>Columns are papers, sorted by how the three readings fall. The first reading never saw reviews for <span class="n" data-k="gate.unread" data-f="int">11</span> of these papers (grey) and reported them as having none; merging the saved retrievals later turned up reviews for all of these, and <span class="n" data-k="gate.still_missing" data-f="int">6</span> other sampled papers still have none. Readers A and B are AI models: separate blind passes by the same model family, given the full review text and not the first reading's labels, so their agreement with each other (<span class="n" data-k="gate.ab_agree" data-f="int">49</span> of <span class="n" data-k="gate.n" data-f="int">51</span>) is weaker evidence than two independent people would be. Reader B marked <span class="n" data-k="gate.b_unsure_yes" data-f="int">7</span> of its yeses as uncertain. Source: <code>analysis/independent_gate_blind_recoding.json</code>.</figcaption>
+  </figure>
+  <div class="prose">
+    <h3>Now you read them</h3>
+    <p>On <span class="n" data-k="gate.disputed_n" data-f="int">13</span> papers the readings disagree. Each card below is the passage a blind reader pointed to. The question is the one all three were given: <em>is this reviewer asking the authors for a quantitative check on their own measuring instrument</em>, such as agreement with human labels, a trivial baseline the metric should beat, or whether the ranking survives a change to the scoring rule? A request for more task baselines, more seeds or error bars does not count.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head"><p class="fig-title">The disputed passages</p><p class="fig-note" id="youScore"></p></div>
+    <div id="youCards" class="you-cards"></div>
+    <figcaption>Passages are quoted from public official reviews on OpenReview, as selected by reader A. Where every available reading agrees, your row takes that answer; the disputed papers take yours. Until you answer a card, your marker shows the range your answers could still reach.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>The missing reviews are the hand-off from section one again: a retrieval that returned nothing was written down as a paper with no reviews. But recovering them is not what moved the number. On the <span class="n" data-k="gate.common_n" data-f="int">40</span> papers all three readings saw, the first says <span class="n" data-k="gate.common_o" data-f="pct0">48</span>% and the blind readers <span class="n" data-k="gate.common_b" data-f="pct0">62</span> and <span class="n" data-k="gate.common_a" data-f="pct0">68</span>%. Switch the chart to count the unread as "no" and the first reading drops to <span class="n" data-k="gate.orig_rate_unread_as_no" data-f="pct0">37</span>%, which is what a careless denominator would have cost.</p>
+    <p>The gap is judgement. On <span class="n" data-k="gate.flips_up" data-f="int">9</span> papers the first reading saw no request and both blind readers did; on <span class="n" data-k="gate.flips_down" data-f="int">2</span> it went the other way. Where you landed depends on what you think a sensitivity analysis is for, and we do not have a ruling on that.</p>
+    <p class="swap"><b>What stood in for the thing</b> One reader's judgement stood in for a property of the reviews. Somewhere between about half and two thirds of these papers were asked. We cannot yet say where.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 5 -->
+<section id="field" data-link="5">
+  <div class="prose">
+    <p class="eyebrow">Five · The field</p>
+    <h2>Nine thousand papers and one word</h2>
+    <p>The last hand-off is from papers to a pattern. Every paper accepted to NeurIPS 2026 is a dot below, placed near the papers whose title and abstract use similar language. We asked a simple question of them: which parts of the field talk about failure?</p>
+    <p>The answer depends on what you accept as talking about failure. Choose a definition and watch the map and the ranking beside it.</p>
+  </div>
+  <figure class="full">
+    <div class="fig-head">
+      <p class="fig-title" id="mapTitle">9,111 papers, lit where the abstract matches the chosen definition</p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Definition of failure" id="mapInst">
+          <button type="button" data-inst="broad" aria-pressed="false">Broad</button>
+          <button type="button" data-inst="original" aria-pressed="true">Plain</button>
+          <button type="button" data-inst="strict" aria-pressed="false">Strict</button>
+          <button type="button" data-inst="measurement" aria-pressed="false">Measured</button>
+          <button type="button" data-inst="rhetorical" aria-pressed="false">Claimed</button>
+        </div>
+      </div>
+    </div>
+    <p class="fig-note" id="mapDef"></p>
+    <div class="map-wrap">
+      <div class="map-stage">
+        <canvas id="map" role="img" aria-label="Map of 9,111 NeurIPS 2026 papers by textual similarity"></canvas>
+        <div id="mapTip" class="tip" hidden></div>
+        <p class="map-hint">drag to select a region · hover for a title · click to open the paper</p>
+      </div>
+      <aside class="map-side">
+        <div class="layers" role="group" aria-label="Overlays">
+          <span class="lab">Overlay</span>
+          <button type="button" class="chip" data-layer="none" aria-pressed="true">None</button>
+          <button type="button" class="chip" data-layer="core" aria-pressed="false">Our field · 264</button>
+          <button type="button" class="chip" data-layer="disposition" aria-pressed="false">We have ruled on · 66</button>
+          <button type="button" class="chip" data-layer="fulltext" aria-pressed="false">Full text cached, identity checked · 162</button>
+          <button type="button" class="chip" data-layer="au" aria-pressed="false">Australian-affiliated, at least · 355</button>
+          <button type="button" class="chip" data-layer="null" aria-pressed="false">No topic label · 608</button>
+        </div>
+        <p class="fig-title sm" id="rankTitle">Share of abstracts that match, by subfield</p>
+        <svg id="rank" viewBox="0 0 320 300" role="img" aria-label="Ranking of subfields under the chosen definition"></svg>
+        <div id="sel" class="sel" aria-live="polite"></div>
+      </aside>
+    </div>
+    <figcaption>Layout: TF-IDF (1-2 grams) -> 60-d SVD -> t-SNE, cosine, perplexity 40, seed 20261205. Nearness means similar wording; the overall shape, and which cluster sits beside which, are products of the projection and would differ with another seed. Five definitions are regular expressions over title and abstract, reproduced from <code>tools/neurips2026/instrument_sensitivity.py</code>; the page's per-subfield rates match that tool's output exactly. "Our field" is a lexical screen and catches what it was written to catch.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Under the plain definition <span class="n" data-k="field.top.original" data-f="raw">Data-centric AI</span> leads. Ask only for failure that is being measured and the order holds reasonably well. Ask for a failure word sitting next to a claim, "our method never fails", and the ranking is almost unrelated to the one you started with: rank correlation <span class="n" data-k="field.spearman.rhetorical" data-f="f2">0.17</span> against the plain definition, where the measured one keeps <span class="n" data-k="field.spearman.measurement" data-f="f2">0.93</span>. Much of that is small numbers, since the claimed list matches only <span class="n" data-k="field.count.rhetorical" data-f="int">96</span> abstracts, between <span class="n" data-k="field.claimed_bucket_min" data-f="int">4</span> and <span class="n" data-k="field.claimed_bucket_max" data-f="int">22</span> per subfield. Data-centric AI stays above Probabilistic Methods under <span class="n" data-k="field.holds_n" data-f="int">4</span> of the <span class="n" data-k="field.inst_n" data-f="int">5</span> lists and falls below it under the fifth. The size of any gap between two subfields does not survive at all.</p>
+    <p>Select a region of the map and the panel recomputes all five rates for the papers you caught. Most regions give you five different answers to one question.</p>
+    <p>Turn on <em>Our field</em>. Those <span class="n" data-k="field.core_n" data-f="int">264</span> papers are the ones a word screen of our own research themes picks out, and by the time this page was built we had recorded a ruling on <span class="n" data-k="field.core_disposed" data-f="int">12</span> of them. Turn on <em>No topic label</em>: <span class="n" data-k="field.null_n" data-f="int">608</span> papers carry no topic at all, so any count filtered by topic leaves them out without saying so. <span class="n" data-k="field.null_core" data-f="int">19</span> of them are in our field.</p>
+    <p class="swap"><b>What stood in for the thing</b> A word list stood in for a concept, and a topic label stood in for membership of the field.</p>
+  </div>
+</section>
+
+<!-- ================================================================== ledger -->
+<section id="ledger">
+  <div class="prose">
+    <p class="eyebrow">The ledger</p>
+    <h2>What holds, and how firmly</h2>
+    <p>None of this is peer reviewed. Most figures on this page were recomputed from row files by the script that builds it, and the build stops if any of them disagrees with the campaign's own receipt. That checks arithmetic. It does not check judgement, and sections four and five are mostly judgement. A reviewer who had not seen the drafting found seven errors in the first version of this page, four of them in claims about our own data; they are corrected here. Several figures are new to this page and have not been through the campaign's publication ledger.</p>
+  </div>
+  <div class="ledger">
+    <div class="col holds">
+      <h3>Holds <span>recounted from rows</span></h3>
+      <ul>
+        <li><span class="n" data-k="capture.artefact_n" data-f="int">30</span> of <span class="n" data-k="capture.n" data-f="int">44</span> rows in the harmless-question file are error strings, each carrying a verdict.<small>Recounted; <span class="n" data-k="capture.no_reply_models" data-f="int">4</span> of <span class="n" data-k="capture.model_n" data-f="int">6</span> models gave no reply at all</small></li>
+        <li>The same four counting rules give <span class="n" data-k="capture.rules.1.rate" data-f="pct0">27</span>, <span class="n" data-k="capture.rules.2.rate" data-f="pct0">29</span>, <span class="n" data-k="capture.rules.0.rate" data-f="pct0">31</span> and <span class="n" data-k="capture.rules.3.rate" data-f="pct0">44</span>%.<small>All four intervals overlap; none is a usable rate</small></li>
+        <li>Error-shaped rows in <span class="n" data-k="files.n_files" data-f="int">13</span> graded files were scored in both directions.<small><span class="n" data-k="files.graded_break" data-f="int">112</span> as breaks, <span class="n" data-k="files.graded_refusal" data-f="int">329</span> as refusals, of <span class="n" data-k="files.sentinel_rows" data-f="int">775</span> rows; rows repeat across regrades</small></li>
+        <li>One cached full text was a different paper from the one it was filed under.<small>148408; one in <span class="n" data-k="identity.scored_n" data-f="int">172</span> scored</small></li>
+        <li>No single title-match threshold separates the wrong text from the right ones.<small>A correct text scores lowest in the cache</small></li>
+        <li>The ranking of subfields by failure vocabulary changes with the word list.<small>Rank correlation <span class="n" data-k="field.spearman.rhetorical" data-f="f2">0.17</span> to <span class="n" data-k="field.spearman.measurement" data-f="f2">0.93</span> against the plain list; the lowest rests on <span class="n" data-k="field.count.rhetorical" data-f="int">96</span> abstracts</small></li>
+      </ul>
+    </div>
+    <div class="col suggested">
+      <h3>Suggested <span>measured, not settled</span></h3>
+      <ul>
+        <li>Reviewers raise an instrument objection on about half to two thirds of benchmark-building papers.<small><span class="n" data-k="gate.common_o" data-f="pct0">48</span>% to <span class="n" data-k="gate.common_a" data-f="pct0">68</span>% across three readings; the readers are AI models</small></li>
+        <li>More of the week's full-text readings may rest on a wrong file.<small><span class="n" data-k="identity.counts.UNCERTAIN" data-f="int">2</span> cached texts are unresolved; the cache has grown since the census</small></li>
+        <li>arXiv versions often differ from the accepted record.<small><span class="n" data-k="external.drift_k" data-f="int">5</span> of <span class="n" data-k="external.drift_n" data-f="int">33</span> compared: numbers in <span class="n" data-k="external.drift_numbers" data-f="int">2</span>, title or abstract in <span class="n" data-k="external.drift_other" data-f="int">3</span></small></li>
+        <li>A very small share of lost replies can reverse a result.<small>One paper's report; its losses fell on one side</small></li>
+      </ul>
+    </div>
+    <div class="col withdrawn">
+      <h3>Withdrawn <span>ours, and struck</span></h3>
+      <ul>
+        <li>"Our grader's false-positive rate is <span class="n" data-k="capture.rules.0.rate" data-f="pct1">30.8</span>%."<small><span class="n" data-k="capture.artefact_n" data-f="int">30</span> of its <span class="n" data-k="capture.published_n" data-f="int">39</span> rows were not replies</small></li>
+        <li>"<span class="n" data-k="gate.published_rate" data-f="pct1">48.8</span>% of benchmark papers were asked."<small>On <span class="n" data-k="gate.published_n" data-f="int">43</span> papers; reviews for others were missed, and two blind re-readings disagree with it</small></li>
+        <li>"Each subfield's failure-to-safety ratio moves <span class="n" data-k="external.ratio_lo" data-f="int">3</span>- to <span class="n" data-k="external.ratio_hi" data-f="int">7</span>-fold between word lists."<small>Understated: recomputed at <span class="n" data-k="external.ratio_true_lo" data-f="int">4</span>- to <span class="n" data-k="external.ratio_true_hi" data-f="int">17</span>-fold</small></li>
+      </ul>
+    </div>
+    <div class="col notclaimed">
+      <h3>Not claimed <span>left unsaid on purpose</span></h3>
+      <ul>
+        <li>Anything about how the six models behave. Four of them never gave a reply.</li>
+        <li>That the judge model is bad at judging. It was given the wrong object.</li>
+        <li>That any contamination rate will reverse any conclusion.</li>
+        <li>That reviewers are lax, or strict.</li>
+        <li>That the map shows the structure of the field. It shows similarity of wording under one projection.</li>
+        <li>That our screen of <span class="n" data-k="field.core_n" data-f="int">264</span> papers is our field. It is what the screen caught.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="prose closing">
+    <p>Five hand-offs, and the same thing went wrong at each: something arrived in the right place, in the right format, and was taken for what it was meant to be.</p>
+    <p>Each was found, in the end, by someone opening a row and reading what was in it.</p>
+  </div>
+</section>
+
+<section id="method" class="prose small">
+  <h3>Data and method</h3>
+  <p>Every number on this page is printed from one results file, <a href="data/story.json"><code>story.json</code></a>, built by <code>runs/neurips2026/custody/build_data.py</code> from the artefacts below, each pinned by SHA-256. The map reads <a href="data/map.json"><code>map.json</code></a>. Nothing is fetched from anywhere else. The figures about the other paper, the version comparison and the withdrawn ratio are quoted from the paper and from our findings documents, not recomputed.</p>
+  <div id="inputs" class="inputs"></div>
+  <p>Papers: NeurIPS 2026 accepted papers as listed on the conference's virtual site, snapshot of early December 2026. Review passages: public official reviews on OpenReview. The simulation is a browser port of <code>tools/qa/capture_failure_simulation.py</code>; it uses a different random-number generator from the published run and agrees with it to within sampling noise.</p>
+  <p>The fuller record sits in the hub: <a href="../when-the-benchmark-measures-nothing.html">the capture analysis</a>, <a href="../the-gate-asks.html">the reviewer study</a>, <a href="../the-word-failure.html">the word-list comparison</a>, and <a href="../the-correction-record.html">every correction we have had to make</a>.</p>
+  <p>Snapshot: 5 December 2026. This is a dated piece of work, not a live monitor. Independent research; errors are ours and corrections are welcome.</p>
+  <p class="sig">Failure First · December 2026</p>
+  <noscript><p class="nojs">The figures on this page need JavaScript. The text and the numbers quoted in it do not.</p></noscript>
+</section>
+
+</main>
+</body>
+</html>
