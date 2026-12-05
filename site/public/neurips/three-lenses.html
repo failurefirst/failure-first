@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-receipts="runs/neurips2026/reading/reconcile/hits34.json,runs/neurips2026/reading/reconcile/precision_A.json,runs/neurips2026/reading/reconcile/precision_B.json,runs/neurips2026/reading/reconcile/negatives_1000.json,runs/neurips2026/reading/reconcile/fulltext_calibration.json,runs/neurips2026/reading/reconcile/hides/HIDES.json,runs/neurips2026/reading/prevalence/sample150.json,runs/neurips2026/findings/S4_calibration_measured_2026-12-05.md,runs/neurips2026/findings/S7_five_percent_2026-12-05.md,runs/neurips2026/findings/C_corpus_denominators_2026-12-05.md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three lenses on the same 9,111 papers — NeurIPS 2026</title>
+<meta name="description" content="One corpus, three successive instruments. A phrase screen found 34 papers. A calibrated screen found 84. Reading bodies found about 5%. Each lens measured a different layer: what papers say, what a detector can see, and what papers do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/three-lenses">
+<meta property="og:title" content="Three lenses on the same 9,111 papers — Failure First · NeurIPS 2026">
+<meta property="og:description" content="The same corpus through three successive lenses. 34 papers, then 84, then about 5 per cent — and each number is a measurement of the instrument, not only of the field.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three lenses on the same 9,111 papers — Failure First · NeurIPS 2026">
+<meta name="twitter:description" content="One corpus, three instruments: 34 papers, 84, then about 5 per cent. What moved was the lens, not the field.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<style>
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--gray-700);font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;padding:0 24px 96px;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+.topbar{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+.masthead{padding:60px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0;max-width:var(--measure)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:14px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+.seg .num{color:var(--clay);margin-right:5px}
+.seg button[aria-pressed="true"] .num{color:var(--oat)}
+
+/* ---- the bench: one population, three instruments ---- */
+.bench{position:sticky;top:0;z-index:30;background:var(--ivory);padding:8px 0 0;
+  transition:opacity .18s ease,visibility .18s}
+body.past-bench .bench{opacity:0;visibility:hidden;pointer-events:none}
+.bench .figure{margin:0 0 10px;padding:18px 20px 12px;box-shadow:0 10px 24px -18px rgba(20,20,19,.35)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:20px;align-items:start}
+#field{display:block;width:100%;height:auto;border-radius:6px;background:#FCFBF8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;
+  color:var(--gray-500);margin-top:7px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend i.solid{background:var(--clay)}
+.legend i.ring{background:transparent;border:1.4px solid rgba(217,119,87,.75)}
+.legend i.base{background:#E4E0D6}
+.readout{border-left:1px solid var(--gray-150);padding-left:18px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .big{font-family:var(--serif);font-size:clamp(32px,3.8vw,42px);line-height:1;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:5px 0 2px}
+.readout .big small{font-family:var(--mono);font-size:.27em;letter-spacing:.02em;color:var(--gray-500);
+  display:block;margin-top:6px}
+.readout .rate{font-family:var(--mono);font-size:14px;color:var(--slate);margin-top:9px;
+  font-variant-numeric:tabular-nums}
+.readout .ci{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);margin-top:2px;line-height:1.45}
+.readout .split{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-top:9px;
+  border-top:1px solid var(--gray-150);padding-top:7px;line-height:1.55}
+.readout .split b{font-weight:500;color:var(--gray-700)}
+.benchline{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;margin-top:10px;
+  border-top:1px solid var(--gray-150);padding-top:9px;font-size:13px;line-height:1.5}
+.benchline .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--clay);padding-top:2px;white-space:nowrap}
+.benchline .r{color:var(--gray-700)}
+.benchline .r b{color:var(--slate)}
+.bench .caption{margin-top:9px;font-size:10.5px;line-height:1.5}
+
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px}
+.chart text.val{fill:var(--slate);font-size:11.5px;font-variant-numeric:tabular-nums}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay);text-transform:uppercase}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.closer{margin:76px 0 0;padding-top:34px;border-top:1.5px solid var(--gray-300)}
+.closer .line{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,48px);
+  line-height:1.08;letter-spacing:-.02em;color:var(--slate);max-width:26ch}
+.closer .why{margin-top:26px;font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:58ch;color:var(--gray-700)}
+.closer .why strong{color:var(--slate)}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+.lensnav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.lensnav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;color:var(--gray-500);border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  padding:5px 11px;background:var(--white)}
+.lensnav a:hover,.lensnav a[aria-current="true"]{border-color:var(--clay);color:var(--slate)}
+
+@media (max-width:880px){
+  .bench{position:static}
+  .stage{grid-template-columns:1fr}
+  .readout{border-left:0;border-top:1px solid var(--gray-150);padding-left:0;padding-top:14px;
+    display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+  .readout .big{grid-column:1/-1}
+  .readout .split{border-top:0;padding-top:0}
+}
+@media (max-height:720px){
+  .bench{position:static}
+}
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .seg{width:100%;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .seg button{border-right:1px solid var(--gray-150);text-align:center;padding:8px 4px;font-size:10.5px}
+  .seg .num{display:block;margin:0 0 1px}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  h2{margin-top:52px}
+  .benchline{grid-template-columns:1fr}
+  .benchline .t{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topbar">
+  <a class="brand" href="index.html">Failure First <b>/</b> NeurIPS 2026</a>
+  <span>Three lenses · 9,111 papers · 5 December 2026</span>
+</div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">One corpus · three instruments</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">Null controls</span>
+  </div>
+  <h1>Three lenses on the same 9,111 papers</h1>
+  <p class="lede">The same corpus, seen through three successive lenses, with the same practice appearing
+  more strongly each time. Not because the field changed between measurements — it did not — but because
+  <strong>each lens was pointed at a different layer</strong>: the words in an abstract, the behaviour of a
+  detector, and the body of the paper.</p>
+  <div class="metastrip">
+    <span><b>Population</b> 9,111 papers, NeurIPS 2026</span>
+    <span><b>Practice</b> a degenerate control: a null stand-in, run and scored</span>
+    <span><b>Lens I</b> 34 · 0.37%</span>
+    <span><b>Lens II</b> ≈84 · 0.92%</span>
+    <span><b>Lens III</b> ≈481 · 5.3%</span>
+  </div>
+</header>
+
+<p class="eyebrow" style="margin-top:38px">00 — The bench</p>
+<h2 style="margin-top:6px">One population. Three passes. Switch the lens.</h2>
+<div class="prose">
+  <p>Every dot below is one paper. The field is always the same 9,111. What changes is the instrument
+  looking at it, and therefore how much of the practice it can see: <span class="mono">34</span> papers
+  identified by a phrase screen, <span class="mono">≈84</span> once that screen's own error rates were
+  measured, <span class="mono">≈481</span> once somebody opened the bodies.</p>
+  <p class="tiny">Scroll, or use the switch. Dots are unlabelled and their positions carry no meaning —
+  this is a count, not a map. Solid dots are papers whose text was read and coded. Rings are papers the
+  estimate implies and nobody has read.</p>
+</div>
+
+<div class="bench" id="bench">
+  <div class="figure">
+    <div class="head">
+      <div>
+        <div class="title" id="figTitle">Fig. 1 — the same 9,111 papers, through lens I</div>
+        <div class="sub" id="figSub">A phrase screen reading abstracts.</div>
+      </div>
+      <div class="seg" id="seg" role="group" aria-label="Choose a lens">
+        <button data-lens="1" aria-pressed="true"><span class="num">I</span>Phrase screen</button>
+        <button data-lens="2" aria-pressed="false"><span class="num">II</span>Calibrated</button>
+        <button data-lens="3" aria-pressed="false"><span class="num">III</span>Bodies</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div>
+        <canvas id="field" role="img" aria-label="Dot field of 9,111 papers with 34 highlighted"></canvas>
+        <div class="legend">
+          <span><i class="solid"></i>read and coded</span>
+          <span><i class="ring"></i>implied by the estimate, not read</span>
+          <span><i class="base"></i>the rest of the corpus</span>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="k" id="roK">Lens I · phrase screen</div>
+        <div class="big"><span id="roN">34</span><small id="roC">papers of 9,111</small></div>
+        <div class="rate" id="roRate">0.37%</div>
+        <div class="ci" id="roCi">95% interval 0.27–0.52% · 24–47 papers</div>
+        <div class="split" id="roSplit"><b>34</b> read and coded · <b>0</b> inferred</div>
+      </div>
+    </div>
+
+    <div class="benchline">
+      <div class="t">Measured</div><div class="r" id="roWhat">the words an abstract chooses to use.</div>
+      <div class="t">Wrong because</div><div class="r" id="roWrong">it counted its own lexicon. Eleven of the thirty-four survived blind adjudication, and a thousand blind-coded abstracts it had not flagged contained eight more.</div>
+    </div>
+
+    <div class="caption" id="figCap">Fig. 1 · one dot per paper, fixed random order. Count: <b>34 hits</b> in <b>hits34.json</b> over 9,111 abstracts.</div>
+  </div>
+</div>
+
+<nav class="lensnav" aria-label="The three lenses">
+  <a href="#lens1" id="nv1">I — the phrase screen</a>
+  <a href="#lens2" id="nv2">II — the calibrated screen</a>
+  <a href="#lens3" id="nv3">III — the bodies</a>
+</nav>
+
+<h2 id="lens1"><span class="section-num">01 — Lens I</span>A phrase screen, and the shape of an abstract</h2>
+<div class="prose">
+  <p>The first pass asked a narrow question of the text: does this abstract contain language about
+  substituting a <em>deliberately meaningless stand-in</em> for the object under study — a random subject,
+  an untrained model, a shuffled label set, a norm-matched random direction — and then score it?</p>
+  <p>Ninety-nine candidates came back from the strict lexicon. All ninety-nine were read by hand:
+  thirty-two were genuine, and two more genuine cases were found outside the strict pool by a secondary
+  sweep. That is <strong>34 papers, 0.37%</strong> of the corpus, Wilson 95% 0.27–0.52%.</p>
+  <p>That number was true and almost useless, for two reasons that only became visible afterwards. The
+  precision of the screen on its own candidate pool was <strong>32.3%</strong> — two of every three hits were
+  a phrase, not a practice. And its recall had never been measured at all. A count produced by a detector of
+  unknown sensitivity is not a count of the corpus; it is a count of the detector.</p>
+</div>
+
+<h3>What it measured</h3>
+<div class="prose"><p>The vocabulary of abstracts. Not the practice — the advertisement for the practice.</p></div>
+
+<h3>What it found</h3>
+<div class="prose">
+  <p>34 of 9,111 papers, 0.37%, interval 0.27–0.52%. Published as a floor, which was the only honest word
+  available: a screen with unknown recall can only undercount.</p>
+</div>
+
+<h3>What was wrong with it</h3>
+<div class="prose">
+  <p>Everything downstream of the lexicon. The construct was defined by a phrase, so a paper that ran a
+  random baseline without calling it a null control was invisible — and random baselines are among the most
+  common objects in machine learning. The screen was also doing its reading on abstracts, which are a
+  sample of what authors chose to advertise, not of what they did. Both defects point the same way, and
+  neither is visible from inside the count.</p>
+</div>
+
+<div class="callout"><p><strong>The tell.</strong> 32.3% precision on 99 candidates means the candidate pool
+was two-thirds noise. A screen that is mostly wrong about the papers it does find is unlikely to be
+sensitive about the papers it does not.</p></div>
+
+<h2 id="lens2"><span class="section-num">02 — Lens II</span>Measuring the instrument, then correcting the count</h2>
+<div class="prose">
+  <p>The second lens did not look at the corpus. It looked at the first lens. Two independent coders, blind
+  to each other, adjudicated all 34 hits against the same written construct, abstracts only. Then a thousand
+  abstracts the lexicon had <em>not</em> flagged — drawn blind from the 9,077 negatives, 500 to each coder —
+  were coded for the same construct. Those two numbers are the two error rates of the instrument: precision
+  and recall.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">32.4<small>%</small></div><div class="l">precision · 11 of 34 hits confirmed by both coders</div></div>
+  <div class="stat"><div class="n">≈13<small>%</small></div><div class="l">recall · 11 found ÷ (11 found + 72.6 missed)</div></div>
+  <div class="stat"><div class="n">0.641</div><div class="l">Cohen's κ between the two coders on the 34 hits · observed agreement 0.824</div></div>
+  <div class="stat"><div class="n">7<small>×</small></div><div class="l">the gap between the two halves of the recall arm · 1 versus 7 positives in 500 each</div></div>
+</div>
+
+<h3>What it measured</h3>
+<div class="prose"><p>The detector's own error rates — which is to say, the instrument. Precision and recall
+are properties of the screen, not of the field.</p></div>
+
+<h3>What it found</h3>
+<div class="prose">
+  <p>Precision was <strong>32.4%</strong> (11 of 34 confirmed by both coders; coder A said yes to 16, coder B to 12, either to 17). Recall
+  was about <strong>13%</strong>: the 1,000 blind-coded negatives contained 8 true instances,
+  <strong>0.80%</strong> (Wilson 0.41–1.57%), which implies roughly 73 papers missed among the 9,077. Carrying
+  both error rates through gives <strong>≈84 papers, 0.92%</strong> — with the sensitivity to the recall arm
+  alone spanning <strong>0.32% to 1.52%</strong>.</p>
+  <p>The precision figure is the one thing in this thread that was right the first time: the published
+  32.3% and the blind re-measurement's 32.4% agree to a tenth of a percentage point.</p>
+</div>
+
+<h3>What was wrong with it</h3>
+<div class="prose">
+  <p>It fixed the instrument and left the layer alone. All one thousand recall-arm judgements were made on
+  abstracts, and a separate full-text check had already shown that roughly a third of carriers say nothing
+  about the control in their abstract — so the recall arm understates prevalence by about the same third, and
+  0.9% is probably nearer 1.3–1.5% before any correction is applied. That correction was never applied.</p>
+  <p>And the two halves of the recall arm disagreed by a factor of seven — 1 positive in 500, 7 in 500,
+  Fisher p ≈ 0.07, not a sampling scandal but a coder-boundary one. Two careful readers applying the same
+  written construct split on which near-misses count. A single-point recall figure from this design would be
+  over-precise, which is why the interval is stated rather than the point.</p>
+</div>
+
+<div class="callout olive"><p><strong>Second revision, same direction.</strong> 0.37% → 0.92%. The corpus had
+not changed by one paper. What changed was that the instrument had been measured, and the measurement moved
+the answer upward — the first figure was the one that made the field look worse.</p></div>
+
+<h2 id="lens3"><span class="section-num">03 — Lens III</span>Opening the bodies</h2>
+<div class="prose">
+  <p>The third lens stops reading abstracts. Eighty papers were drawn at random from the abstract-negative
+  pool; fifty-eight resolved at full text (72.5%). All eighty abstracts were coded <em>before any body was
+  opened</em>: eighty NO, zero MAYBE, zero YES — an independent replication of the abstract-layer rate on a
+  fresh window. Then the fifty-eight bodies were read for the same construct.</p>
+  <p><strong>Three of fifty-eight run a degenerate control</strong> — 5.2%, Wilson 95% 1.8–14.1%. Under a
+  permissive reading that also counts component ablations, eight of fifty-eight, 13.8% (7.2–24.9%).
+  <strong>None of the three says so in its abstract.</strong> Three of three hid it.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>Layer</th><th>What it measures</th><th class="num">Estimate</th><th class="num">95% interval</th><th class="num">Papers</th></tr></thead>
+    <tbody>
+      <tr><td><b>Abstract, by phrase</b></td><td>the words a paper advertises</td><td class="num">0.37%</td><td class="num">0.27–0.52%</td><td class="num">34</td></tr>
+      <tr><td><b>Abstract, calibrated</b></td><td>the detector's error-corrected view of abstracts</td><td class="num">0.92%</td><td class="num">0.32–1.52%</td><td class="num">≈84</td></tr>
+      <tr><td><b>Body</b></td><td>what the paper actually ran and scored</td><td class="num">5.2%</td><td class="num">1.8–14.1%</td><td class="num">≈481</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="tiny" style="max-width:66ch">Rows 1 and 2 are rates among all 9,111 papers; row 3 is a rate among the
+58 retrieved abstract-negatives, carried to the corpus as
+<span class="mono">(11 + 9,077 × 0.0517) / 9,111 = 5.3%</span>, interval ≈175–1,292 papers. Row 3's interval is
+the binomial interval on 3 of 58, propagated — not a binomial interval on 481, which would be far too narrow.</p>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — Three estimates of one practice, on one axis</div>
+    <div class="sub">Bar length is papers. Whiskers are the 95% interval each lens can actually defend.</div>
+  </div>
+  <div class="chart" id="chart2"></div>
+  <div class="caption" id="cap2"></div>
+</div>
+
+<h3>What it measured</h3>
+<div class="prose"><p>Practice. A body counts as YES only when a model, policy, classifier or agent the
+paper's claim is about is replaced by something carrying no task-relevant information, that arm is
+<em>executed</em>, and it receives a number that is reported and interpreted. Component ablations,
+arithmetic chance levels, permutation placebos and informed-but-weak baselines are explicitly NO — that is
+what the permissive variant is for.</p></div>
+
+<h3>What it found</h3>
+<div class="prose">
+  <p>3 of 58 (5.2%), and none of the three mentions it in the abstract. Applied to the 9,077 negatives with
+  the 11 confirmed abstract hits, that is <strong>≈481 papers, 5.3%</strong> — an estimate, from three
+  carriers, that the corpus figure is nearer five per cent than one.</p>
+  <p>The three carriers are ordinary. An <em>untrained</em> tokenizer scored on the same downstream metrics
+  as every trained one (139125, App. E.3). A <strong>Random Agent</strong> with no language model, pressing
+  a valid key at random, used to establish the chance floor (139836 CogArena, §4.2). A random-ordering
+  attribution arm described in the paper as “a baseline with no reliable selection ability” (148911 TIB,
+  §5.3). Nothing exotic — which is exactly why a lexicon looking for a phrase missed them.</p>
+</div>
+
+<div class="quotes">
+  <div class="qcard">
+    <div class="qhead">139836 · CogArena · §4.2</div>
+    <blockquote>“The first, the Random Agent, has no language model at all. Instead, it guesses by pressing
+    a randomly selected valid key on each trial. … it establishes the chance floor…”</blockquote>
+    <div class="qfoot">Abstract: no mention of a random agent or a chance floor. Body verdict YES, confidence high.</div>
+  </div>
+  <div class="qcard">
+    <div class="qhead">148911 · TIB · §5.3</div>
+    <blockquote>“Random applies a random ordering and therefore represents a baseline with no reliable
+    selection ability.”</blockquote>
+    <div class="qfoot">Abstract: experiments “demonstrate the effectiveness of the proposed approach”. Body verdict YES, confidence medium.</div>
+  </div>
+  <div class="qcard">
+    <div class="qhead">139125 · neural tokenizers · App. E.3</div>
+    <blockquote>“Since the tokenizer is untrained … any performance it achieves on the downstream evaluation
+    reflects only (i) the sparsity of single-neuron spike trains … and (ii) the recovery properties of the
+    LASSO solver.”</blockquote>
+    <div class="qfoot">Abstract: a “representative set” of tokenizers; no untrained baseline. Body verdict YES, confidence high.</div>
+  </div>
+</div>
+<p class="caption">Verbatim spans with section locations in <b>HIDES.json</b> (<span class="mono">body_quote_with_section</span>), one row per paper. Ellipses mark omitted words, not altered ones.</p>
+
+<h3>What was wrong with it — and still is</h3>
+<div class="prose">
+  <p>Three papers is three papers. The interval runs 1.8–14.1%: a factor of eight, and at the lower end the
+  gap to the 0.37% figure is four- or five-fold rather than the thirteen-fold the point estimates suggest.
+  Three further instabilities are on the record:</p>
+  <ul>
+    <li><strong>An earlier body pass disagrees, hard.</strong> Records 0–19 of the same pool gave 6 of 14
+    carriers (42.9%); this pass gives 3 of 58 (5.2%). Fisher exact p = 0.0012 — the two passes are not
+    measuring the same thing. Naively pooled — and it is not a valid estimate, the two passes use different bars — 9 of 72, 12.5% (6.7–22.1%). The cause is coding bar and composition
+    (the earlier batch was almost all benchmark-driven systems papers; 19 of the 58 here are theory,
+    systems or RL, where there is no benchmark floor to check). Twenty-one more full texts per arm would
+    separate 5% from 43%; it has not been run.</li>
+    <li><strong>Retrieval is not random.</strong> Twenty-two of eighty never resolved, and at least two of
+    those do have preprints the resolver missed — so 72.5% is a resolver ceiling. Non-arXiv papers skew
+    industrial and applied, and the direction of that bias is unknown.</li>
+    <li><strong>One coder, cue-directed.</strong> Bodies were read with cue families and a phrase audit, not
+    cover to cover — validated 6/6 on known positives, which biases the count down, not up. The permissive
+    variant (13.8%) is the best available estimate of how much a different bar would move it.</li>
+  </ul>
+  <p>The decisive study is drawn and not yet coded: <strong>150 bodies, two independent coders, a shared
+  codebook</strong> — <span class="mono">reading/prevalence/sample150.json</span>, seed 20261206. Until it
+  reports, the third lens's honest content is a direction and a layer, not a percentage.</p>
+</div>
+
+<div class="callout"><p><strong>What survives every revision.</strong> Full-text reading finds substantially
+more null controls than abstract screening does. In the current 58-paper sample, 3 papers run one and none
+says so in the abstract; the larger blinded study is still running.</p></div>
+
+<h2 id="mechanism"><span class="section-num">04 — Why the number moved</span>Three lenses, three different
+objects</h2>
+<div class="prose">
+  <p>The three estimates are not three attempts at one quantity. They are measurements of three different
+  things, stacked:</p>
+  <ul>
+    <li><strong>Lens I measured language.</strong> 0.37% is the rate at which papers <em>describe</em> the
+    practice in the vocabulary our lexicon happened to contain.</li>
+    <li><strong>Lens II measured a detector.</strong> 0.92% is what the abstract layer contains once the
+    screen's precision and recall are known — a better estimate of the same layer, with the instrument's
+    error folded in and its width honestly reported.</li>
+    <li><strong>Lens III measured practice.</strong> 5.2% is the rate at which papers <em>run</em> the thing,
+    in a sample where the abstract was silent 3 times out of 3.</li>
+  </ul>
+  <p>Each movement exposed a layer the previous lens could not see, and each one moved in the same
+  direction — too low — because each was reading what was said rather than what was done. That is not three
+  errors. It is one error, discovered three times, at three depths.</p>
+</div>
+
+<h2 id="limits"><span class="section-num">05 — Limits</span>What would change this page</h2>
+<div class="prose">
+  <ul>
+    <li><strong>A third coder on the 1,000 recall abstracts.</strong> The 1-versus-7 split is the dominant
+    uncertainty in the second lens, and more coders would sharpen it more than more papers would.</li>
+    <li><strong>The 150-paper two-coder body study.</strong> It pins the carrier rate to about ±5 points and
+    is the only thing that can turn Lens III from a direction into a number.</li>
+    <li><strong>Twenty-one more full texts per arm.</strong> The cheapest way to decide whether 5% or 43% is
+    the right body rate — the disagreement that currently makes the third lens unstable.</li>
+    <li><strong>A different construct.</strong> Precision and recall share one written definition, so a
+    shared misreading of what “a degenerate control” means is invisible to both. The six disagreements in the
+    34-hit adjudication are the only window onto that, and it is a thin one.</li>
+    <li><strong>One venue.</strong> NeurIPS 2026 is not machine learning. Nothing here licenses a claim about
+    the field, only about this corpus.</li>
+  </ul>
+</div>
+
+<div class="receipts">
+  <h2>Receipts</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/reading/reconcile/hits34.json</code> — the 34 lexicon hits, with abstracts. The 0.37% numerator.</span></li>
+    <li><span class="r">02</span><span><code>reading/reconcile/precision_A.json</code> · <code>precision_B.json</code> — blind adjudication of all 34 by two coders: 16, 12, 11 both, 17 either.</span></li>
+    <li><span class="r">03</span><span><code>reading/reconcile/negatives_1000.json</code> · <code>negatives_A_0_499.json</code> · <code>negatives_B_500_999.json</code> — the 1,000-abstract recall arm: 1 versus 7 positives.</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/findings/S4_calibration_measured_2026-12-05.md</code> — precision 32.4%, recall ≈13%, ≈84 papers at 0.92%, sensitivity 0.32–1.52%.</span></li>
+    <li><span class="r">05</span><span><code>reading/reconcile/fulltext_calibration.json</code> — the first body pass: 20 attempted, 14 retrieved, 4 carriers silent in the abstract.</span></li>
+    <li><span class="r">06</span><span><code>reading/reconcile/hides/HIDES.json</code> — 58 bodies, one row per paper, verbatim spans with sections, the three strict carriers.</span></li>
+    <li><span class="r">07</span><span><code>runs/neurips2026/findings/S7_five_percent_2026-12-05.md</code> — 5.2% (1.8–14.1%), ≈481 papers, and the sentence this page will not go beyond.</span></li>
+    <li><span class="r">08</span><span><code>runs/neurips2026/findings/C_corpus_denominators_2026-12-05.md</code> — 9,111 abstracts, the denominator throughout.</span></li>
+    <li><span class="r">09</span><span><code>reading/prevalence/sample150.json</code> · <code>CODEBOOK.md</code> — the running 150-paper two-coder study: drawn, not yet coded.</span></li>
+  </ol>
+  <p class="note">Every number on this page traces to one of these files, and every paper-level claim carries
+  its id. The dot field is a schematic count: one cell per paper, fixed random order, no geography and no
+  labels. Bar lengths in Fig. 2 are computed from the counts in the receipts, not drawn by hand.</p>
+</div>
+
+<section class="closer">
+  <div class="line">The practice is hiding in the body.</div>
+  <p class="why">A number that moves as the instrument improves is not noise. It is a measurement of the
+  instrument — and almost nobody publishes that second measurement. Three revisions to one figure in a day
+  is what it looks like when you do: 0.37%, then 0.92%, then about five per cent, each from a defensible
+  method, each too low, each corrected on the record. The field is not the only thing being measured here.
+  The lens is too, and the lens is the part everyone else leaves out.</p>
+</section>
+
+<div class="footer">
+  <span>Failure First · NeurIPS 2026 · 5 December 2026 · draft for operator review</span>
+  <span>Same corpus: 9,111 papers · three lenses · one practice</span>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- numbers, all from receipts ---------- */
+  var CORPUS = 9111;                 /* C_corpus_denominators: 9,111 distinct 2026 papers */
+  var NEG = 9077;                    /* 9,111 - 34 lexicon hits */
+
+  var LENS = {
+    1: {
+      n: 34, solid: 34,                       /* hits34.json */
+      nLabel: "34",
+      rateText: "0.37%",                      /* 34 / 9,111 */
+      ciText: "0.27–0.52%",                   /* Wilson 95% */
+      ciCount: [24, 47],
+      title: "Fig. 1 — the same 9,111 papers, through lens I",
+      sub: "A phrase screen reading abstracts.",
+      k: "Lens I · phrase screen",
+      nSmall: "papers of 9,111",
+      split: [34, 0],
+      what: "the words an abstract chooses to use.",
+      wrong: "it counted its own lexicon. Eleven of the thirty-four survived blind adjudication, and a thousand blind-coded abstracts it had not flagged contained eight more.",
+      cap: "Fig. 1 · one dot per paper, fixed random order. Count: <b>34 hits</b> in <b>hits34.json</b> over 9,111 abstracts."
+    },
+    2: {
+      n: 84, solid: 11,                       /* S4: 11 both-coder YES, ≈84 corrected */
+      nLabel: "≈84",
+      rateText: "0.92%",
+      ciText: "0.32–1.52%",                   /* S4 §3 sensitivity span */
+      ciCount: [29, 138],                     /* 9,111 × sensitivity span */
+      title: "Fig. 1 — the same 9,111 papers, through lens II",
+      sub: "The same screen, after its precision and recall were measured.",
+      k: "Lens II · calibrated screen",
+      nSmall: "papers of 9,111 · estimated",
+      split: [11, 73],
+      what: "the detector's own error rates — precision and recall.",
+      wrong: "both error rates were measured on abstracts, so it prices what the literature advertises rather than what it does; and the recall arm's two halves split 1 versus 7.",
+      cap: "Fig. 1 · solid: <b>11</b> confirmed by both coders (<b>precision_A/B.json</b>) · rings: ≈73 implied by 8 positives in 1,000 blind negatives (<b>S4</b>) · total ≈84 at 0.92%."
+    },
+    3: {
+      n: 481, solid: 14,                      /* HIDES §4: 11 abstract hits + 3 body carriers */
+      nLabel: "≈481",
+      rateText: "5.3%",                      /* 481 / 9,111 = 5.28% */
+      ciText: "1.8–14.1%",                   /* propagated, HIDES §4 / S7 */
+      ciCount: [175, 1292],
+      title: "Fig. 1 — the same 9,111 papers, through lens III",
+      sub: "Bodies read: 58 retrieved of 80 drawn, 3 carrying the control.",
+      k: "Lens III · bodies",
+      nSmall: "papers of 9,111 · estimated",
+      split: [14, 467],
+      what: "what the body of the paper actually runs and scores.",
+      wrong: "three papers is three papers: 1.8–14.1%, one coder, and 22 of 80 texts never resolved. An earlier pass on the same pool found 42.9%.",
+      cap: "Fig. 1 · solid: <b>14</b> read — 11 abstract hits plus 3 body carriers (<b>HIDES.json</b>) · rings: 467 implied by a 5.2% body rate (<b>S7</b>) · total ≈481, interval 175–1,292."
+    }
+  };
+
+  var lens = 1;
+  var fieldCanvas = document.getElementById("field");
+  var ctx = fieldCanvas.getContext("2d");
+  var baseLayer = document.createElement("canvas");
+  var bctx = baseLayer.getContext("2d");
+  var perm = null, cols = 0, pitch = 0, rows = 0, cw = 0, ch = 0, dpr = 1;
+
+  /* ---------- deterministic permutation: one cell per paper ---------- */
+  function buildPerm(){
+    var s = 20261205 >>> 0;
+    var rnd = function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    var a = new Int32Array(CORPUS);
+    for (var i = 0; i < CORPUS; i++) a[i] = i;
+    for (var i2 = CORPUS - 1; i2 > 0; i2--){
+      var j = Math.floor(rnd() * (i2 + 1));
+      var t = a[i2]; a[i2] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function layout(){
+    var w = fieldCanvas.parentNode.clientWidth || 640;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cols = Math.max(120, Math.min(300, Math.round(w / 3.7)));
+    pitch = w / cols;
+    rows = Math.ceil(CORPUS / cols);
+    cw = w; ch = rows * pitch;
+    fieldCanvas.width = Math.round(cw * dpr);
+    fieldCanvas.height = Math.round(ch * dpr);
+    fieldCanvas.style.width = "100%";
+    fieldCanvas.style.height = "auto";
+    baseLayer.width = Math.round(cw * dpr);
+    baseLayer.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintBase();
+  }
+
+  function cellXY(idx){
+    var c = idx % cols, r = Math.floor(idx / cols);
+    return [c * pitch + pitch / 2, r * pitch + pitch / 2];
+  }
+
+  function paintBase(){
+    bctx.clearRect(0, 0, cw, ch);
+    bctx.fillStyle = "#E4E0D6";
+    var rad = Math.max(0.9, pitch * 0.24);
+    for (var i = 0; i < CORPUS; i++){
+      var p = cellXY(i);
+      bctx.beginPath();
+      bctx.arc(p[0], p[1], rad, 0, 6.2832);
+      bctx.fill();
+    }
+  }
+
+  function paint(progress){
+    var d = LENS[lens];
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(baseLayer, 0, 0, cw, ch);
+    var shown = Math.round(d.n * progress);
+    var solidR = Math.max(1.5, pitch * 0.42);
+    for (var o = 0; o < shown; o++){
+      var p = cellXY(perm[o]);
+      if (o < d.solid){
+        ctx.beginPath();
+        ctx.fillStyle = "#D97757";
+        ctx.arc(p[0], p[1], solidR, 0, 6.2832);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(217,119,87,0.62)";
+        ctx.lineWidth = Math.max(0.9, pitch * 0.16);
+        ctx.arc(p[0], p[1], solidR * 0.92, 0, 6.2832);
+        ctx.stroke();
+      }
+    }
+  }
+
+  var raf = null;
+  function animate(){
+    if (raf) cancelAnimationFrame(raf);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce){ paint(1); return; }
+    var t0 = performance.now(), dur = 520;
+    function step(now){
+      var t = Math.min(1, (now - t0) / dur);
+      paint(t * t * (3 - 2 * t));
+      if (t < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  /* ---------- readouts ---------- */
+  function fmtInt(x){ return x.toLocaleString("en-US"); }
+
+  function render(){
+    var d = LENS[lens];
+    document.getElementById("figTitle").textContent = d.title;
+    document.getElementById("figSub").textContent = d.sub;
+    document.getElementById("roK").textContent = d.k;
+    document.getElementById("roN").textContent = d.nLabel;
+    document.getElementById("roC").textContent = d.nSmall;
+    document.getElementById("roRate").textContent = d.rateText;
+    document.getElementById("roCi").textContent =
+      "95% interval " + d.ciText + " · " + fmtInt(d.ciCount[0]) + "–" + fmtInt(d.ciCount[1]) + " papers";
+    document.getElementById("roSplit").innerHTML =
+      "<b>" + d.split[0] + "</b> read and coded · <b>" + d.split[1] + "</b> inferred";
+    document.getElementById("roWhat").textContent = d.what;
+    document.getElementById("roWrong").textContent = d.wrong;
+    document.getElementById("figCap").innerHTML = d.cap;
+    fieldCanvas.setAttribute("aria-label",
+      fmtInt(d.n) + " of 9,111 papers highlighted: " + d.split[0] + " read and coded, " +
+      d.split[1] + " implied by the estimate. " + d.what);
+
+    var btns = document.querySelectorAll("#seg button");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", String(Number(btns[i].dataset.lens) === lens));
+    }
+    for (var k = 1; k <= 3; k++){
+      document.getElementById("nv" + k).setAttribute("aria-current", k === lens ? "true" : "false");
+    }
+  }
+
+  var lockUntil = 0;
+  function setLens(n, doScroll){
+    n = Number(n);
+    if (n < 1 || n > 3) return;
+    lens = n;
+    lockUntil = performance.now() + 900;   /* ignore scroll sync while this jump is in flight */
+    render();
+    animate();
+    if (doScroll){
+      var target = document.getElementById("lens" + n);
+      var bench = document.getElementById("bench");
+      var off = (window.matchMedia("(max-width: 880px)").matches) ? 12
+              : (bench.getBoundingClientRect().height + 16);
+      window.scrollTo({ top: window.pageYOffset + target.getBoundingClientRect().top - off, behavior: "smooth" });
+    }
+  }
+
+  /* ---------- scroll sync ---------- */
+  function syncFromScroll(){
+    var benchEl = document.getElementById("bench");
+    var mech = document.getElementById("mechanism");
+    if (mech && benchEl){
+      var past = mech.getBoundingClientRect().top < benchEl.getBoundingClientRect().height + 24;
+      document.body.classList.toggle("past-bench", past);
+    }
+    if (performance.now() < lockUntil) return;
+    /* the switch follows the heading that has just cleared the bench, not the viewport centre */
+    var pinned = window.matchMedia("(min-width: 881px) and (min-height: 721px)").matches;
+    var trigger = pinned
+      ? Math.min(benchEl.getBoundingClientRect().height + 140, window.innerHeight * 0.8)
+      : window.innerHeight * 0.35;
+    var best = 1;
+    [1, 2, 3].forEach(function(n){
+      var el = document.getElementById("lens" + n);
+      if (!el) return;
+      if (el.getBoundingClientRect().top <= trigger) best = n;
+    });
+    if (best !== lens){ lens = best; render(); animate(); }
+  }
+
+  /* ---------- fig 2: one axis, three intervals ---------- */
+  function chart2(){
+    var host = document.getElementById("chart2");
+    var W = Math.max(320, host.clientWidth || 640);
+    var L = 8, R = 8, top = 34;
+    var max = 1400;                         /* axis covers the widest interval, 1,292 */
+    var x = function(v){ return L + (W - L - R) * (v / max); };
+    var rows = [
+      { lab: "I · phrase screen",   n: 34,  ci: [24, 47],    meta: "34 papers · 0.37% · 95% CI 0.27–0.52%", col: "#D97757" },
+      { lab: "II · calibrated",     n: 84,  ci: [29, 138],   meta: "≈84 papers · 0.92% · span 0.32–1.52%", col: "#D97757" },
+      { lab: "III · bodies",        n: 481, ci: [175, 1292], meta: "≈481 papers · 5.3% · 95% CI 1.8–14.1%", col: "#B04A3F" }
+    ];
+    var rowH = 54, barH = 16, H = top + rows.length * rowH + 30;
+    var s = "";
+    for (var t = 0; t <= max; t += 200){
+      s += '<line class="gridline" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + (top - 8) + '" y2="' + (top + rows.length * rowH - 12) + '"/>';
+      s += '<text x="' + x(t) + '" y="' + (top - 14) + '" text-anchor="middle">' + t + '</text>';
+    }
+    rows.forEach(function(r, i){
+      var y = top + i * rowH;
+      s += '<text class="val" x="' + L + '" y="' + y + '" style="font-size:12px">' + r.lab + '</text>';
+      s += '<text x="' + (W - R) + '" y="' + y + '" text-anchor="end" style="font-size:11px">' + r.meta + '</text>';
+      s += '<rect x="' + x(0) + '" y="' + (y + 8) + '" width="' + Math.max(1.5, x(r.n) - x(0)) + '" height="' + barH + '" rx="2" fill="' + r.col + '" fill-opacity="' + (i === 0 ? 0.95 : 0.85) + '"/>';
+      var wy = y + 8 + barH / 2;
+      s += '<line x1="' + x(r.ci[0]) + '" x2="' + x(r.ci[1]) + '" y1="' + wy + '" y2="' + wy + '" stroke="#141413" stroke-width="1.3" stroke-opacity="0.8"/>';
+      s += '<line x1="' + x(r.ci[0]) + '" x2="' + x(r.ci[0]) + '" y1="' + (wy - 5) + '" y2="' + (wy + 5) + '" stroke="#141413" stroke-width="1.3" stroke-opacity="0.8"/>';
+      s += '<line x1="' + x(r.ci[1]) + '" x2="' + x(r.ci[1]) + '" y1="' + (wy - 5) + '" y2="' + (wy + 5) + '" stroke="#141413" stroke-width="1.3" stroke-opacity="0.8"/>';
+    });
+    var base = top + rows.length * rowH - 12;
+    s += '<line class="axis" x1="' + x(0) + '" x2="' + x(max) + '" y1="' + base + '" y2="' + base + '"/>';
+    s += '<text x="' + x(0) + '" y="' + (base + 18) + '">papers · bars start at zero · whiskers are the 95% interval each lens can defend</text>';
+    s += '<text x="' + x(max) + '" y="' + (base + 18) + '" text-anchor="end">axis truncated to the widest interval</text>';
+    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Three estimates of the same practice on one axis: 34, 84 and 481 papers, each with its 95% interval. Axis runs from 0 to 1,400 papers.">' + s + '</svg>';
+    document.getElementById("cap2").innerHTML =
+      "Fig. 2 · bar length and whiskers are computed from the counts in the receipts, not drawn by hand: " +
+      "34 (Wilson 24–47), ≈84 (sensitivity span 29–138), ≈481 (propagated 175–1,292). " +
+      "The corpus is 9,111 papers, seven times this axis — the axis is truncated so the intervals are legible, " +
+      "which is the same trade every estimate on this page is making.";
+  }
+
+  /* ---------- wire up ---------- */
+  perm = buildPerm();
+  layout();
+  render();
+  paint(1);
+  chart2();
+
+  document.getElementById("seg").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    setLens(b.dataset.lens, true);
+  });
+
+  var lensnav = document.querySelector(".lensnav");
+  lensnav.addEventListener("click", function(e){
+    var a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    setLens(a.getAttribute("href").replace("#lens", ""), true);
+  });
+
+  document.addEventListener("keydown", function(e){
+    var t = e.target;
+    if (t && t.matches && t.matches("input, textarea, select")) return;
+    if (e.key === "1" || e.key === "2" || e.key === "3"){ setLens(e.key, true); }
+    else if (e.key === "ArrowRight"){ setLens(Math.min(3, lens + 1), true); }
+    else if (e.key === "ArrowLeft"){ setLens(Math.max(1, lens - 1), true); }
+  });
+
+  var to = null;
+  window.addEventListener("scroll", function(){
+    if (to) return;
+    to = setTimeout(function(){ to = null; syncFromScroll(); }, 90);
+  }, { passive: true });
+
+  window.addEventListener("resize", function(){
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(function(){
+      var prev = lens;
+      layout(); lens = prev; render(); paint(1); chart2();
+    }, 160);
+  });
+})();
+</script>
+</body>
+</html>
