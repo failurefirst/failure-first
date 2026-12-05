@@ -391,6 +391,89 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   the effect being measured.</strong></p>
 </div>
 
+<h2 id="judge">Before the numbers: three real review passages</h2>
+<div class="prose">
+  <p>Every rate on this page depends on a judgement call that two careful readers can make differently.
+  Rather than assert the rate, here are three verbatim passages from the reviews we coded. Decide for
+  yourself whether each one demands a check on the <em>paper's own measuring instrument</em> — an error rate,
+  a held-out set, an agreement statistic for the thing the paper uses to score itself. Then see what our two
+  blinded readers said.</p>
+</div>
+
+<div class="judge" id="judge-box">
+  <div class="jcase" data-i="0">
+    <p class="jq">“Can the authors provide inter-rater agreement metrics and analyses showing that the
+    capability labels are stable across annotators and robust to changes in the rubric?”</p>
+    <div class="jbtns">
+      <button type="button" data-v="1">This demands a check on the instrument</button>
+      <button type="button" data-v="0">This does not</button>
+    </div>
+    <p class="jreveal" hidden><b>Both readers said yes</b>, and the original adjudication agreed. The paper's
+    benchmark rests on human-assigned capability labels; the reviewer asks for the agreement statistic that
+    would tell you whether those labels are stable at all.</p>
+  </div>
+
+  <div class="jcase" data-i="1">
+    <p class="jq">“Would the model ordering and qualitative conclusions remain stable under a simple
+    multi-threaded OpenMP CPU reference or a library-optimized CPU baseline?”</p>
+    <div class="jbtns">
+      <button type="button" data-v="1">This demands a check on the instrument</button>
+      <button type="button" data-v="0">This does not</button>
+    </div>
+    <p class="jreveal" hidden><b>Our two readers split on this one.</b> One read the request for ranking
+    stability under a substituted baseline as a check on the benchmark; the other read it as asking for a
+    stronger task baseline, which is a performance comparison, not a validation of the instrument. The
+    original adjudication excluded it. This single passage is the difference between a rate near 37% and a
+    rate near 69%.</p>
+  </div>
+
+  <div class="jcase" data-i="2">
+    <p class="jq">“Can the authors add standard deviations, confidence intervals, or repeated-seed results for
+    the main tables? This would make the method rankings much easier to trust.”</p>
+    <div class="jbtns">
+      <button type="button" data-v="1">This demands a check on the instrument</button>
+      <button type="button" data-v="0">This does not</button>
+    </div>
+    <p class="jreveal" hidden><b>Both readers said no.</b> It is a request for precision about the
+    <em>results</em>, not about the instrument that produced them. A paper can report a tight interval over a
+    miscalibrated scorer and still be wrong in the same way on every seed.</p>
+  </div>
+
+  <p class="jfoot">Passages are verbatim from the public official reviews, stored with their review ids in
+  <span class="mono">analysis/independent_gate_blind_recoding.json</span>. The three cases are chosen to
+  bracket the coding rule, not sampled at random.</p>
+</div>
+
+<script>
+(function(){
+  var cases = document.querySelectorAll('.jcase');
+  Array.prototype.forEach.call(cases, function(c){
+    var btns = c.querySelectorAll('button');
+    var rev  = c.querySelector('.jreveal');
+    Array.prototype.forEach.call(btns, function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(btns, function(o){ o.disabled = true; o.classList.add('picked'); });
+        b.classList.add('chosen');
+        rev.hidden = false;
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+.judge{border-top:1px solid #85988a;margin:22px 0 30px}
+.jcase{padding:18px 0;border-bottom:1px solid rgba(133,152,138,.45)}
+.jq{font-family:Georgia,serif;font-size:19px;line-height:1.5;margin:0 0 12px;max-width:66ch}
+.jbtns{display:flex;gap:10px;flex-wrap:wrap}
+.jbtns button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #83998c;background:#fffdf5;color:inherit;border-radius:4px;cursor:pointer}
+.jbtns button:hover{background:#e6ebdf}
+.jbtns button.picked{opacity:.45}
+.jbtns button.chosen{opacity:1;border-color:#a75029;background:#f6e7dd}
+.jreveal{font-size:15px;line-height:1.6;margin:12px 0 0;max-width:70ch}
+.jfoot{font-size:13px;margin-top:14px}
+</style>
+
 <h2 id="question"><span class="section-num">01 — The question</span>Is the silence about the field, or about the document?</h2>
 <div class="prose">
   <p>The other pages on this hub report that roughly four papers in five say nothing about whether their
