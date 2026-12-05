@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gate asks — Failure First · NeurIPS 2026</title>
+<meta name="description" content="NeurIPS 2026 is the first year the Evaluations &amp; Datasets track published its reviews. Papers state a numeric check of their own instrument in 5.0% of abstracts; reviewers demand one in 48.8% of papers. Our '80% say nothing' is a statement about documents, not about practice.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/the-gate-asks">
+<meta property="og:title" content="The gate asks — Failure First · NeurIPS 2026">
+<meta property="og:description" content="NeurIPS 2026 is the first year the Evaluations &amp;amp; Datasets track published its reviews. Papers state a numeric check of their own instrument in 5.0% of abstracts; reviewers demand one in 48.8% of papers. Our &#x27;80% say nothing&#x27; is a statement about documents, not about practice.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The gate asks — Failure First · NeurIPS 2026">
+<meta name="twitter:description" content="NeurIPS 2026 is the first year the Evaluations &amp;amp; Datasets track published its reviews. Papers state a numeric check of their own instrument in 5.0% of abstracts; reviewers demand one in 48.8% of papers. Our &#x27;80% say nothing&#x27; is a statement about documents, not about practice.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-gate-asks.html" aria-current="page">The gate</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 07 · The gate</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">Evaluations &amp; Datasets track</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">5 December 2026</span>
+  </div>
+  <h1>The gate asks</h1>
+  <p class="lede">Every claim on this hub about silence was measured in <strong>abstracts</strong>. This year the
+  Evaluations &amp; Datasets track published its reviews — the only place a third party has ever judged our
+  construct. In the same track, in the same year, papers state a numeric check of their own instrument in
+  <strong>5.0%</strong> of abstracts, and reviewers demand exactly that artefact in <strong>48.8%</strong> of
+  papers. Where the gate is observable, <strong>the gate asks</strong> — about ten times more often than
+  abstracts volunteer.</p>
+  <div class="metastrip">
+    <span><b>Track</b> 970 papers</span>
+    <span><b>Abstracts coded</b> 200 · blind</span>
+    <span><b>Reviews adjudicated</b> 127 · on 43 papers</span>
+    <span><b>Second rater</b> κ = 0.70 on 7 papers</span>
+  </div>
+</header>
+
+<h2 id="question"><span class="section-num">01 — The question</span>Is the silence about the field, or about the document?</h2>
+<div class="prose">
+  <p>The other pages on this hub report that roughly four papers in five say nothing about whether their
+  measuring instrument works. That number is true, and it has been quoted carefully in its own unit. But it
+  was measured in abstracts, and an abstract is a compressed advertisement: 300 words, no space for a
+  validation subsection, and a genre convention against caveats. A measurement of abstracts cannot tell you
+  whether authors check their instruments. It can only tell you what they choose to put in the summary.</p>
+  <p>So the question is the one an abstract cannot answer: <strong>when somebody with the authority to reject
+  a paper is reading it, do they ask?</strong> NeurIPS 2026 answers it, for one track. The Evaluations &amp;
+  Datasets track publishes its official reviews. Those reviews are the closest thing this field has to an
+  observable gate.</p>
+  <p>The same construct was coded three ways, blind, on the same corpus and the same year: what the
+  <em>abstract</em> volunteers, what the <em>review</em> demands, and whether the review raises a
+  measurement-validity objection at all. The three are different quantities and are reported separately,
+  because collapsing them is how a document claim becomes a claim about practice.</p>
+</div>
+
+<h2 id="layers"><span class="section-num">02 — Three layers</span>Same year, same track, both sides of the submission</h2>
+
+<div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>What is counted</th><th class="num">n</th><th class="num">Rate</th><th class="num">95% CI</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Abstract</b></td>
+        <td>States a numeric figure characterising the reliability of the paper's <em>own</em> instrument</td>
+        <td class="num">200</td>
+        <td class="num"><b>5.0%</b></td>
+        <td class="num">2.7–9.0</td>
+      </tr>
+      <tr>
+        <td><b>Review — narrow</b></td>
+        <td>Demands a specific validation artefact: an error rate, a held-out set, an agreement statistic for <em>this</em> instrument</td>
+        <td class="num">43</td>
+        <td class="num"><b>48.8%</b></td>
+        <td class="num">34.6–63.3</td>
+      </tr>
+      <tr>
+        <td><b>Review — broad</b></td>
+        <td>Raises <em>any</em> objection about whether a measurement is valid</td>
+        <td class="num">43</td>
+        <td class="num"><b>97.7%</b></td>
+        <td class="num">87.9–99.6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <p>Read the middle row against the top row and the campaign's central sentence changes. Our own framing had
+  been that the field does not check its instruments. That sentence was derived from abstracts, and abstracts
+  are the layer where a check would be least likely to appear for reasons that have nothing to do with
+  practice.</p>
+  <p>The bottom row is the control on the middle one, and it is unflattering in a useful way:
+  <strong>97.7%</strong> of papers in this track draw <em>some</em> measurement objection. In this population
+  the broad construct has no discriminating power at all — it saturates. Only the narrow construct, which
+  requires the reviewer to name a validation artefact, separates papers from each other. A rate that is nearly
+  the same for every paper is a description of the venue, not a measurement of the paper.</p>
+</div>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">WHAT THE TENFOLD GAP DOES AND DOES NOT SAY</p>
+  <p style="margin-top:8px">5.0% against 48.8% is a comparison of <b>one document</b> with <b>another document
+  about the same document</b>, in the same track and year. It licenses one sentence: abstracts under-report a
+  practice that reviewers actively demand. It does <b>not</b> say that papers without such a demand failed to
+  validate anything — only that the validation is not in the abstract and was not demanded in the review. The
+  instrument that would settle the remaining question — reading the methods of every paper in the track — has
+  not been run.</p>
+</div>
+
+<h2 id="falsifier"><span class="section-num">03 — The falsifier</span>Two branches were written down before the reviews were opened</h2>
+<div class="prose">
+  <p>The protocol fixed two outcomes in advance. If the gate is strict, the narrow rate should be at least half.
+  If the gate does not ask, it should fall below a quarter. Neither held:</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Pre-registered branch</th><th class="num">Predicted</th><th>Outcome</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>H1 — the gate is strict</td><td class="num">≥ 50%</td><td>Not reached: 48.8%</td></tr>
+      <tr><td>H2 — the gate does not ask</td><td class="num">&lt; 25%</td><td>Refuted: 48.8%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <p>H2 is dead, which is the result that matters for the campaign: this gate is not indifferent. H1 is missed by
+  one paper, which means the honest statement is that the gate asks <em>about half the time</em>, and the
+  design cannot distinguish "half" from "just over half". Reporting the miss rather than rounding it into a
+  win is the whole point of writing the branch down first.</p>
+</div>
+
+<h2 id="penalty"><span class="section-num">04 — The penalty that isn't</span>Disclosure does not cost a paper marks</h2>
+<div class="prose">
+  <p>A natural objection: reviewers demand validation because demanding is cheap, and a paper that admits its
+  instrument is imperfect gets punished for candour. The ratings say otherwise. Papers that drew the narrow
+  demand averaged <strong>4.32</strong> against <strong>4.45</strong> for those that did not — a difference of
+  a seventh of a point, on twenty papers a side, with overlapping distributions. Reviewers who raised the
+  objection were if anything <em>more</em> confident in their assessment, not less.</p>
+  <p>So the disclosure-penalty hypothesis is dead, and it is reported here as a null rather than spun into a
+  mechanism. Two things follow. First, an author has no evident scoring reason to leave a validation result
+  out. Second, the reason it is absent is probably not strategic concealment at all — it is that the artefact
+  was never produced, which is a different problem with a different fix.</p>
+</div>
+
+<h2 id="instrument"><span class="section-num">05 — The instrument</span>Forty-three papers, and everything this measurement cannot see</h2>
+<div class="prose">
+  <p>Retrieval reached official reviews for <strong>199</strong> of the 970 papers in the track —
+  <strong>580</strong> reviews in total, a mean of 2.91 per paper. Seventeen of the sixty sampled papers had
+  <em>no</em> public official review at all; they are excluded from the rate and counted rather than replaced,
+  which is why the denominator is 43 and not the 60 the protocol pre-registered. The interval on the narrow
+  rate already carries that loss; it does not carry whatever systematic difference distinguishes the papers
+  whose reviews never appeared.</p>
+  <p>Two retrieval defects were found and fixed before any rate was computed. A group query
+  <span class="mono">Submission23</span> prefix-matched <span class="mono">Submission230</span> through
+  <span class="mono">239</span> and returned one paper with 76 reviews. And the search endpoint silently
+  filtered terms, so a four-term union returned 418 reviews where 580 existed. Both would have corrupted a
+  denominator rather than raised an error.</p>
+  <p>An independent rater (Codex, read-only, blind to the primary coder's labels) re-coded seven in-sample
+  papers: <strong>κ = 0.70</strong> on the narrow construct, with both disagreements falling on the same
+  boundary the earlier verifier protocol hit — whether "more experiments" counts as asking for validation of
+  an instrument. That boundary is not resolved. It is disclosed.</p>
+</div>
+
+<div class="callout">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">WHAT THIS DOES TO THIS HUB</p>
+  <p style="margin-top:8px">The verifier page reports that roughly four papers in five say nothing about
+  whether their grader works. That remains true <b>of abstracts and of full texts, in their own units</b>. It
+  is not evidence that the field does not check. In the one population where the gate is visible, the gate
+  asks half the time. The correct sentence is narrower and better: <b>the check is demanded but not
+  reported</b>, and a reader who opens a paper cannot tell whether the demand was met.</p>
+</div>
+
+<h2 id="reproduce"><span class="section-num">06 — Reproduce</span>Where every number on this page comes from</h2>
+<div class="prose">
+  <p>The pre-registered protocol was committed before any review was opened, and amended twice before
+  unblinding; both amendments are in the repository. The counts, the adjudication and the reliability sample
+  are in one JSON.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>Artefact</th><th>What it settles</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">runs/neurips2026/findings/P26_PROTOCOL_gate_reads_instrument_2026-12-05.md</td><td>The two branches, written before the reviews were read</td></tr>
+      <tr><td class="mono">runs/neurips2026/findings/P26_PROTOCOL_AMENDMENT1_2026-12-05.md</td><td>The sampling amendment, dated before unblinding</td></tr>
+      <tr><td class="mono">runs/neurips2026/findings/P26_gate_reads_instrument_2026-12-05.md</td><td>The finding, its limits and its retrieval failures</td></tr>
+      <tr><td class="mono">runs/neurips2026/analysis/p26_gate_reads_instrument_2026-12-05.json</td><td>Every count in this page, including κ and the rating comparison</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script type="application/json" id="data-gate">{"track_papers":970,"sampled":200,"with_reviews":199,"reviews_retrieved":580,"mean_reviews_per_paper":2.91,"papers_without_reviews":17,"adjudication_sample":60,"adjudicated_papers":43,"adjudicated_reviews":127,"abstract_n":200,"abstract_strict_pct":5.0,"abstract_wilson_pct":[2.7,9.0],"abstract_loose_pct":7.0,"gate_narrow_n":43,"gate_narrow_pct":48.8,"gate_narrow_wilson_pct":[34.6,63.3],"gate_broad_pct":97.7,"gate_broad_wilson_pct":[87.9,99.6],"rating_with_demand":4.32,"rating_without_demand":4.45,"confidence_with_demand":3.74,"confidence_without_demand":3.542,"kappa":0.7,"kappa_papers":7,"prefix_collision_reviews":76,"prefix_collision_range":[230,239],"term_filter_reviews_before":418,"falsifier_h1_pct":50,"falsifier_h2_pct":25,"abstract_word_budget":300}</script>
+
+</div>
+</body>
+</html>
