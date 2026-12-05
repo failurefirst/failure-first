@@ -514,7 +514,7 @@ of a trend.</p>
   <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE FIRST PASS WAS WRONG TWICE</p>
   <p style="margin-top:8px"><strong>A case-sensitive regex.</strong> The classifier matched <span class="mono">\bwe\b</span>
   without <span class="mono">re.I</span>, so every abstract opening “<strong>We</strong> introduce…” — the commonest
-  construction in the 2026 corpus — was dropped. 5,414 of 9,107 papers were classified: 59.4%. The loss was not
+  construction in the 2026 corpus — was dropped. 5,414 of the 9,107 papers carrying an abstract were classified: 59.4%. The loss was not
   uniform across years, so the first cross-year comparison was invalid.</p>
   <p><strong>A wrong denominator.</strong> Per-topic percentages divided by <em>all</em> papers rather than
   <em>classified</em> papers, deflating every “propose” figure. Computer vision’s propose rate was reported as
@@ -547,7 +547,7 @@ of a trend.</p>
   <h2>Receipts for this page</h2>
   <ol>
     <li><span class="r">01</span><span><code>runs/neurips2026/analysis/contribution_trend.json</code> — three-year counts, coverage, build:check, per-topic table</span></li>
-    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/contribution_type.json</code> — the first pass, retained: 5,414 of 9,107 (59.4%)</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/contribution_type.json</code> — the first pass, retained: 5,414 of 9,107 papers with an abstract (59.4%)</span></li>
     <li><span class="r">03</span><span><code>runs/neurips2026/analysis/p2_longitudinal.json</code> — collapsed counts 4,538 / 5,858 / 9,111, the taxonomy verdict, the 2024 crosswalk and its coverage</span></li>
     <li><span class="r">04</span><span><code>tools/neurips2026/contribution_trend.py</code> — the instrument</span></li>
     <li><span class="r">05</span><span><code>runs/neurips2026/findings/T10_contribution_trend_2026-12-05.md</code> — the finding; <code>T9</code>, <code>P2</code> and <code>C1</code> carry the correction</span></li>
