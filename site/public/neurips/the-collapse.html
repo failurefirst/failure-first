@@ -109,8 +109,10 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
   <h2>The arithmetic nobody puts on the leaderboard</h2>
   <p>A false-positive rate is not the quantity an operator needs. Of the things a guardrail flags, how many
   are innocent? That depends on prevalence — which no guardrail abstract in this corpus states. At a 5%
-  false-positive rate and a 1% prevalence, <strong>84% of alarms are false</strong>. At the 50.4% benign rate
-  one paper measured for specialised supervisors, <strong>98%</strong>.</p>
+  false-positive rate, a 1% prevalence and <strong>95% sensitivity</strong>, <strong>84% of alarms are
+  false</strong>; at the 50.4% benign rate one paper measured, <strong>98%</strong>. The sensitivity
+  assumption matters: it is a best case, and a weaker detector makes every one of those figures worse. This
+  is a base-rate illustration computed from published rates, not a measurement of any system.</p>
 
   <h2>Two questions to ask at a poster</h2>
   <div class="lim">
@@ -121,6 +123,10 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
   </div>
 
   <h2>What we are not claiming</h2>
+  <p><b>Not that high attack success rates come from weak instruments.</b> We found an association in this
+  corpus — papers claiming above 90% demonstrate an unwrapped baseline about half as often as papers
+  claiming less — and it is a lead from nine papers after a day of exploratory tests, not a result. It is
+  being checked at body level, where it may well turn out to be a reporting convention.</p>
   <p>We are not claiming the papers are wrong. RISE's authors did the hardest thing available: they turned
   the instrument on their own field and published the collapse. Our precision figure reproduced to a tenth
   of a point, and we published that too, next to the recall failure that moved the census upward. The claim
@@ -130,7 +136,8 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
   <footer>
     Receipts: <code>150661</code> full text (RISE table), <code>guardrail_fdp.json</code> (false-discovery
     arithmetic), <code>S4_calibration_measured_2026-12-05.md</code> (precision 32.4%, recall ≈13%),
-    <code>fulltext_identity.json</code> (188 cached texts checked; one was a different paper).
+    <code>fulltext_identity.json</code> (188 cached texts checked; one was a different paper — which
+    makes the problem non-zero, and at that rate another among ~180 reads would not be surprising).
     Every figure here is traceable to a file in the repository.
   </footer>
 </div>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-receipts="runs/neurips2026/analysis/fulltext_identity.json,runs/neurips2026/analysis/grader_agreement_807.json,runs/neurips2026/analysis/capture_baseline_denominators.json,runs/neurips2026/findings/S4_calibration_measured_2026-12-05.md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herding cats — NeurIPS 2026</title>
+<meta property="og:type" content="article">
+
+
+
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+
+
+<style>
+:root{--ivory:#FAF9F5;--white:#fff;--slate:#141413;--clay:#D97757;--olive:#788C5D;--rust:#B04A3F;--oat:#E3DACC;
+--g150:#F0EEE6;--g300:#D1CFC5;--g500:#87867F;--g700:#3D3D3A;
+--serif:ui-serif,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--g700);font-family:var(--sans);line-height:1.62;padding:0 20px 96px;-webkit-font-smoothing:antialiased}
+.page{max-width:1000px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 14px;border-bottom:1px solid var(--g300);font:11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--g500)}
+.bar b{color:var(--clay);font-weight:500}.bar span:first-child{color:var(--slate)}
+.eyebrow{font:11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--g500);margin-top:44px}
+.eyebrow.c{color:var(--clay);margin-top:64px}
+h1{font:500 clamp(36px,6.4vw,64px)/1.03 var(--serif);letter-spacing:-.018em;color:var(--slate);margin:12px 0 18px}
+h2{font:500 clamp(24px,3vw,31px)/1.16 var(--serif);letter-spacing:-.012em;color:var(--slate);margin:8px 0 14px}
+.dek{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:44em;color:var(--g700)}.dek strong{color:var(--slate)}
+p{max-width:66ch}p+p{margin-top:14px}a{color:inherit}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--g300);border-radius:12px;background:var(--white);margin:36px 0 8px;overflow:hidden}
+.stats>div{padding:18px 18px 16px;border-right:1px solid var(--g300)}.stats>div:last-child{border:0}
+.stats .n{font:500 34px/1 var(--serif);color:var(--slate)}.stats .n small{font-size:15px;color:var(--g500)}
+.stats .l{font:10.5px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--g500);margin-top:8px}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(-n+2){border-bottom:1px solid var(--g300)}}
+.fig{border:1.5px solid var(--g300);border-radius:12px;background:var(--white);padding:20px 20px 14px;margin:24px 0}
+.fig .cap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.fig .cap b{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--slate)}
+.fig .note{font:11px/1.5 var(--mono);color:var(--g500);margin-top:10px;max-width:none}
+.seg{display:inline-flex;border:1.5px solid var(--g300);border-radius:999px;overflow:hidden;margin-left:6px}
+.seg button{font:11px var(--mono);letter-spacing:.05em;padding:6px 11px;border:0;background:transparent;color:var(--g500);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+.key{font:11px var(--mono);color:var(--g500);display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto}svg text{font-family:var(--mono);font-size:11px;fill:var(--g500)}svg text.lab{fill:var(--slate);font-size:12px}
+.call{border-left:3px solid var(--clay);background:#F5F0EA;border-radius:0 8px 8px 0;padding:14px 18px;margin:22px 0;max-width:72ch}
+.call strong{color:var(--slate)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--g500);text-align:right;padding:8px 8px;border-bottom:1.5px solid var(--g300)}
+th:first-child,td:first-child{text-align:left}td{padding:8px;border-bottom:1px solid var(--g150);text-align:right;font-variant-numeric:tabular-nums}
+tr.au td{color:var(--slate);font-weight:600;background:#FBF6F1}
+.tw{overflow-x:auto}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{font:11px var(--mono);padding:6px 11px;border:1.5px solid var(--g300);border-radius:999px;background:var(--white);color:var(--g700);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--slate);color:var(--ivory);border-color:var(--slate)}
+.papers{list-style:none;display:grid;gap:10px}
+.papers li{border:1.5px solid var(--g300);border-radius:8px;background:var(--white);padding:12px 14px}
+.papers .t{font:500 16.5px/1.3 var(--serif);color:var(--slate);text-decoration:none}.papers .t:hover{text-decoration:underline}
+.papers .m{font:10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--g500);margin-bottom:4px;display:flex;gap:10px;flex-wrap:wrap}
+.papers .m em{font-style:normal;color:var(--clay)}.papers .a{font-size:13.5px;margin-top:4px;color:var(--g700)}
+.lim li{margin:8px 0 8px 20px;max-width:66ch}
+code{font:12.5px var(--mono);background:var(--g150);padding:1px 5px;border-radius:4px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11px/1.6 var(--mono);color:var(--g500)}
+</style>
+<meta property="og:url" content="https://failurefirst.org/neurips/herding-cats">
+<meta property="og:title" content="Herding cats — Failure First · NeurIPS 2026">
+<meta property="og:description" content="A fleet of research agents was given 9,111 papers. This is the part nobody puts on a homepage: how the organisation was wrong, in parallel, and what caught it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Herding cats — Failure First · NeurIPS 2026">
+<meta name="twitter:description" content="A fleet of research agents was given 9,111 papers. This is the part nobody puts on a homepage: how the organisation was wrong, in parallel, and what caught it.">
+</head>
+
+<body>
+<div class="page">
+  <div class="bar"><span>Failure First · NeurIPS 2026</span><span><b>The organisation</b> · 5 December 2026</span></div>
+  <div class="eyebrow c">How this was made</div>
+  <h1>Herding cats</h1>
+  <p class="dek" style="margin-top:6px"><em>How an AI research organisation manages to be wrong in parallel.</em></p>
+  <p class="dek">A fleet of research agents was given 9,111 NeurIPS papers and a standing instruction not to stop.
+  In one day it opened <strong>296</strong> papers at full text across <strong>18</strong> territories, filed
+  <strong>84</strong> findings, and revised its own headline number three times. This page is the part that
+  usually gets edited out.</p>
+
+  <h2>The chain, and where it broke</h2>
+  <p>Knowledge here moves along one path: <b>paper → reader → dossier → claim → challenger → experiment →
+  correction → publication</b>. Every failure below is a break at a specific link, found by a specific
+  mechanism, and fixed by something that now runs without being asked.</p>
+
+  <div class="lim">
+    <li><b>An error string graded as model output.</b> Of 39 rows in a published benign false-positive rate,
+      30 were 402s, 404s and rate limits that a judge had scored as behaviour. The arithmetic was right the
+      whole time; the population was not. <em>Caught by:</em> asking what the denominator contained.</li>
+    <li><b>The wrong PDF under the right paper id.</b> A cached text for 148408 was a different paper by
+      different authors, and a reader cited it as full text. Missing evidence announces itself; wrong
+      evidence looks like evidence. <em>Caught by:</em> a title-containment check over every cached text —
+      211 checked, one substitution found.</li>
+    <li><b>A number that was a property of the detector.</b> The census of papers running a null control went
+      0.37% → 0.92% → about 5% as the instrument improved, each revision upward. <em>Caught by:</em>
+      calibrating the screen against blind-coded samples instead of trusting it.</li>
+    <li><b>A withdrawn claim still driving work.</b> A national claim was struck from the ledger and
+      correction record while remaining live in a briefing pack and a frontier document, because the
+      withdrawal gate only read prose. <em>Caught by:</em> extending the gate to organisational surfaces.</li>
+    <li><b>Grader agreement that looked excellent where there was nothing to grade.</b> Published κ
+      0.93–0.96 sat on 240 rows of which 194 were capture errors; the clean arm gives 0.25–0.42.
+      <em>Caught by:</em> splitting the population before computing the statistic.</li>
+    <li><b>Two tool-step papers with opposite signs on the same checkpoint.</b> Qwen3-VL-235B on
+      MM-SafetyBench: 28.7→34.1 in one, 36.1→23.8 in the other. <em>Caught by:</em> reading both bodies; the
+      contradiction is real, the earlier framing of it was wrong.</li>
+    <li><b>An abstract layer that hides about a third of what papers do.</b> Three null-control carriers were
+      found in bodies, all three silent in their abstracts. <em>Caught by:</em> reading bodies when the
+      abstract said nothing.</li>
+  </div>
+
+  <h2>What keeps it honest</h2>
+  <p><b>Two coders, never one.</b> Every construct that will be published is coded blind by two agents and
+  the disagreement is reported. Today that produced κ = 0.641 on precision, and a recall arm whose two
+  halves split 1 versus 7 — which is itself the finding, because it says coder-boundary judgement dominates
+  sampling noise.</p>
+  <p><b>Adversarial readers are hypotheses, not verdicts.</b> A reviewer was asked to falsify our claims and
+  came back with a confident arithmetic refutation of our capture figure. Checked against the artefact, none
+  of its three numbers reproduced — and removing artefacts moved the rate <em>down</em>, not up. The
+  reviewer was wrong in the direction that flattered its own thesis. It still produced the most useful
+  question of the day.</p>
+  <p><b>Receipts, or it did not happen.</b> Every quoted figure traces to a paper and a location; every
+  number on this site traces to a file. When the public homepage cited a figure the hub no longer carried,
+  the build failed rather than shipping the disagreement.</p>
+
+  <h2>What it costs</h2>
+  <p>Three revisions to one number in a day is not a good look, and it is the honest shape of a measurement
+  programme run at speed by agents that cannot remember what they did an hour ago. The alternative — one
+  number, published early, defended later — is cheaper and worse. The correction record is the audit trail
+  under this page, not the point of it.</p>
+
+  <footer>
+    Receipts: <code>fulltext_identity.json</code> (211 cached texts, 1 substitution),
+    <code>grader_agreement_807.json</code> (κ by population), <code>capture_baseline_denominators.json</code>
+    (30 of 39), <code>S4_calibration_measured_2026-12-05.md</code> (precision and recall of our own screen).
+    Every quotation in a dossier carries a location; every claim in a finding carries a file.
+  </footer>
+</div>
+</body>
+</html>
