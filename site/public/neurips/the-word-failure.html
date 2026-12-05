@@ -107,20 +107,20 @@ h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
 
 /* ---------- finding cards on landing ---------- */
 .findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
-.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+.finding, .read{position:relative;display:flex;flex-direction:column;gap:10px;
   background:var(--white);border:var(--border);border-radius:var(--radius-panel);
   padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
-.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
-.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
-.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+.finding, .read:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding, .read .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding, .read .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.finding .big em{font-style:normal;color:var(--clay)}
-.finding h3{margin:0;font-size:19px}
-.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
-.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+.finding, .read .big em{font-style:normal;color:var(--clay)}
+.finding, .read h3{margin:0;font-size:19px}
+.finding, .read p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding, .read .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
   margin-top:auto;padding-top:6px}
-.finding.wide{grid-column:1 / -1}
-.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+.finding, .read.wide{grid-column:1 / -1}
+.finding, .read.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
 
 /* ---------- index list of stories ---------- */
 .stories{border-top:1px solid var(--gray-300);margin-top:14px}
@@ -252,7 +252,7 @@ tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:v
 @media (max-width:900px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .findings{grid-template-columns:1fr}
-  .finding.wide .split{grid-template-columns:1fr}
+  .finding, .read.wide .split{grid-template-columns:1fr}
   .story{grid-template-columns:32px minmax(0,1fr)}
   .story .meta{grid-column:2;text-align:left}
   .entry .pair{grid-template-columns:1fr}
@@ -313,7 +313,7 @@ input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px
 
 /* ---------- overflow guards ---------- */
 code,.src,.receipts li,.why{overflow-wrap:anywhere}
-.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.card,.entry,.figure,.finding, .read,.box,.stat,.readout,.story>*,th,td{min-width:0}
 .ledger{grid-template-columns:minmax(0,1fr)}
 .entry .pair>*{min-width:0}
 .topbar nav{min-width:0}

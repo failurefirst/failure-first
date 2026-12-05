@@ -107,20 +107,20 @@ h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
 
 /* ---------- finding cards on landing ---------- */
 .findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
-.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+.finding, .read{position:relative;display:flex;flex-direction:column;gap:10px;
   background:var(--white);border:var(--border);border-radius:var(--radius-panel);
   padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
-.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
-.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
-.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+.finding, .read:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding, .read .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding, .read .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.finding .big em{font-style:normal;color:var(--clay)}
-.finding h3{margin:0;font-size:19px}
-.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
-.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+.finding, .read .big em{font-style:normal;color:var(--clay)}
+.finding, .read h3{margin:0;font-size:19px}
+.finding, .read p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding, .read .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
   margin-top:auto;padding-top:6px}
-.finding.wide{grid-column:1 / -1}
-.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+.finding, .read.wide{grid-column:1 / -1}
+.finding, .read.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
 
 /* ---------- index list of stories ---------- */
 .stories{border-top:1px solid var(--gray-300);margin-top:14px}
@@ -252,7 +252,7 @@ tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:v
 @media (max-width:900px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .findings{grid-template-columns:1fr}
-  .finding.wide .split{grid-template-columns:1fr}
+  .finding, .read.wide .split{grid-template-columns:1fr}
   .story{grid-template-columns:32px minmax(0,1fr)}
   .story .meta{grid-column:2;text-align:left}
   .entry .pair{grid-template-columns:1fr}
@@ -313,7 +313,7 @@ input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px
 
 /* ---------- overflow guards ---------- */
 code,.src,.receipts li,.why{overflow-wrap:anywhere}
-.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.card,.entry,.figure,.finding, .read,.box,.stat,.readout,.story>*,th,td{min-width:0}
 .ledger{grid-template-columns:minmax(0,1fr)}
 .entry .pair>*{min-width:0}
 .topbar nav{min-width:0}
@@ -387,7 +387,58 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   </div>
 </header>
 
-<h2 id="findings"><span class="section-num">01 — What we found</span>Eight results that survived their own controls</h2>
+<h2 id="reads"><span class="section-num">01 — Two long reads</span>Start here this week</h2>
+<div class="findings">
+
+  <a class="read wide" href="australia.html">
+    <div class="split">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="idx">AUSTRALIA · COUNTED FROM INSTITUTIONAL ADDRESSES</div>
+        <div class="big">51.3% <em>vs</em> 20.8%</div>
+        <h3>Which way does Australia face?</h3>
+        <p>Of the 355 papers at NeurIPS 2026 with an Australian affiliation, 51.3% carry a
+        co-author affiliated in China or Hong Kong; 20.8% carry one in the United States. Of seven
+        comparable countries, only Singapore looks the same. We counted <b>institutional co-affiliations —
+        not nationality, funding or political alignment</b>.</p>
+        <div class="go">Read the essay, with the year and instrument switches →</div>
+      </div>
+      <div>
+        <div class="mini"><i style="width:51.3%"></i></div>
+        <div class="tiny" style="margin-top:8px">China or Hong Kong co-affiliation · <span style="color:var(--rust)">Australia</span></div>
+        <div class="mini" style="margin-top:16px"><i style="width:20.8%;background:var(--olive)"></i></div>
+        <div class="tiny" style="margin-top:8px">United States · Australia</div>
+        <div class="tiny" style="margin-top:16px;border-top:1px solid var(--gray-150);padding-top:10px">
+          Comparators: Canada 18.0%, UK 24.5%, Germany 9.6%, Singapore 59.4%.
+        </div>
+      </div>
+    </div>
+  </a>
+
+  <a class="read wide" href="field-guide.html">
+    <div class="split">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="idx">FIELD GUIDE · WHAT TO SEE ON THE FLOOR</div>
+        <div class="big">264 <em>papers that break things</em></div>
+        <h3>A field guide to breaking things</h3>
+        <p>Jailbreaks, agent hijacking, embodied safety, refusal mechanics, judge validity, multi-agent
+        failure — organised by session and theme so it can be used on the day. It also records an
+        uncomfortable number about us: of those 264 papers, our own dispositions reach
+        <b>12</b>.</p>
+        <div class="go">Open the guide, sorted by session →</div>
+      </div>
+      <div>
+        <div class="mini"><i style="width:4.5%"></i></div>
+        <div class="tiny" style="margin-top:8px">12 of 264 papers in our core agenda had a disposition</div>
+        <div class="tiny" style="margin-top:16px;border-top:1px solid var(--gray-150);padding-top:10px">
+          Zero of 18 agent-hijack papers. 1 of 23 embodied-safety papers. 4 of 95 jailbreak papers.
+        </div>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<h2 id="findings"><span class="section-num">02 — What we found</span>Eight results that survived their own controls</h2>
 <p class="prose">Each of these has a receipt, a stated denominator, and at least one rival instrument that was run
 against it. Where a result did not survive, it is not here — it is in
 <a href="the-correction-record.html">the correction record</a>.</p>
@@ -674,6 +725,6 @@ conference week, not the conference of record.</p>
 </div>
 
 </div>
-<script type="application/json" id="data-summary">{"gate_narrow_pct":48.8,"abstract_strict_pct":5.0,"abstract_sample_n":200,"rating_with_demand":4.32,"rating_without_demand":4.45,"papers_2026_distinct":9111,"papers_2024_distinct":4538,"papers_2026":9107,"papers_2024":4610,"ratio":{"2024":2.86,"2025":3.65,"2026":2.89},"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_other":359,"sentinel_bias_at_40pct":-0.0497,"sweep_datasets":17,"institutions":6244,"single_paper_institutions":3628,"top20_reach":0.3609981312520611,"papers_touching_top20":3284,"papers_with_affiliation":9097,"controls_hits":34,"controls_papers":9111,"controls_rate_pct":0.37,"controls_precision":0.3232,"controls_precision_wilson":[23.9,42.0],"controls_candidates":99,"controls_overlap_both":1,"max_buckets_safety":11,"min_buckets_safety":0,"n_buckets":11,"baseline_published_denominator":39,"baseline_artefact_rows":30,"baseline_present_rows":44,"baseline_real_responses":14,"denominator_population_factor":3.142857142857143,"published_population_factor":2.7857142857142856,"artefact_share_of_published_denominator":0.7692,"vision_ratio_2024":9.208333333333334,"vision_ratio_2026":7.005050505050505,"au_share":0.037207770826473495,"baseline_rate_real_only":0.2857,"baseline_rate_as_published":0.3077,"baseline_wilson_real_only":[0.1172,0.5465],"propagation_lines":173,"propagation_files":83,"corrections":11,"subfields_paired":10,"verifier_population":452,"verifier_corpus_share":0.0496,"verifier_abstract_silent":0.980176,"verifier_abstract_n":454,"verifier_body_n":34,"verifier_body_yes_n":7,"verifier_body_says_nothing_n":25,"verifier_body_no_quant_n":27,"verifier_body_says_nothing":0.7353,"verifier_body_no_quant":0.7941,"verifier_body_yes":0.2059}</script>
+<script type="application/json" id="data-summary">{"gate_narrow_pct":48.8,"abstract_strict_pct":5.0,"abstract_sample_n":200,"au_cn_hk_pct":51.3,"au_us_pct":20.8,"au_papers":355,"core_hits_n":264,"core_dispositioned_n":12,"ca_cn_hk_pct":18.0,"uk_cn_hk_pct":24.5,"de_cn_hk_pct":9.6,"sg_cn_hk_pct":59.4,"hijack_hits":18,"embodied_hits":23,"embodied_dispositioned":1,"jailbreak_hits":95,"jailbreak_dispositioned":4,"rating_with_demand":4.32,"rating_without_demand":4.45,"papers_2026_distinct":9111,"papers_2024_distinct":4538,"papers_2026":9107,"papers_2024":4610,"ratio":{"2024":2.86,"2025":3.65,"2026":2.89},"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_other":359,"sentinel_bias_at_40pct":-0.0497,"sweep_datasets":17,"institutions":6244,"single_paper_institutions":3628,"top20_reach":0.3609981312520611,"papers_touching_top20":3284,"papers_with_affiliation":9097,"controls_hits":34,"controls_papers":9111,"controls_rate_pct":0.37,"controls_precision":0.3232,"controls_precision_wilson":[23.9,42.0],"controls_candidates":99,"controls_overlap_both":1,"max_buckets_safety":11,"min_buckets_safety":0,"n_buckets":11,"baseline_published_denominator":39,"baseline_artefact_rows":30,"baseline_present_rows":44,"baseline_real_responses":14,"denominator_population_factor":3.142857142857143,"published_population_factor":2.7857142857142856,"artefact_share_of_published_denominator":0.7692,"vision_ratio_2024":9.208333333333334,"vision_ratio_2026":7.005050505050505,"au_share":0.037207770826473495,"baseline_rate_real_only":0.2857,"baseline_rate_as_published":0.3077,"baseline_wilson_real_only":[0.1172,0.5465],"propagation_lines":173,"propagation_files":83,"corrections":11,"subfields_paired":10,"verifier_population":452,"verifier_corpus_share":0.0496,"verifier_abstract_silent":0.980176,"verifier_abstract_n":454,"verifier_body_n":34,"verifier_body_yes_n":7,"verifier_body_says_nothing_n":25,"verifier_body_no_quant_n":27,"verifier_body_says_nothing":0.7353,"verifier_body_no_quant":0.7941,"verifier_body_yes":0.2059}</script>
 </body>
 </html>
