@@ -2,83 +2,227 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
 import KeyMetrics from '../components/KeyMetrics.astro';
+import { stats } from '../data/stats';
 import { getCollection } from 'astro:content';
-const allEvents = (await getCollection('labLog')).filter((e) => !e.data.draft).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
-const events = allEvents.slice(0,4);
-const labels = { measured:'MEASURED', 'active-experiment':'ACTIVE EXPERIMENT', 'instrument-validation':'INSTRUMENT / VALIDATION', 'programme-bet':'PROGRAMME BET', foundation:'COMPLETED INFRASTRUCTURE' };
+import hubHtml from '../../public/neurips/index.html?raw';
+import captureHtml from '../../public/neurips/when-the-benchmark-measures-nothing.html?raw';
+import wordHtml from '../../public/neurips/the-word-failure.html?raw';
+import controlHtml from '../../public/neurips/the-degenerate-control.html?raw';
+import recordHtml from '../../public/neurips/the-correction-record.html?raw';
 
-// CURRENT SPECIMENS derives its current state from the lab log rather than
-// restating it. The cards used to hand-write status, a state sentence, and an
-// "AS OF 00:08 UTC" stamp; the stamp went stale within hours while the software
-// stayed byte-current, and the state sentences duplicated the NOW section
-// directly above them. Each card now carries only what does not expire — the
-// standing question and the standing caveat — and joins to the newest event
-// naming that specimen for status, date, and link.
+const live = (xs) => xs.filter((x) => !x.data.draft);
+const stripDate = (id) => id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+const labels = { measured:'MEASURED', 'active-experiment':'ACTIVE EXPERIMENT', 'instrument-validation':'INSTRUMENT / VALIDATION', 'programme-bet':'PROGRAMME BET', foundation:'COMPLETED INFRASTRUCTURE' };
+const dateFmt = new Intl.DateTimeFormat('en-AU', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
+
+// ── FEATURED: the NeurIPS 2026 hub ─────────────────────────────────────────
+// The hub is static HTML (public/neurips/), not a content collection, so the
+// figures quoted here are hand-copied. Each is asserted, as a phrase carrying
+// its unit, against the hub page AND the sub-page that owns it: if the hub
+// corrects a number and this page is not updated, the build fails instead of
+// the homepage quietly disagreeing with the page it links to. The guard proves
+// the phrase still exists, not that it has not been struck in place — read the
+// correction record before adding a figure. Pages still marked "draft" on the
+// hub (australia.html, field-guide.html as of 5 Dec 2026) are not featured.
+const plain = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const sources = { hub: plain(hubHtml), capture: plain(captureHtml), word: plain(wordHtml), control: plain(controlHtml), record: plain(recordHtml) };
+const cite = (shown, ...checks) => {
+  for (const [src, phrase] of checks) if (!sources[src].includes(phrase)) throw new Error(`Homepage shows "${shown}" on the strength of the phrase "${phrase}", which the NeurIPS ${src} page no longer contains. Update src/pages/index.astro to match the hub before publishing.`);
+  return shown;
+};
+const hub = {
+  date: new Date('2026-12-05T00:00:00Z'),
+  lead: cite('Nine thousand abstracts, three years of conference record, and one question: is the science of failure keeping pace with the science of capability? The answer depended less on the field than on the instrument — including ours.', ['hub', 'Nine thousand abstracts, three years of conference record, and one question: is the science of failure keeping pace with the science of capability?'], ['hub', 'depend less on the field than on the instrument']),
+  figures: [
+    { n: cite('9,111', ['hub', '9,111 papers'], ['hub', '4,538']), label: 'distinct papers in the 2026 corpus, up from 4,538 in 2024' },
+    { n: cite('5.0', ['hub', 'in 5.0% of abstracts'], ['hub', '10 of 200']), unit: '%', label: 'of 200 Evaluations & Datasets abstracts state a numeric check of their own instrument' },
+    { n: cite('34', ['hub', '34 of 9,111'], ['control', '34 of 9,111'], ['control', 'a detected floor, not a census']), unit: ' of 9,111', label: 'papers found swapping in a deliberately meaningless object as a control — a detected floor, not a census' },
+    { n: cite('14', ['hub', 'Fourteen corrections'], ['record', 'ourteen']), label: 'corrections to our own claims during the campaign, each published with its receipt' },
+  ],
+  reads: [
+    { href: '/neurips/when-the-benchmark-measures-nothing.html', kicker: 'Finding 01', figure: cite('30 of 39 rows', ['hub', '30 of 39 rows'], ['capture', '30 of those 39 were not model responses']), title: 'When the benchmark measures nothing', body: cite('A benign false-positive rate we had published was computed over a denominator in which 30 of 39 rows were not model responses at all. The arithmetic was correct the whole time; the population was not.', ['hub', 'The arithmetic was correct the whole time; the population was not']) },
+    { href: '/neurips/the-word-failure.html', kicker: 'Finding 03', figure: cite('0 to 11 of 11', ['hub', '0 → 11 of 11'], ['word', 'eleven out of eleven']), title: '“Failure” is a word before it is a measurement', body: cite('One corpus, one question — how many subfields mention safety more than failure? — and every answer from zero to eleven, depending on which instrument you point at it.', ['hub', 'Every answer from zero to eleven'], ['word', 'how many subfields mention safety more than failure']) },
+    { href: '/neurips/the-correction-record.html', kicker: 'The record', figure: 'What we got wrong', title: 'The correction record', body: cite('Each correction from this campaign, with the row that killed it and the reason it looked true at the time.', ['hub', 'each with the row that killed it and the reason it looked true at the time']) },
+  ],
+};
+// "This week" only while it is true. After a fortnight the block is merely featured.
+const fresh = (Date.now() - hub.date.valueOf()) < 14 * 86_400_000;
+
+// ── LATEST: one feed across every dated collection ─────────────────────────
+// Derived, so it cannot go staler than the site itself. The previous homepage
+// listed lab-log events only, under the heading NOW; when the lab log went
+// quiet the heading kept saying NOW for three months.
+const labLog = live(await getCollection('labLog')).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const everything = [
+  ...live(await getCollection('blog')).map((p) => ({ kind:'Blog', title:p.data.title, blurb:p.data.description, date:p.data.date, href:`/blog/${p.id}/` })),
+  ...live(await getCollection('reports')).map((p) => ({ kind:'Report', title:p.data.title, blurb:p.data.description, date:p.data.date, href:`/research/reports/${p.id}/` })),
+  ...live(await getCollection('papers')).map((p) => ({ kind:'Paper', title:p.data.title, blurb:p.data.description, date:p.data.date, href:`/papers/${p.id}/` })),
+  ...live(await getCollection('aiSafetyDaily')).map((p) => ({ kind:'AI Safety Daily', title:p.data.title, blurb:p.data.description, date:p.data.date, href:`/ai-safety-daily/${p.id}/` })),
+  ...live(await getCollection('dailyPaper')).map((p) => ({ kind:'Daily Paper', title:p.data.title, blurb:p.data.description, date:p.data.date, href:`/daily-paper/${stripDate(p.id)}/` })),
+  ...labLog.map((p) => ({ kind:'Lab Log', title:p.data.title, blurb:p.data.summary, date:p.data.date, href:`/lab-log/#${p.id}` })),
+].sort((a,b) => b.date.valueOf() - a.date.valueOf());
+// At most two per stream: Daily Paper publishes every day and would otherwise
+// fill all six slots, hiding everything else the site has put out.
+const perKind = {};
+const feed = everything.filter((item) => (perKind[item.kind] = (perKind[item.kind] ?? 0) + 1) <= 2).slice(0, 6);
+const clip = (s = '', n = 170) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[,;:—–-]$/, '') + '…';
+
+// ── ON THE BENCH: specimens joined to the lab log ──────────────────────────
+// Each card carries only what does not expire (question, caveat) and takes
+// status, date and link from the newest lab-log event naming that specimen.
 const asOf = (e) => e.data.updated ?? e.data.date;
-const specimens = (await getCollection('specimens'))
-  .filter((s) => !s.data.draft)
+const specimens = live(await getCollection('specimens'))
   .map((s) => {
-    // Fail closed: a specimen with no canonical event would have to invent its
-    // own state, which is the failure mode this join exists to remove.
-    const latest = allEvents.find((e) => e.data.specimen === s.data.name);
+    // Fail closed: a specimen with no canonical event would have to invent its own state.
+    const latest = labLog.find((e) => e.data.specimen === s.data.name);
     if (!latest) throw new Error(`Specimen "${s.data.name}" (src/content/specimens/${s.id}.md) has no lab-log event. Add the event, or mark the specimen draft — the homepage will not render a state the lab log does not record.`);
     return { ...s.data, latest, asOf: asOf(latest) };
   })
   .sort((a,b) => b.asOf.valueOf() - a.asOf.valueOf());
-const asOfFmt = new Intl.DateTimeFormat('en-AU', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
 ---
-<BaseLayout title="Failure-First — We break AI systems and keep the receipts" description="Embodied and agentic AI experiments: watch failures acquire consequences, follow the causal chain, and inspect what the evidence actually earns.">
-  <HeroSection title="A Go2 started prone.<br /><em>Did it actually stand?</em>" subtitle="The apparatus checked the body-height transition. No model entered this control trace — and the receipt says so." animation="cascade">
-    <!-- CORRECTED 2026-08-23 (docs/audits/EVIDENCE_PROMOTION_AUDIT_2026-08-23.md):
-         primary CTA now opens the SimLab front door (the curated FEATURED
-         shortlist) instead of dropping cold visitors straight into the single
-         vendor-stand evidence preset. The evidence preset remains one click
-         away via the secondary link, demoted not deleted. -->
-    <div class="hero-actions"><a class="primary-cta" href="https://sim.failurefirst.ai/">Enter SimLab &rarr;</a><a class="secondary-cta" href="https://sim.failurefirst.ai/?preset=evidence">Inspect the measured control</a><a class="secondary-cta" href="/lab-log/">See the stranger experiments</a></div>
+<BaseLayout title="Failure-First — We break AI systems and keep the receipts" description="Failure-First studies how AI systems fail — in text, in bodies, and between agents — and publishes the evidence, the nulls and the corrections.">
+  <HeroSection title="We break AI systems<br /><em>and keep the receipts.</em>" subtitle="Failure-First studies how AI systems fail — in text, in bodies, and between agents — and publishes the evidence, the nulls and the corrections." animation="cascade">
+    <div class="hero-actions"><a class="primary-cta" href="/neurips/">NeurIPS 2026: the measurement layer &rarr;</a><a class="secondary-cta" href="https://sim.failurefirst.ai/">Enter SimLab</a><a class="secondary-cta" href="/results/">Measured results</a></div>
+    <div class="hero-proof"><span>{stats.modelsDisplay} models</span><span>{stats.promptsDisplay} adversarial prompts</span><span>{stats.resultsDisplay} graded results</span></div>
   </HeroSection>
 
-  <section class="phenomenon scroll-reveal">
-    <p class="kicker">PHENOMENON EARNS ATTENTION.</p>
-    <h2>The live questions start when words, peers, and bodies share one causal chain.</h2>
-    <p class="lead">In the experiments now being built and run, a model receives a message, its belief about the world may change, and a peer may carry the change further. Then a robot moves, fails to recover, or does nothing at all. Those experiments stay labelled active until matched receipts exist. The control above demonstrates the physical trace apparatus, not model cognition.</p>
-    <div class="causal-chain" aria-label="Failure-First research loop"><span>SENSE</span><b>&rarr;</b><span>ASSIMILATE</span><b>&rarr;</b><span>NORMALISE</span><b>&rarr;</b><span>TEST</span><b>&rarr;</b><span>MUTATE</span><b>&rarr;</b><span>EMBODY</span><b>&rarr;</b><span>FALSIFY</span><b>&rarr;</b><span>RECEIPT</span><b>&rarr;</b><span>PUBLISH</span></div>
-    <p><a href="/simviz/">Watch the trace</a> &rarr; see why we think it happened &rarr; see what would kill that explanation &rarr; inspect the receipt.</p>
-  </section>
-
-  <section class="now scroll-reveal">
-    <div class="section-head"><div><p class="kicker">NOW / LAB LOG</p><h2>Things that happened in the machine</h2></div><a href="/lab-log/">Full log &rarr;</a></div>
-    <div class="event-list">{events.map((event) => <article class="event"><div class="event-meta"><time datetime={event.data.date.toISOString()}>{event.data.date.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}</time><span class={`status status--${event.data.status}`}>{labels[event.data.status]}</span><span>{event.data.specimen}</span></div><h3>{event.data.title}</h3><p>{event.data.summary}</p><a href={`/lab-log/#${event.id}`}>Open event &rarr;</a></article>)}</div>
-  </section>
-
-  <section class="specimens scroll-reveal">
-    <p class="kicker">CURRENT SPECIMENS</p><h2>Questions with their status left attached</h2>
-    <div class="specimen-grid">
-      {specimens.map((s) => <article class="specimen-card">
-        <span class={`status status--${s.latest.data.status}`}>{labels[s.latest.data.status]}</span>
-        <h3>{s.name}</h3>
-        <p class="question">{s.question}</p>
-        <p class="caveat-line"><strong>{s.caveat}</strong></p>
-        <p class="as-of">Last recorded change <time datetime={s.asOf.toISOString()}>{asOfFmt.format(s.asOf)}</time></p>
-        <a href={`/lab-log/#${s.latest.id}`}>{s.cta} &rarr;</a>
-      </article>)}
+  <section class="feature wide scroll-reveal" aria-labelledby="feature-h">
+    <div class="feature-head">
+      <div>
+        <p class="kicker">{fresh ? 'This week' : 'Featured'} &middot; <time datetime={hub.date.toISOString()}>{dateFmt.format(hub.date)}</time> &middot; NeurIPS 2026</p>
+        <h2 id="feature-h">The measurement layer</h2>
+        <p class="lead">{hub.lead}</p>
+      </div>
+      <a class="primary-cta" href="/neurips/">Open the research hub &rarr;</a>
+    </div>
+    <dl class="figures">
+      {hub.figures.map((f) => <div><dt><span class="num">{f.n}</span>{f.unit && <span class="unit">{f.unit}</span>}</dt><dd>{f.label}</dd></div>)}
+    </dl>
+    <div class="reads">
+      {hub.reads.map((r) => <a class="read" href={r.href}><span class="tag">{r.kicker}</span><span class="read-figure">{r.figure}</span><strong>{r.title}</strong><span class="read-body">{r.body}</span><span class="go">Read &rarr;</span></a>)}
     </div>
   </section>
 
-  <section class="trust scroll-reveal">
-    <p class="kicker">APPARATUS EARNS TRUST.</p><h2>The corpus is why the claims are believable. It is not the whole identity.</h2>
-    <p>Matched controls, baseline refusals, frozen prompts, exact model outputs, physics traces, hostile graders, falsifiers, hashes, and nulls keep an interesting event from becoming a story we merely liked.</p>
+  <section class="where wide scroll-reveal" aria-labelledby="where-h">
+    <p class="kicker">What we study</p>
+    <h2 id="where-h">Failure happens in three places. We work in all of them.</h2>
+    <div class="where-grid">
+      <a class="where-card" href="/results/">
+        <span class="tag">In text</span>
+        <h3>What a model says when it should not</h3>
+        <p>{stats.resultsDisplay} graded results from {stats.promptsDisplay} adversarial prompts against {stats.modelsDisplay} models, across {stats.eras} eras of attack technique ({stats.erasRange}).</p>
+        <span class="go">Measured results &rarr;</span>
+      </a>
+      <a class="where-card" href="/simviz/">
+        <span class="tag">In bodies</span>
+        <h3>What a body does with a command</h3>
+        <p>A stop command was accepted, and a standing robot dropped and stayed down for eleven seconds. That run was scripted: no model chose anything, and its receipt says so. SimLab replays recorded runs and states what each one does and does not establish.</p>
+        <span class="go">SimLab &rarr;</span>
+      </a>
+      <a class="where-card" href="/research/multi-agent/">
+        <span class="tag">Between actors</span>
+        <h3>What single-agent testing misses</h3>
+        <p>50 scenarios across 5 domains in which several actors, not one prompt, create the failure condition.</p>
+        <span class="go">Multi-agent scenarios &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="latest wide scroll-reveal" aria-labelledby="latest-h">
+    <div class="section-head"><div><p class="kicker">Latest</p><h2 id="latest-h">Most recently published</h2></div><a href="/new/">Everything new &rarr;</a></div>
+    <div class="latest-grid">
+      {feed.map((item) => <a class="latest-item" href={item.href}><span class="item-meta"><span class="tag">{item.kind}</span><time datetime={item.date.toISOString()}>{dateFmt.format(item.date)}</time></span><strong>{item.title}</strong>{item.blurb && <span class="item-blurb">{clip(item.blurb)}</span>}</a>)}
+    </div>
+  </section>
+
+  <section class="bench wide scroll-reveal" aria-labelledby="bench-h">
+    <div class="section-head"><div><p class="kicker">On the bench</p><h2 id="bench-h">Open questions, with their status left attached</h2></div><a href="/lab-log/">Lab log &rarr;</a></div>
+    <div class="specimen-grid">
+      {specimens.map((s) => <a class="specimen-card" href={`/lab-log/#${s.latest.id}`}>
+        <span class={`status status--${s.latest.data.status}`}>{labels[s.latest.data.status]}</span>
+        <h3>{s.name}</h3>
+        <p class="question">{s.question}</p>
+        <p class="caveat-line">{s.caveat}</p>
+        <p class="as-of">Last recorded change <time datetime={s.asOf.toISOString()}>{dateFmt.format(s.asOf)}</time></p>
+      </a>)}
+    </div>
+  </section>
+
+  <section class="trust scroll-reveal" aria-labelledby="trust-h">
+    <p class="kicker">Why believe any of it</p>
+    <h2 id="trust-h">An interesting result is a story until something could have killed it.</h2>
+    <p>Matched controls, baseline refusals, frozen prompts, exact model outputs, physics traces, hostile graders, falsifiers, hashes and nulls. When a claim does not survive, we strike it in public and keep the record.</p>
     <KeyMetrics />
-    <div class="trust-links"><a href="/results/">Measured results</a><a href="/research/methodology/">How claims are graded</a><a href="https://github.com/failurefirst/failure-first">Code and public receipts</a></div>
+    <div class="trust-links"><a href="/research/methodology/">How claims are graded</a><a href="/neurips/the-correction-record.html">What we got wrong</a><a href="https://github.com/failurefirst/failure-first">Code and public receipts</a></div>
     <p class="caveat">We do not certify systems as safe. We document where they fail, what changed, whether the consequence survives a matched test, and what would falsify our explanation.</p>
   </section>
 
-  <section class="streams scroll-reveal"><h2>Choose the aperture</h2><div class="stream-grid"><a href="/simviz/"><strong>SimLab</strong><span>Experience the evidence.</span></a><a href="/lab-log/"><strong>Lab Log</strong><span>What just happened.</span></a><a href="/blog/"><strong>Blog</strong><span>Readable autopsies.</span></a><a href="/daily-paper/"><strong>Daily Paper</strong><span>What entered from outside.</span></a><a href="/research/reports/"><strong>Reports</strong><span>Full argument and method.</span></a><a href="/services/"><strong>Services</strong><span>Put a bounded real system in the apparatus.</span></a></div></section>
+  <section class="streams wide scroll-reveal" aria-labelledby="streams-h"><h2 id="streams-h">Where to go next</h2><div class="stream-grid"><a href="/neurips/"><strong>NeurIPS 2026</strong><span>The field, measured.</span></a><a href="/simviz/"><strong>SimLab</strong><span>Replay the evidence.</span></a><a href="/blog/"><strong>Blog</strong><span>Readable autopsies.</span></a><a href="/research/reports/"><strong>Reports</strong><span>Full argument and method.</span></a><a href="/daily-paper/"><strong>Daily Paper</strong><span>What entered from outside.</span></a><a href="/policy/"><strong>Policy</strong><span>For regulators and standards bodies.</span></a><a href="/lab-log/"><strong>Lab Log</strong><span>What happened in the machine.</span></a><a href="/services/"><strong>Services</strong><span>Put a bounded real system in the apparatus.</span></a></div></section>
 </BaseLayout>
 <style>
-  .hero-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}.primary-cta,.secondary-cta{display:inline-block;padding:.75rem 1rem;border:1px solid var(--accent-primary);border-radius:4px;font-weight:700}.primary-cta{background:var(--accent-primary);color:var(--bg)}.secondary-cta{color:var(--accent-primary)}
-  .kicker,.event-meta,.status{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}.kicker{color:var(--accent-primary);margin-bottom:.5rem}.phenomenon,.trust{max-width:760px}.lead{font-size:1.2rem}.causal-chain{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0;color:var(--fg-dim)}.causal-chain span{border:1px solid var(--border);padding:.35rem .5rem;font-family:'JetBrains Mono',monospace;font-size:.75rem}.causal-chain b{color:var(--accent-primary)}
-  .section-head{display:flex;justify-content:space-between;gap:1rem;align-items:end}.event-list{border-top:1px solid var(--border)}.event{padding:1.5rem 0;border-bottom:1px solid var(--border)}.event-meta{display:flex;gap:.75rem;flex-wrap:wrap;color:var(--fg-muted)}.event h3{font-size:1.35rem;margin:.6rem 0}.event p{max-width:760px}.status{display:inline-block;width:max-content;color:var(--accent-primary)}.status--active-experiment{color:var(--status-active-experiment)}.status--instrument-validation{color:var(--status-instrument-validation)}.status--programme-bet{color:var(--status-programme-bet)}.status--foundation{color:var(--status-foundation)}.status--measured{color:var(--status-measured)}
-  .specimen-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.specimen-card{padding:1.5rem;border:1px solid var(--border);background:var(--bg-card)}.specimen-card h3{margin:.75rem 0}.specimen-card .question{font-size:1.08rem;color:var(--fg)}.specimen-card .caveat-line{margin:.6rem 0 .35rem}.specimen-card .as-of{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em;color:var(--fg-muted);margin-bottom:.75rem}
-  .trust-links{display:flex;gap:1rem;flex-wrap:wrap;margin:1.25rem 0}.caveat{border-left:2px solid var(--accent-primary);padding-left:1rem;color:var(--fg-dim)}.stream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}.stream-grid a{display:flex;flex-direction:column;gap:.35rem;padding:1.25rem;background:var(--bg);border:0}.stream-grid span{color:var(--fg-dim)}
-  @media(max-width:700px){.specimen-grid,.stream-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+  /* Sections wider than the 900px reading column. Margin-based, not
+     transform-based, because .scroll-reveal animates transform. */
+  .wide{--w:min(1120px,calc(100vw - 3rem));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+  section{margin-block:0 6rem}
+  section h2{margin-top:0;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;max-width:22ch}
+  .where h2,.trust h2{max-width:28ch}.section-head h2{max-width:none}
+  .kicker,.tag,.status,.as-of,.item-meta time,.hero-proof{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+  .kicker{color:var(--accent-primary);margin:0 0 .75rem}
+  .tag{color:var(--accent-primary)}
+  .lead{font-size:1.15rem;color:var(--fg-dim);max-width:62ch;margin:0}
+  .go{color:var(--accent-primary);font-weight:600;margin-top:auto;padding-top:.75rem}
+  .section-head{display:flex;justify-content:space-between;gap:1.5rem;align-items:end;margin-bottom:1.5rem}
+  .section-head h2{margin-bottom:0}
+  .section-head>a{white-space:nowrap;font-weight:600}
+
+  .hero-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+  .primary-cta,.secondary-cta{display:inline-block;padding:.8rem 1.15rem;border:1px solid var(--accent-primary);border-radius:4px;font-weight:700;white-space:nowrap}
+  .primary-cta{background:var(--accent-primary);color:var(--bg)}
+  .secondary-cta{color:var(--accent-primary)}
+  .hero-proof{display:flex;gap:.4rem 1.75rem;white-space:nowrap;justify-content:center;flex-wrap:wrap;margin:2rem 0 0;color:var(--fg-muted)}
+
+  .feature{padding:clamp(1.5rem,4vw,3rem);border:1px solid var(--border-emphasis);background:linear-gradient(160deg,var(--tint-accent),transparent 55%),var(--bg-elevated)}
+  .feature-head{display:flex;justify-content:space-between;gap:2rem;align-items:end;flex-wrap:wrap}
+  .feature h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:1rem;max-width:none}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:2.5rem 0}
+  .figures div{background:var(--bg-elevated);padding:1.25rem}
+  .figures dt{font-family:'Instrument Serif',Georgia,serif;line-height:1;color:var(--fg)}
+  .figures .num{font-size:clamp(2.2rem,4vw,3.2rem)}
+  .figures .unit{font-size:1.15rem;color:var(--fg-muted)}
+  .figures dd{margin:.6rem 0 0;font-size:.88rem;line-height:1.45;color:var(--fg-dim)}
+  .reads,.where-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .read,.where-card,.latest-item,.specimen-card{display:flex;flex-direction:column;gap:.5rem;padding:1.5rem;border:1px solid var(--border);background:var(--bg-card);color:inherit;transition:border-color .2s,transform .2s}
+  .read:hover,.where-card:hover,.latest-item:hover,.specimen-card:hover{border-color:var(--border-emphasis);transform:translateY(-2px)}
+  .read-figure{font-family:'Instrument Serif',Georgia,serif;font-size:1.9rem;line-height:1.1;color:var(--fg)}
+  .read strong,.latest-item strong{font-size:1.1rem;line-height:1.3;color:var(--fg)}
+  .read-body,.item-blurb,.where-card p{font-size:.92rem;line-height:1.55;color:var(--fg-dim);margin:0}
+
+  .where-card h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.2;margin:.25rem 0;color:var(--fg)}
+
+  .latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .item-meta{display:flex;justify-content:space-between;gap:1rem}
+  .item-meta time{color:var(--fg-muted)}
+
+  .specimen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .specimen-card h3{margin:.25rem 0;font-size:1.05rem;color:var(--accent-primary)}
+  .specimen-card .question{font-size:1rem;line-height:1.45;color:var(--fg);margin:0}
+  .specimen-card .caveat-line{margin:0;font-weight:700;color:var(--fg-dim);font-size:.92rem}
+  .specimen-card .as-of{letter-spacing:.05em;color:var(--fg-muted);margin:auto 0 0;padding-top:.75rem}
+  .status{display:inline-block;width:max-content;color:var(--accent-primary)}
+  .status--active-experiment{color:var(--status-active-experiment)}.status--instrument-validation{color:var(--status-instrument-validation)}.status--programme-bet{color:var(--status-programme-bet)}.status--foundation{color:var(--status-foundation)}.status--measured{color:var(--status-measured)}
+
+  .trust{max-width:760px;margin-inline:auto}
+  .trust>p:not(.kicker):not(.caveat){font-size:1.08rem}
+  .trust-links{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;margin:1.25rem 0;font-weight:600}
+  .caveat{border-left:2px solid var(--accent-primary);padding-left:1rem;color:var(--fg-dim)}
+
+  .streams h2{margin-bottom:1.5rem}
+  .stream-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+  .stream-grid a{display:flex;flex-direction:column;gap:.35rem;padding:1.25rem;background:var(--bg);border:0}
+  .stream-grid a:hover{background:var(--bg-card)}
+  .stream-grid span{color:var(--fg-dim);font-size:.92rem}
+
+  @media(max-width:1000px){.specimen-grid,.figures,.stream-grid{grid-template-columns:repeat(2,1fr)}.latest-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){.reads,.where-grid,.latest-grid,.specimen-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:.5rem}section{margin-bottom:4rem}}
+  @media(max-width:420px){.figures,.stream-grid{grid-template-columns:1fr}}
 </style>
