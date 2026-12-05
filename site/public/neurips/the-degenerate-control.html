@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The null object — Failure First · NeurIPS 2026</title>
-<meta name="description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one are almost never the papers that check their graders.">
+<meta name="description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one barely overlap the papers that check their graders.">
 <style>
 /* ==========================================================================
    Failure First — NeurIPS 2026 research hub
@@ -334,14 +334,14 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://failurefirst.org/neurips/the-degenerate-control">
 <meta property="og:title" content="34 of 9,111 NeurIPS papers test a metric against nothing">
-<meta property="og:description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one are almost never the papers that check their graders.">
+<meta property="og:description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one barely overlap the papers that check their graders.">
 <meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="34 of 9,111 NeurIPS papers test a metric against nothing">
-<meta name="twitter:description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one are almost never the papers that check their graders.">
+<meta name="twitter:description" content="Thirty-four of 9,111 NeurIPS 2026 papers run a degenerate control: a null stand-in for the object under study. The rate is a hand adjudication of all 99 candidates the screen produced — precision 32.3% (Wilson 23.9–42.0) — and the papers that run one barely overlap the papers that check their graders.">
 <meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 </head>
 <body>
@@ -409,7 +409,9 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   passing, as a control for something else, or as a description of someone else’s method.</p>
   <p>Two more confirmed papers were recovered by a second probe built on object-naming rather than
   claim-shape — it read 30 of 142 new candidates and found 2 — which is where 34 comes from: 32 in the strict
-  pool, 2 outside it. The 34 are 0.37% of the corpus.</p>
+  pool, 2 outside it. The 34 are 0.37% of the corpus, and that is a <strong>detected floor, not a census</strong>:
+  the phrase “negative control” was not among the eighteen markers, so the four negative-control papers in the
+  34 arrived through other wording, and an unknown number like them did not.</p>
 </div>
 
 <div class="tablewrap">
@@ -528,36 +530,39 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   silently fixed: the searched field is part of the instrument.</p>
 </div>
 
-<h2 id="independence"><span class="section-num">06 — The spine</span>Three levels of the stack, three different communities</h2>
+<h2 id="independence"><span class="section-num">06 — The spine</span>Three levels of the stack, three separate instruments</h2>
 <div class="prose">
   <p>Three separate programmes in this campaign measured an absence, at three levels of the research stack.
-  At the <b>metric</b> level: none of the 34 verifier papers we read in full reports what a trivial baseline
-  achieves. At the <b>measurement</b> level: 7 of those 34 report any quantitative figure on how often their
-  own grader is wrong; 27 report none. At the <b>experiment</b> level: 34 of 9,111 papers run a degenerate
-  control.</p>
+  At the <b>metric</b> level: none of the twelve verifier papers we adjudicated under the earlier read states
+  what a trivial baseline achieves. At the <b>measurement</b> level: 7 of 34 verifier full texts report any
+  quantitative figure on how often their own grader is wrong; 25 report none. At the <b>experiment</b> level:
+  34 of 9,111 papers run a degenerate control.</p>
   <p>The tidy editorial move is to weld those into one thesis — <em>AI research does not check its
-  instruments</em> — and name a culture. That thesis is false, and the test that kills it is an intersection.
-  P5’s 34 control papers and P11’s 452 verifier-training papers overlap in exactly <strong>one</strong> paper,
-  where independence predicts <strong>1.69</strong> (Poisson P(X ≤ 1 | λ = 1.69) = 0.50). The populations do not
-  share members. They share a question.</p>
-  <p>So the claim is narrower and harder to dismiss: <strong>the same question — can this apparatus tell signal
-  from noise? — is asked at three levels, and at each level the people who ask it are not the people who ask
-  it at the next.</strong> There is no community to convert, no lab to name, no single norm repair that covers
-  all three. Each level needs its own fix, in its own venue, argued by its own reviewers.</p>
+  instruments</em> — and name a culture. The intersection is what stopped that sentence being written: P5’s 34
+  control papers and P11’s 452 verifier-training papers share <strong>exactly one paper</strong>, and a
+  topic-stratified null puts the expected overlap near one as well. The observation is what chance produces. It
+  is not evidence of independence.</p>
+  <p>With 34 and 452 papers against 9,111, that test cannot separate independence from mild dependence, and both
+  populations are abstract-screened, which attenuates any real overlap toward chance. So the defensible claim is
+  the narrow one: <strong>no evidence of clustering across levels</strong> — no visible subculture of people who
+  check at one level and not at the next. What follows is not “no single fix” as a finding about the field but a
+  fact about the apparatus: each level is measured by its own instrument, published in its own venue and read by
+  its own reviewers, and a norm that repairs one has no mechanism that reaches the other two. That is a claim
+  about where the reader has to look, which is the only claim this data can carry.</p>
 </div>
 
 <div class="figure">
   <div class="head">
-    <div class="title">Fig. 1 — One question, three populations, almost no overlap</div>
+    <div class="title">Fig. 1 — One question, three levels, and one paper in common</div>
     <div class="sub">Top: papers that do the check at each level, in their own population. Bottom left: the 34
-    control papers against all 9,111. Bottom right: how many of them we would expect to fall inside the 452
-    verifier papers by chance, against the one that does.</div>
+    control papers against all 9,111. Bottom right: the 452 verifier papers and the 34 control papers, with the
+    single paper that is in both.</div>
   </div>
   <div class="chart" id="c1"><div class="tooltip" id="tt1"></div></div>
   <div class="readouts">
-    <div class="readout"><div class="k">At the intersection</div><div class="v">1 <small>paper, of 34 and 452</small></div></div>
-    <div class="readout"><div class="k">Expected by chance</div><div class="v">1.69 <small>452 × 34 ÷ 9,111</small></div></div>
-    <div class="readout"><div class="k">Poisson P(X ≤ 1)</div><div class="v">0.50 <small>no clustering</small></div></div>
+    <div class="readout"><div class="k">Verifier papers</div><div class="v">452 <small>P11’s D2 population</small></div></div>
+    <div class="readout"><div class="k">Control papers</div><div class="v">34 <small>of 9,111</small></div></div>
+    <div class="readout"><div class="k">In both</div><div class="v">1 <small>not a population — an anecdote with a paper ID</small></div></div>
   </div>
   <div class="caption" id="cap1"></div>
 </div>
@@ -575,10 +580,12 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     <li><strong>Precision is a property of the pool, not of the field.</strong> 32.3% is what the lexicon did on
     the 99 candidates it produced. A different lexicon would have a different precision and a different
     denominator, which is why the loose instrument is published beside the strict one.</li>
-    <li><strong>The intersection test has almost no power.</strong> With 34 and 452 against 9,111, the expected
-    overlap is 1.69 and the test can rule out strong clustering, not mild dependence. Both populations are
-    abstract-screened and therefore noisy, and noise attenuates measured overlap toward chance — so the result
-    is weaker evidence for independence than it looks, and should be read in that direction.</li>
+    <li><strong>The intersection has almost no power, and it is not a test of independence.</strong> One paper
+    in common out of 34 and 452 is what a chance expectation of about one produces, whether the crude
+    452 × 34 ÷ 9,111 null or a topic-stratified one is used. What that rules out is strong clustering. It cannot
+    separate independence from mild dependence, and both populations are abstract-screened, so noise
+    attenuates any real overlap toward chance: the observation is weaker evidence for independence than it
+    looks, and it is not offered as evidence for independence at all.</li>
     <li><strong>One paper is not a population.</strong> The single paper at the intersection is an anecdote
     with a paper ID. It happens to run a norm-matched random-direction control inside a mechanistic
     interpretability paper that also trains a verifier, which is exactly what a shared practice would look
@@ -594,15 +601,18 @@ at three levels, in three communities that have stopped reading each other.</div
   <ol>
     <li><span class="r">01</span><span><code>runs/neurips2026/analysis/P5_degenerate_controls_across_fields.json</code> — every candidate, every confirmed hit with its verbatim span, precision over the 99, the recall probes, the by-role and by-locus census</span></li>
     <li><span class="r">02</span><span><code>runs/neurips2026/findings/P5_degenerate_controls_across_fields_2026-12-05.md</code> — the write-up: the coverage defect in the first pass, the 32× lexicon sensitivity, and what the practice is not</span></li>
-    <li><span class="r">03</span><span><code>runs/neurips2026/findings/T14_independence_2026-12-05.md</code> — the intersection test: 1 observed against 1.69 expected, Poisson p = 0.50, and its limits</span></li>
+    <li><span class="r">03</span><span><code>runs/neurips2026/findings/T14_independence_2026-12-05.md</code> — the intersection as first computed, retained as the record; its Poisson framing is superseded (see the note below)</span></li>
     <li><span class="r">04</span><span><code>runs/neurips2026/analysis/p14_adjudication.json</code> and <code>f3_body_adjudication.json</code> — the 34 verifier full texts and the 452-paper population the intersection is taken against</span></li>
     <li><span class="r">05</span><span><code>runs/neurips2026/analysis/degenerate_control_candidates.json</code>, <code>…_loose.json</code>, <code>…_discriminant.json</code> — the three query sets, so the instrument can be re-run or replaced</span></li>
     <li><span class="r">06</span><span><code>runs/neurips2026/PUBLICATION_BOUNDARY.md</code> row 25 — the ledger entry this page is built to, including the precision qualifier that must sit in the same paragraph as the rate</span></li>
   </ol>
   <p class="note">The rate and its precision are the ledger’s claim. The lexicon sensitivity, the by-role and
   by-locus composition and the recall floor are properties of this census instrument, published so that the
-  0.37% cannot be read as if it arrived without a method. The intersection figures are recomputed here from
-  P5 and P11 rather than typed: 452 × 34 ÷ 9,111 = 1.69, and the Poisson tail is evaluated from that λ.</p>
+  0.37% cannot be read as if it arrived without a method. <b>Why the overlap is no longer a test:</b> T14 first
+  put the expected overlap at 452 × 34 ÷ 9,111 and reported a Poisson tail. A topic-stratified null puts the
+  expectation near one instead, and at that λ non-rejection carries no information, so the page now reports
+  the count — one paper in both — and the direction of the bias rather than a p-value. The finding document is
+  the record of the earlier framing; it is not withdrawn as data, it is withdrawn as inference.</p>
 </section>
 
 <div class="footer">
@@ -612,7 +622,7 @@ at three levels, in three communities that have stopped reading each other.</div
 
 </div>
 
-<script type="application/json" id="data-controls">{"census":{"papers":9111,"hits":34,"rate":0.00373,"rate_pct":0.37,"rate_wilson_pct":[0.27,0.52],"precision":0.3232,"precision_wilson_pct":[23.9,42.0],"candidates_read":99,"candidates_confirmed":32,"candidates_other":67,"convention":"hit = constructs a deliberately meaningless/degenerate substitute AND reports whether a metric separates it from the real object"},"instruments":{"strict":{"markers":18,"candidates":99,"share_pct":1.09},"loose":{"markers":21,"candidates":3212,"share_pct":35.3},"pool_ratio":32,"shape_probe":{"markers":5,"candidates":558,"read":30,"share_pct":6.12},"naming_probe":{"markers":5,"candidates":142,"read":30,"hits":2}},"recall":{"miss_rate":0.0667,"miss_wilson_pct":[1.8,21.3],"undetected":9,"total":43,"total_pct":0.47,"caveat":"recall probe measured on a 30-item sample of an object-naming lexicon's unique candidates; upper bound of missed hits is wide"},"concentration":{"subfield":"Interpretability and accountability","hits":7,"corpus":235,"ratio":8.0,"share_of_hits_pct":20.6,"share_of_corpus_pct":2.6},"composition":{"by_role":{"debunk":12,"negctrl":4,"placebo":5,"self":13},"by_locus":{"mechanism":9,"metric":17,"method":2,"effect":6}},"nomenclature":{"sanity_check":1,"standard_practice":0,"corpus_phrase_users":4,"other_uses":3},"levels":[{"name":"Metric","sentence":"Does the paper report what a trivial baseline achieves?","did":0,"n":34,"what":"report a chance baseline","rate":"0 of 34","note":"row 04 · the 34 we read"},{"name":"Measurement","sentence":"Does the paper report how often its grader is wrong?","did":7,"n":34,"what":"report a quantitative validity figure","rate":"7 of 34 · 20.6%","note":"row 01 · same 34 papers"},{"name":"Experiment","sentence":"Does the experiment include a null object?","did":34,"n":9111,"what":"run a degenerate control","rate":"34 of 9,111 · 0.37%","note":"row 25 · the whole corpus"}],"field":{"papers":9111,"lit":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33],"rate":"0.37%"},"t14":{"verifier_population":452,"census_hits":34,"corpus":9111,"observed":1,"lambda":1.69,"pmf":[{"k":0,"p":0.1851},{"k":1,"p":0.3123},{"k":2,"p":0.2633},{"k":3,"p":0.1481},{"k":4,"p":0.0624},{"k":5,"p":0.0211},{"k":6,"p":0.0059},{"k":7,"p":0.0014}],"p_cdf":0.5,"source":"runs/neurips2026/findings/T14_independence_2026-12-05.md"},"examples":[{"paper_id":"140002","title":"The Dead Salmons of AI Interpretability","role":"debunk","locus":"mechanism","span":"feature attribution, probing, sparse auto-encoding, and even causal analyses can produce plausible-looking explanations for randomly initialized neural networks"},{"paper_id":"139059","title":"Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?","role":"debunk","locus":"metric","span":"three baselines that constrain SAE feature directions or their activation patterns to random values"},{"paper_id":"151652","title":"Youdunit: Single-Call Counterfactual Necessity in Multi-Agent LLM Systems","role":"negctrl","locus":"mechanism","span":"A replay sanity check confirms that all CF effects under identity intervention are exactly zero, validating the tape mechanism"}]}</script>
+<script type="application/json" id="data-controls">{"census":{"papers":9111,"hits":34,"rate":0.00373,"rate_pct":0.37,"rate_wilson_pct":[0.27,0.52],"precision":0.3232,"precision_wilson_pct":[23.9,42.0],"candidates_read":99,"candidates_confirmed":32,"candidates_other":67,"convention":"hit = constructs a deliberately meaningless/degenerate substitute AND reports whether a metric separates it from the real object"},"instruments":{"strict":{"markers":18,"candidates":99,"share_pct":1.09},"loose":{"markers":21,"candidates":3212,"share_pct":35.3},"pool_ratio":32,"shape_probe":{"markers":5,"candidates":558,"read":30,"share_pct":6.12},"naming_probe":{"markers":5,"candidates":142,"read":30,"hits":2}},"recall":{"miss_rate":0.0667,"miss_wilson_pct":[1.8,21.3],"undetected":9,"total":43,"total_pct":0.47,"caveat":"recall probe measured on a 30-item sample of an object-naming lexicon's unique candidates; upper bound of missed hits is wide"},"concentration":{"subfield":"Interpretability and accountability","hits":7,"corpus":235,"ratio":8.0,"share_of_hits_pct":20.6,"share_of_corpus_pct":2.6},"composition":{"by_role":{"debunk":12,"negctrl":4,"placebo":5,"self":13},"by_locus":{"mechanism":9,"metric":17,"method":2,"effect":6}},"nomenclature":{"sanity_check":1,"standard_practice":0,"corpus_phrase_users":4,"other_uses":3},"levels":[{"name":"Metric","sentence":"Does the paper report what a trivial baseline achieves?","did":0,"n":12,"what":"report a chance baseline","rate":"0 of 12","note":"row 04 · the twelve we adjudicated"},{"name":"Measurement","sentence":"Does the paper report how often its grader is wrong?","did":7,"n":34,"what":"report a quantitative validity figure","rate":"7 of 34 · 20.6%","note":"row 01 · same 34 papers"},{"name":"Experiment","sentence":"Does the experiment include a null object?","did":34,"n":9111,"what":"run a degenerate control","rate":"34 of 9,111 · 0.37%","note":"row 25 · the whole corpus"}],"field":{"papers":9111,"lit":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33],"rate":"0.37%"},"overlap":{"verifier":452,"census":34,"both":1,"corpus":9111,"source":"runs/neurips2026/analysis/P5_degenerate_controls_across_fields.json + p11_verifier_training.json"},"examples":[{"paper_id":"140002","title":"The Dead Salmons of AI Interpretability","role":"debunk","locus":"mechanism","span":"feature attribution, probing, sparse auto-encoding, and even causal analyses can produce plausible-looking explanations for randomly initialized neural networks"},{"paper_id":"139059","title":"Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?","role":"debunk","locus":"metric","span":"three baselines that constrain SAE feature directions or their activation patterns to random values"},{"paper_id":"151652","title":"Youdunit: Single-Call Counterfactual Necessity in Multi-Agent LLM Systems","role":"negctrl","locus":"mechanism","span":"A replay sanity check confirms that all CF effects under identity intervention are exactly zero, validating the tape mechanism"}]}</script>
 
 <script>
 (function(){
@@ -656,7 +666,7 @@ at three levels, in three communities that have stopped reading each other.</div
     var FO = narrow ? 9.5 : 11, FN = narrow ? 8.8 : 9.5;
     var fx = narrow ? 0 : 470;
     var s = el("svg", {viewBox: "0 0 " + W + " 900", role: "img",
-      "aria-label": "Three levels of checking, drawn at their own population scale, and a Poisson null for their overlap"});
+      "aria-label": "Three levels of checking drawn at their own population scale, the 9,111-paper field, and the single paper shared by the 452 verifier papers and the 34 control papers"});
     c1.insertBefore(s, c1.firstChild);
 
     /* --- top: three levels, each drawn at its own population scale --- */
@@ -714,39 +724,40 @@ at three levels, in three communities that have stopped reading each other.</div
       F.papers.toLocaleString() + " papers · " + F.lit.length + " degenerate controls · each cell one paper",
       {style: "fill:#87867F;font-size:" + (narrow ? 8.8 : 10.5) + "px"}));
 
-    /* --- the Poisson null for the overlap --- */
+    /* --- the overlap: two populations drawn to scale, one paper in both --- */
     var px = narrow ? 0 : 660;
-    var ptop = narrow ? top + rows * cell + 44 : top - 6;
+    var ptop = narrow ? top + rows * cell + 44 : top + 4;
     var pw = narrow ? W : W - px - 10;
-    var ph = narrow ? 110 : 230;
+    var ov = D.overlap;
+
     s.appendChild(txt(px, ptop + 10, "OVERLAP WITH THE 452 VERIFIER PAPERS",
       {style: "fill:#141413;font-size:" + (narrow ? 9 : 10.5) + "px;letter-spacing:.08em"}));
-    s.appendChild(txt(px, ptop + 25, "Poisson, λ = " + D.t14.lambda + " expected by chance",
+    s.appendChild(txt(px, ptop + 25, "two populations, one paper in both",
       {style: "fill:#87867F;font-size:" + FN + "px"}));
 
-    var pmf = D.t14.pmf, maxp = 0;
-    pmf.forEach(function(v){ if (v.p > maxp) maxp = v.p; });
-    var bw = pw / pmf.length - 6, base = ptop + 44 + ph;
-    pmf.forEach(function(v, k){
-      var h = (v.p / maxp) * ph;
-      var x = px + k * (bw + 6);
-      s.appendChild(el("rect", {x: x, y: base - h, width: bw, height: h,
-        fill: v.k === D.t14.observed ? "#D97757" : "#E3DACC", rx: 2}));
-      s.appendChild(txt(x + bw / 2, base + 11, String(v.k), {style: "fill:#87867F;font-size:9.5px;text-anchor:middle"}));
-    });
-    s.appendChild(el("line", {x1: px, x2: px + pw, y1: base, y2: base, "class": "axis"}));
-    s.appendChild(txt(px, base + 27, "papers at the intersection", {style: "fill:#87867F;font-size:" + FN + "px"}));
+    var vCols = 38, vCell = narrow ? 8.1 : 7.8, vR = narrow ? 2.1 : 2.0;
+    var yv = ptop + 54;
+    s.appendChild(txt(px, ptop + 46, ov.verifier + " verifier papers",
+      {style: "fill:#3D3D3A;font-size:" + FN + "px"}));
+    for (var vi = 0; vi < ov.verifier; vi++){
+      s.appendChild(el("circle", {
+        cx: (px + (vi % vCols) * vCell).toFixed(1),
+        cy: (yv + Math.floor(vi / vCols) * vCell).toFixed(1),
+        r: vR, fill: vi === 0 ? "#D97757" : "#E3DACC"}));
+    }
 
-    var obsK = D.t14.observed, obsH = (pmf[obsK].p / maxp) * ph;
-    s.appendChild(txt(px + obsK * (bw + 6) + bw / 2, base - obsH - 7, "observed",
-      {style: "fill:#B04A3F;font-size:9.5px;text-anchor:middle;font-weight:600"}));
-    s.appendChild(txt(px, base + 46, "P(X ≤ " + D.t14.observed + " | λ = " + D.t14.lambda + ") = " + D.t14.p_cdf,
-      {style: "fill:#141413;font-size:" + (narrow ? 10.5 : 11.5) + "px;font-family:ui-monospace,Menlo,monospace"}));
-    s.appendChild(txt(px, base + 61, "one paper, where chance alone predicts " + D.t14.lambda + ".",
-      {style: "fill:#87867F;font-size:" + FN + "px"}));
-
-    var fieldBottom = top + rows * cell + 24;
-    s.setAttribute("viewBox", "0 0 " + W + " " + Math.max(fieldBottom, base + 76));
+    var yc = yv + Math.ceil(ov.verifier / vCols) * vCell + 34;
+    s.appendChild(txt(px, yc - 8, ov.census + " control papers",
+      {style: "fill:#3D3D3A;font-size:" + FN + "px"}));
+    for (var ci = 0; ci < ov.census; ci++){
+      s.appendChild(el("circle", {
+        cx: (px + (ci % 17) * vCell).toFixed(1),
+        cy: (yc + Math.floor(ci / 17) * vCell).toFixed(1),
+        r: vR, fill: ci === 0 ? "#D97757" : "#E3DACC"}));
+    }
+    s.appendChild(txt(px, yc + Math.ceil(ov.census / 17) * vCell + 16,
+      "one paper is in both. Position carries no meaning.",
+      {style: "fill:#B04A3F;font-size:" + FN + "px"}));
 
     var hit = el("rect", {x: 0, y: top - 12, width: W, height: rows * cell + 24, "class": "hit"});
     hit.addEventListener("mousemove", function(ev){
@@ -763,9 +774,11 @@ at three levels, in three communities that have stopped reading each other.</div
   var cap = document.getElementById("cap1");
   cap.innerHTML = "<b>The rows are drawn at their own population scale — that is the finding.</b> " +
     "The first two rows are the same " + D.levels[0].n + " verifier papers asked two questions; the third is the " +
-    "whole corpus. The 34 clay cells are spaced evenly across the field: a count, not a map of where the papers sit. " +
-    "The intersection is " + D.t14.observed + " against an expectation of " + D.t14.lambda + ", and with n = 34 that " +
-    "test has little power to detect mild dependence.";
+    "whole corpus. The " + D.overlap.verifier + " verifier papers and the " + D.overlap.census +
+    " control papers share one paper, and a topic-stratified null expects about one as well, so the overlap " +
+    "cannot distinguish independence from mild dependence — it rules out strong clustering, not dependence. " +
+    "Positions in the two grids carry no meaning: the 34 clay cells in the field are spaced evenly, a count " +
+    "and not a map.";
 
   draw();
   var t;
