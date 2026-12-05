@@ -1,0 +1,33 @@
+/* Companion page: Which papers are Australian? Adds to ../site.css. */
+.seg.wrap{flex-wrap:wrap;margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:1px;height:150px;background:var(--paper);border:1px solid var(--g300);border-radius:6px;padding:10px 10px 0;overflow-x:auto;overflow-y:hidden}
+.bars button{flex:1 0 2px;min-width:2px;height:100%;padding:0;border:0;background:var(--g300);position:relative;cursor:pointer;transition:opacity .35s}
+.bars button i{position:absolute;left:0;right:0;bottom:0;background:var(--olive);transition:background .3s}
+.bars button b{position:absolute;left:0;right:0;top:0;height:4px;background:var(--rust)}
+.bars button.out{opacity:.16}
+.bars button[aria-pressed=true]{outline:2px solid var(--slate);outline-offset:0;z-index:2}
+.authors{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;padding:0;list-style:none}
+.authors li{font:12px var(--mono);padding:3px 7px;border-radius:3px;background:var(--g150);color:var(--slate)}
+.authors li.au{background:var(--olive);color:#fff}
+.rank{position:relative;background:var(--paper);border:1px solid var(--g300);border-radius:6px}
+.rank .row{position:absolute;left:0;right:0;height:34px;display:grid;grid-template-columns:minmax(120px,270px) 1fr 44px;gap:12px;align-items:center;padding:0 14px;transition:top .6s cubic-bezier(.2,.7,.2,1);font-size:14px}
+.rank .row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .track{position:relative;height:16px}
+.rank .ghost{position:absolute;left:0;top:0;bottom:0;border:1px solid var(--g300);border-radius:2px}
+.rank .fill{position:absolute;left:0;top:0;bottom:0;background:var(--olive);border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.rank .fill em{position:absolute;left:100%;top:0;margin-left:6px;font:normal 12px/16px var(--mono);color:var(--slate)}
+.rank .was{font:12px var(--mono);color:var(--g500);text-align:right}
+.rank .row.lead span{font-weight:600}
+.netwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+#netSvg{width:100%;height:auto;background:var(--paper);border:1px solid var(--g300);border-radius:6px;touch-action:manipulation}
+#netSvg line{stroke:var(--slate);transition:stroke-opacity .4s,stroke-width .4s}
+#netSvg circle{cursor:pointer;transition:r .5s,fill-opacity .3s}
+#netSvg text{font:11px var(--sans);fill:var(--slate);pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.netside{font-size:14px;background:var(--paper);border:1px solid var(--g300);border-radius:6px;padding:14px 16px;min-height:200px}
+.netside h4{margin:0 0 4px;font:600 16px var(--sans)}
+.netside p{margin:0 0 10px;color:var(--g500);font-size:13px}
+.netside ol{margin:0 0 12px;padding:0;list-style:none}
+.netside li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--g150);font-size:13.5px}
+.netside li em{font:normal 12px var(--mono);color:var(--g500)}
+.ledger.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.netwrap{grid-template-columns:1fr}.ledger.three{grid-template-columns:1fr}.rank .row{grid-template-columns:minmax(90px,150px) 1fr 30px;font-size:12.5px}}

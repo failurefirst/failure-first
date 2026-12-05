@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which papers are Australian? A count that depends on the question</title>
+<meta name="description" content="An interactive companion to Chain of custody. Choose what makes a paper Australian and watch the count, the leading institution and the collaboration network change.">
+<meta name="author" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Failure First">
+<meta property="og:title" content="Which papers are Australian?">
+<meta property="og:description" content="365 NeurIPS 2026 papers, or 173, or 65. The leading institution changes with the definition. Choose one and see.">
+<meta property="og:url" content="https://failurefirst.org/neurips/custody/australia/">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://failurefirst.org/neurips/custody/australia/">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="au.css">
+<script type="module" src="js/au.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <a href="../">Failure First · Chain of custody</a>
+  <span>A sixth hand-off: the place</span>
+</header>
+
+<main>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">NeurIPS 2026, held in Sydney</p>
+      <h1>Which papers are Australian?</h1>
+      <p class="lede"><span class="n" data-k="any_n" data-f="int">365</span> accepted papers carry an Australian institution somewhere in the author list. On <span class="n" data-k="first_n" data-f="int">173</span> of them the first author does. On <span class="n" data-k="all_n" data-f="int">65</span> every author does. Which number is Australia's depends on a choice nobody states.</p>
+    </div>
+    <div class="panel" aria-live="polite">
+      <p class="panel-q">Australian papers, where <span id="ruleText">at least one author gives an Australian institution</span></p>
+      <p class="bignum"><span id="bigN">365</span></p>
+      <p class="panel-sub"><span id="bigShare">4.0</span>% of the conference · most papers: <span id="bigLead">University of Sydney</span></p>
+      <div class="seg wrap" id="rules" role="group" aria-label="What makes a paper Australian">
+        <button type="button" data-rule="any" aria-pressed="true">Any author</button>
+        <button type="button" data-rule="first" aria-pressed="false">First author</button>
+        <button type="button" data-rule="last" aria-pressed="false">Last author</button>
+        <button type="button" data-rule="half" aria-pressed="false">Half or more</button>
+        <button type="button" data-rule="all" aria-pressed="false">Every author</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prose">
+  <p>A conference paper has no nationality. It has a list of authors, and each author typed an institution into a form. To say a paper is Australian, someone has to decide how much of that list must point here, and the usual answer, any author at all, is chosen because it is the easiest to compute.</p>
+  <p>The rule you pick above stays in force for everything below. Start with the papers themselves.</p>
+</section>
+
+<section id="strip">
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title">Every paper with an Australian affiliation, by how much of its author list is Australian</p>
+      <p class="fig-note" id="stripNote"></p>
+    </div>
+    <div id="bars" class="bars" role="img" aria-label="One bar per paper, ordered from fully Australian author lists to a single Australian author among many"></div>
+    <p class="key"><span class="k k-neg"></span>authors at Australian institutions <span class="k k-out"></span>authors elsewhere <span class="k k-pos"></span>first author is Australian</p>
+    <div id="paperCard" class="drawer" hidden></div>
+    <figcaption>One bar is one paper; its green part is the share of authors who gave an Australian institution. Papers the current rule leaves out are faded. Select a bar to see the paper. On <span class="n" data-k="one_au_author_n" data-f="int">162</span> of the <span class="n" data-k="n" data-f="int">365</span> papers, <span class="n" data-k="one_au_author_share" data-f="pct0">44</span>%, exactly one author is Australian.</figcaption>
+    <noscript><p class="nojs">Counts under each rule: any author 365; first author 173; last author 177; half or more 166; every author 65.</p></noscript>
+  </figure>
+  <div class="prose">
+    <p>The long tail on the right is the story of the headline count. Nearly half of "Australian" papers are another country's team with one Australian name on them, and the count treats that paper the same as one written entirely in Melbourne.</p>
+  </div>
+</section>
+
+<section id="rank">
+  <div class="prose">
+    <p class="eyebrow">The league table</p>
+    <h2>Who leads depends on the rule too</h2>
+    <p>Rankings of institutions get quoted more than totals do. Across the <span class="n" data-k="rule_n" data-f="int">5</span> rules here, <span class="n" data-k="leader_n" data-f="int">4</span> different institutions come first. Change the rule in the panel above, or here, and watch the order.</p>
+  </div>
+  <figure class="wide">
+    <div class="fig-head">
+      <p class="fig-title" id="rankTitle">Australian institutions by papers</p>
+      <div class="seg wrap" id="rules2" role="group" aria-label="What makes a paper Australian">
+        <button type="button" data-rule="any" aria-pressed="true">Any author</button>
+        <button type="button" data-rule="first" aria-pressed="false">First author</button>
+        <button type="button" data-rule="last" aria-pressed="false">Last author</button>
+        <button type="button" data-rule="half" aria-pressed="false">Half or more</button>
+        <button type="button" data-rule="all" aria-pressed="false">Every author</button>
+      </div>
+    </div>
+    <div id="rankRows" class="rank"></div>
+    <figcaption>Bars count papers that pass the rule and name the institution. The grey outline is the count under "any author", for comparison. The small figure on the right is the institution's rank under "any author". A paper naming two Australian institutions counts once for each.</figcaption>
+    <noscript><p class="nojs">Most papers under each rule: any author, University of Sydney; first author, University of New South Wales; last author, Monash University; every author, University of Melbourne.</p></noscript>
+  </figure>
+</section>
+
+<section id="net">
+  <div class="prose">
+    <p class="eyebrow">The network</p>
+    <h2>Who Australia writes with</h2>
+    <p><span class="n" data-k="foreign_paper_n" data-f="int">295</span> of the <span class="n" data-k="n" data-f="int">365</span> papers, <span class="n" data-k="foreign_share" data-f="pct0">81</span>%, also name an institution outside Australia. <span class="n" data-k="multi_au_n" data-f="int">109</span> name two or more Australian ones. Each shared paper is a tie. Select an institution to see its ties, and change the rule to see which of them survive it.</p>
+  </div>
+  <figure class="full">
+    <div class="fig-head">
+      <p class="fig-title" id="netTitle">Institutions joined by shared papers</p>
+      <div class="controls">
+        <div class="seg" id="ties" role="group" aria-label="Which ties to draw">
+          <button type="button" data-ties="all" aria-pressed="true">All ties</button>
+          <button type="button" data-ties="home" aria-pressed="false">Within Australia</button>
+          <button type="button" data-ties="away" aria-pressed="false">To abroad</button>
+        </div>
+      </div>
+    </div>
+    <div class="netwrap">
+      <svg id="netSvg" viewBox="0 0 1000 640" role="img" aria-label="Network of Australian institutions and their most frequent partner institutions abroad"></svg>
+      <div id="netSide" class="netside" aria-live="polite"></div>
+    </div>
+    <p class="key"><span class="k k-neg"></span>Australian institution <span class="k k-out"></span>partner abroad</p>
+    <figcaption>Circle area follows the number of papers passing the current rule. Lines join institutions that share at least one such paper, heavier for more. Positions are a force layout computed once from all ties and then held still, so that what moves when you change the rule is the evidence and not the picture. Australian institutions with a single paper and partners abroad with fewer than five shared papers are left off the drawing, though not out of the counts.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Set the rule to "every author" and the outer ring empties: of <span class="n" data-k="n" data-f="int">365</span> papers, <span class="n" data-k="all_n" data-f="int">65</span> were written with no institution abroad on the author list. Set it to "first author" and about half the ties go, which says that on roughly half of these papers the work was led from somewhere else, as far as author order can say anything.</p>
+    <p>The most frequent partner abroad is <span class="n" data-k="top_partner" data-f="raw">Nanyang Technological University</span>, on <span class="n" data-k="top_partner_n" data-f="int">22</span> papers.</p>
+    <p class="swap"><b>What stood in for the thing</b> A string typed into a form stood in for a place, and one matching name in a list stood in for a country's research.</p>
+  </div>
+</section>
+
+<section id="ledger">
+  <div class="prose">
+    <p class="eyebrow">The ledger</p>
+    <h2>What holds, and how firmly</h2>
+  </div>
+  <div class="ledger three">
+    <div class="col holds">
+      <h3>Holds <span>recounted from the author lists</span></h3>
+      <ul>
+        <li><span class="n" data-k="any_n" data-f="int">365</span> of <span class="n" data-k="corpus_n" data-f="int">9,111</span> papers name an Australian institution.<small>A lower bound: the matcher is built for precision</small></li>
+        <li>The count falls to <span class="n" data-k="first_n" data-f="int">173</span>, <span class="n" data-k="last_n" data-f="int">177</span>, <span class="n" data-k="half_n" data-f="int">166</span> or <span class="n" data-k="all_n" data-f="int">65</span> under four stricter rules.<small>Same matcher, same papers</small></li>
+        <li><span class="n" data-k="leader_n" data-f="int">4</span> different institutions lead across <span class="n" data-k="rule_n" data-f="int">5</span> rules.<small>Gaps at the top are a few papers wide</small></li>
+      </ul>
+    </div>
+    <div class="col suggested">
+      <h3>Suggested <span>depends on a convention</span></h3>
+      <ul>
+        <li>About half of these papers were led from outside Australia.<small>Author order means different things in different subfields</small></li>
+        <li>Australian machine learning is mostly international collaboration.<small><span class="n" data-k="foreign_share" data-f="pct0">81</span>% of papers name an institution abroad; one conference, one year</small></li>
+      </ul>
+    </div>
+    <div class="col not">
+      <h3>Not claimed <span>the data cannot say</span></h3>
+      <ul>
+        <li>Where anyone lives, was born, or did the work. An affiliation is a string an author typed.</li>
+        <li>Which rule is right. Each answers a different question.</li>
+        <li>That institution ranks differ by more than chance. The top few are within a handful of papers of each other under every rule.</li>
+        <li>Anything about individual researchers. No names are used on this page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="prose">
+  <p class="eyebrow">Method</p>
+  <h2>How this was counted</h2>
+  <p>Papers: NeurIPS 2026 accepted papers as listed on the conference's virtual site. An author counts as Australian when the institution they gave matches an audited list of <span class="n" data-k="au_inst_n" data-f="int">35</span> Australian institutions; the same matcher produced the campaign's published count, and this page's build stops if its total disagrees with that receipt. <span class="n" data-k="blank_authors" data-f="int">52</span> authors on these papers gave no institution and are counted as not Australian. An author who gave two Australian institutions counts toward both.</p>
+  <p>Institutions abroad are shown as the authors wrote them, lightly cleaned. Spelling variants of one institution have not been merged, so some partners are split across two circles and their ties are undercounted.</p>
+  <p>The longer analysis, including the three-year trend and the comparison with other countries, is in <a href="../../australia.html">Which way does Australia face?</a></p>
+  <p>Back to <a href="../">Chain of custody</a> or the <a href="../../">NeurIPS 2026 hub</a>. Independent research; errors are ours and corrections are welcome.</p>
+  <p class="sig">Failure First · December 2026</p>
+</section>
+
+</main>
+</body>
+</html>
