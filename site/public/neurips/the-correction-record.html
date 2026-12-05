@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The correction record — Failure First · NeurIPS 2026</title>
-<meta name="description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta name="description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <style>
 /* ==========================================================================
    Failure First — NeurIPS 2026 research hub
@@ -334,14 +334,14 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://failurefirst.org/neurips/the-correction-record">
 <meta property="og:title" content="The correction record: eleven findings we had to retract">
-<meta property="og:description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta property="og:description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The correction record: eleven findings we had to retract">
-<meta name="twitter:description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta name="twitter:description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 </head>
 <body>
@@ -356,7 +356,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     <span class="eyebrow">5 December 2026</span>
   </div>
   <h1>The correction record</h1>
-  <p class="lede">Eleven corrections in one campaign. Four were ordinary implementation errors. Two were numbers
+  <p class="lede">Thirteen corrections in one campaign. Four were ordinary implementation errors. Two were numbers
   computed correctly that answered a different question than the sentence they sat in. Two were framing errors a
   reader could have caught in nine seconds. <strong>And three were found only when an audit stopped reading our
   prose and went back to the rows.</strong></p>
@@ -620,6 +620,54 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     <span class="mono">taxonomy_check</span>, <span class="mono">topic_mix.crosswalk_2024_to_2026</span>;
     <span class="mono">contribution_trend.json</span> for the surviving pair</div>
   </article>
+
+  <article class="entry" data-class="denominator">
+    <div class="top">
+      <h3>12 · The sevenfold abstract gap</h3>
+      <div class="when">2026-12-05 · DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>Abstracts undercount verifier reporting by
+      <strong>seven times</strong> — one statement in the abstracts against seven in the bodies of the same
+      papers.</div>
+      <div class="box now"><span class="k">Measured</span>The adjudicated papers were drawn from those
+      whose abstracts say nothing, so the abstract rate is near zero <em>by construction</em>; and the
+      discordant cell that would falsify it is structurally empty, because an abstract summarises the body.
+      The test had nothing to test. What stands: <strong>six of the seven say it in the body and not the
+      abstract</strong>, which is the useful sentence for anyone screening related work.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>A paired table is the most persuasive object in
+    statistics — the same papers, two columns, a test. Both columns came from a sample selected on the left
+    one. Nobody checks the selection rule when the p-value is small and the story is good, and we did not.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/p14_adjudication.json</span> →
+    <span class="mono">denominators.silent_reproduced</span>, <span class="mono">paired</span>;
+    <span class="mono">runs/neurips2026/findings/P20_codex_qa_2026-12-05.md</span> §0.1</div>
+  </article>
+
+  <article class="entry" data-class="instrument">
+    <div class="top">
+      <h3>13 · The three absences “do not share a population”</h3>
+      <div class="when">2026-12-05 · INSTRUMENT</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>The checks sit in different communities: the null-object
+      papers and the verifier papers intersect once, against an expected overlap under independence, so no
+      single practice would fix all three.</div>
+      <div class="box now"><span class="k">Measured</span>Wrong null for a fixed-margin problem. Stratified by
+      topic the expectation falls to about <strong>one</strong>, and one observed against about one is chance.
+      Non-rejection at that size cannot separate independence from mild dependence, and two of the three
+      “populations” were, in part, the same papers. What stands: <strong>no evidence of strong
+      clustering</strong>.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The arithmetic was one line and looked decisive.
+    “No overlap” reads as a finding; an expected count of about one has almost no power to detect anything
+    short of gross clustering, so the test could not have failed. A test that cannot fail is not evidence.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/findings/T14_independence_2026-12-05.md</span>;
+    <span class="mono">analysis/P5_degenerate_controls_across_fields.json</span>,
+    <span class="mono">analysis/p11_verifier_training.json</span>; correction in
+    <span class="mono">PUBLICATION_BOUNDARY.md</span> row 30</div>
+  </article>
+
 </div>
 
 <h2 id="propagation"><span class="section-num">03 — Propagation</span>Correcting 83 documents without rewriting them</h2>
