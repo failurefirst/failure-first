@@ -361,16 +361,35 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   <p class="lede">Every claim on this hub about silence was measured in <strong>abstracts</strong>. This year the
   Evaluations &amp; Datasets track published its reviews — the only place a third party has ever judged our
   construct. In the same track, in the same year, papers state a numeric check of their own instrument in
-  <strong>5.0%</strong> of abstracts, and reviewers demand exactly that artefact in <strong>48.8%</strong> of
-  papers. Where the gate is observable, <strong>the gate asks</strong> — about ten times more often than
-  abstracts volunteer.</p>
+  <strong>5.0%</strong> of abstracts, and reviewers demand exactly that artefact in <strong>between 37% and
+  69%</strong> of papers depending on which retrieval and which blinded reading you use. Where the gate is
+  observable, <strong>the gate asks</strong> — several times more often than abstracts volunteer, though how
+  many times is not a number this study can defend.</p>
   <div class="metastrip">
     <span><b>Track</b> 970 papers</span>
     <span><b>Abstracts coded</b> 200 · blind</span>
-    <span><b>Reviews adjudicated</b> 127 · on 43 papers</span>
+    <span><b>Reviews adjudicated</b> 127 · 43 papers; 171 recovered · 54 papers</span>
     <span><b>Second rater</b> κ = 0.70 on 7 papers</span>
   </div>
 </header>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTED 2026-12-05 — THIS STUDY IS UNSTABLE,
+  AND THAT IS NOW THE RESULT</p>
+  <p style="margin-top:8px">An independent review re-ran the retrieval and found that the 48.8% below was
+  computed on <strong>43</strong> papers because reviews were lost between retrieval snapshots. Merging the
+  saved snapshots recovered <strong>171</strong> distinct official reviews for <strong>54</strong> of the 60
+  sampled papers. Two blinded recodings on the pre-registered primary population — the <strong>51</strong>
+  papers that build a measuring instrument — put the demand rate at <strong>68.6%</strong> and
+  <strong>64.7%</strong>, against <strong>37.3%</strong> in the original adjudication of the same 51 papers.
+  <strong>Three readings of one question, from one dataset, spanning 37% to 69%.</strong> The threshold we
+  missed “by one paper” does not survive this. Neither point estimate replaces the old one: the readers come
+  from the same model family, six instrument-building papers still have no recovered reviews, and the
+  judgement boundary — is a stronger baseline a validation of the <em>instrument</em>? — is genuinely
+  contestable. What this page can now claim is what it is actually a demonstration of: <strong>a conclusion
+  about this population moves under plausible retrieval and coding choices, and the movement is larger than
+  the effect being measured.</strong></p>
+</div>
 
 <h2 id="question"><span class="section-num">01 — The question</span>Is the silence about the field, or about the document?</h2>
 <div class="prose">
@@ -406,7 +425,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
       </tr>
       <tr>
         <td><b>Review — narrow</b></td>
-        <td>Demands a specific validation artefact: an error rate, a held-out set, an agreement statistic for <em>this</em> instrument</td>
+        <td>Demands a specific validation artefact: an error rate, a held-out set, an agreement statistic for <em>this</em> instrument. <span class="tiny">Original adjudication; see §03 for the recovered retrievals, which move this rate by tens of points.</span></td>
         <td class="num">43</td>
         <td class="num"><b>48.8%</b></td>
         <td class="num">34.6–63.3</td>
@@ -444,7 +463,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   not been run.</p>
 </div>
 
-<h2 id="falsifier"><span class="section-num">03 — The falsifier</span>Two branches were written down before the reviews were opened</h2>
+<h2 id="falsifier"><span class="section-num">03 — The instability</span>Three readings of one question, from one dataset</h2>
 <div class="prose">
   <p>The protocol fixed two outcomes in advance. If the gate is strict, the narrow rate should be at least half.
   If the gate does not ask, it should fall below a quarter. Neither held:</p>
@@ -463,23 +482,51 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 </div>
 
 <div class="prose">
-  <p>H2 is dead, which is the result that matters for the campaign: this gate is not indifferent. H1 is missed by
-  one paper, which means the honest statement is that the gate asks <em>about half the time</em>, and the
-  design cannot distinguish "half" from "just over half". Reporting the miss rather than rounding it into a
-  win is the whole point of writing the branch down first.</p>
+  <p>Those branches were the right thing to write down, and reading them as a near-miss was the wrong thing to
+  do with them. Once the lost reviews were recovered and the pre-registered population was used, the same
+  question gave three different answers:</p>
 </div>
 
-<h2 id="penalty"><span class="section-num">04 — The penalty that isn't</span>Disclosure does not cost a paper marks</h2>
+<div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Reading</th><th>Population</th><th class="num">Demand</th><th class="num">Rate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Original adjudication, as published</td><td>43 papers with a retrieved review</td><td class="num">21</td><td class="num">48.8%</td></tr>
+      <tr><td>Same population, restricted to instrument builders</td><td>51 papers</td><td class="num">19</td><td class="num">37.3%</td></tr>
+      <tr><td>Blinded recode A, on recovered reviews</td><td>51 papers</td><td class="num">35</td><td class="num">68.6%</td></tr>
+      <tr><td>Blinded recode B, on recovered reviews</td><td>51 papers</td><td class="num">33</td><td class="num">64.7%</td></tr>
+    </tbody>
+  </table>
+</div>
+
 <div class="prose">
-  <p>A natural objection: reviewers demand validation because demanding is cheap, and a paper that admits its
-  instrument is imperfect gets punished for candour. The ratings say otherwise. Papers that drew the narrow
-  demand averaged <strong>4.32</strong> against <strong>4.45</strong> for those that did not — a difference of
-  a seventh of a point, on twenty papers a side, with overlapping distributions. Reviewers who raised the
-  objection were if anything <em>more</em> confident in their assessment, not less.</p>
-  <p>So the disclosure-penalty hypothesis is dead, and it is reported here as a null rather than spun into a
-  mechanism. Two things follow. First, an author has no evident scoring reason to leave a validation result
-  out. Second, the reason it is absent is probably not strategic concealment at all — it is that the artefact
-  was never produced, which is a different problem with a different fix.</p>
+  <p>The spread is 37% to 69% on the same dataset and the same stated question, and it is not noise: the
+  movement is systematic in both directions. The original adjudication read abstracts-plus-reviews with a
+  strict artefact rule; the recodes read the full recovered review text and counted eight of the eleven
+  previously unlabelled papers as demands. Two worked examples are kept with the data, because the boundary
+  is the finding: one reviewer asked for inter-rater agreement on an automated failure classification — an
+  unambiguous demand. Another asked whether a stronger CPU baseline would change the model ordering — a
+  benchmark comparison that a reasonable reader would not call validation of the instrument.</p>
+  <p>So the honest claim is not that the gate asks half the time, and not that it asks two-thirds of the time.
+  It is that <strong>this construct does not have a stable rate at this sample size</strong>, because the
+  coding boundary is genuinely contestable and the retrieval was lossy in a direction nobody had checked. That
+  is a worse number to headline and a much better thing to know.</p>
+</div>
+
+<h2 id="penalty"><span class="section-num">04 — The incentive question</span>We measured the wrong variable, and the right one is too sparse</h2>
+<div class="prose">
+  <p>This section previously concluded that disclosure costs nothing, comparing ratings for papers whose
+  <em>reviewer</em> demanded validation (4.32) against papers whose reviewer did not (4.45). That answers a
+  different question. Whether disclosure is penalised depends on what the <em>author</em> did, not what the
+  reviewer asked. Grouped by author disclosure instead — nine papers that state a check in the abstract
+  against 174 that do not — the means are <strong>4.454</strong> and <strong>4.406</strong>, and the medians are
+  <strong>identical at 4.333</strong>.</p>
+  <p>Nine disclosers cannot settle an incentive question, and the honest statement is that the question is
+  <strong>open</strong>. The earlier conclusion is withdrawn; the replacement is not the opposite conclusion
+  but the admission that this design was never able to answer it. A campaign that keeps announcing dead
+  mechanisms has to be willing to announce a dead <em>test</em>.</p>
 </div>
 
 <h2 id="instrument"><span class="section-num">05 — The instrument</span>Forty-three papers, and everything this measurement cannot see</h2>
@@ -529,7 +576,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   </table>
 </div>
 
-<script type="application/json" id="data-gate">{"track_papers":970,"sampled":200,"with_reviews":199,"reviews_retrieved":580,"mean_reviews_per_paper":2.91,"papers_without_reviews":17,"adjudication_sample":60,"adjudicated_papers":43,"adjudicated_reviews":127,"abstract_n":200,"abstract_strict_pct":5.0,"abstract_wilson_pct":[2.7,9.0],"abstract_loose_pct":7.0,"gate_narrow_n":43,"gate_narrow_pct":48.8,"gate_narrow_wilson_pct":[34.6,63.3],"gate_broad_pct":97.7,"gate_broad_wilson_pct":[87.9,99.6],"rating_with_demand":4.32,"rating_without_demand":4.45,"confidence_with_demand":3.74,"confidence_without_demand":3.542,"kappa":0.7,"kappa_papers":7,"prefix_collision_reviews":76,"prefix_collision_range":[230,239],"term_filter_reviews_before":418,"falsifier_h1_pct":50,"falsifier_h2_pct":25,"abstract_word_budget":300}</script>
+<script type="application/json" id="data-gate">{"track_papers":970,"sampled":200,"with_reviews":199,"reviews_retrieved":580,"mean_reviews_per_paper":2.91,"papers_without_reviews":17,"adjudication_sample":60,"adjudicated_papers":43,"adjudicated_reviews":127,"abstract_n":200,"abstract_strict_pct":5.0,"abstract_wilson_pct":[2.7,9.0],"abstract_loose_pct":7.0,"gate_narrow_n":43,"gate_narrow_pct":48.8,"gate_narrow_wilson_pct":[34.6,63.3],"gate_broad_pct":97.7,"gate_broad_wilson_pct":[87.9,99.6],"rating_with_demand":4.32,"rating_without_demand":4.45,"confidence_with_demand":3.74,"confidence_without_demand":3.542,"kappa":0.7,"kappa_papers":7,"prefix_collision_reviews":76,"prefix_collision_range":[230,239],"term_filter_reviews_before":418,"recovered_reviews":171,"recovered_papers":54,"builders_n":51,"builders_original_demand":19,"published_original_yes":21,"published_original_n":43,"builders_original_pct":37.3,"recode_a_yes":35,"recode_a_pct":68.6,"recode_b_yes":33,"recode_b_pct":64.7,"builders_without_reviews":6,"disclosed_n":9,"disclosed_mean":4.454,"not_disclosed_n":174,"not_disclosed_mean":4.406,"disclosure_median":4.333,"falsifier_h1_pct":50,"falsifier_h2_pct":25,"abstract_word_budget":300}</script>
 
 </div>
 </body>

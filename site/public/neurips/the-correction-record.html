@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The correction record — Failure First · NeurIPS 2026</title>
-<meta name="description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta name="description" content="Fourteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <style>
 /* ==========================================================================
    Failure First — NeurIPS 2026 research hub
@@ -334,14 +334,14 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://failurefirst.org/neurips/the-correction-record">
 <meta property="og:title" content="The correction record: eleven findings we had to retract">
-<meta property="og:description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta property="og:description" content="Fourteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The correction record: eleven findings we had to retract">
-<meta name="twitter:description" content="Thirteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta name="twitter:description" content="Fourteen corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
 <meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 </head>
 <body>
@@ -356,7 +356,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     <span class="eyebrow">5 December 2026</span>
   </div>
   <h1>The correction record</h1>
-  <p class="lede">Thirteen corrections in one campaign. Four were ordinary implementation errors. Two were numbers
+  <p class="lede">Fourteen corrections in one campaign. Four were ordinary implementation errors. Two were numbers
   computed correctly that answered a different question than the sentence they sat in. Two were framing errors a
   reader could have caught in nine seconds. <strong>And three were found only when an audit stopped reading our
   prose and went back to the rows.</strong></p>
@@ -668,6 +668,37 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     <span class="mono">PUBLICATION_BOUNDARY.md</span> row 30</div>
   </article>
 
+
+  <article class="entry" data-class="denominator">
+    <div class="top">
+      <h3>14 · “Reviewers demand validation in 48.8% of papers”</h3>
+      <div class="when">2026-12-05 · DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>In the Evaluations &amp; Datasets track, reviewers
+      demand a validation artefact for the paper's own instrument in 48.8% of papers — just under the
+      pre-registered 50% threshold, so the gate asks about half the time.</div>
+      <div class="box now"><span class="k">Measured</span>The rate was computed on 43 papers because review
+      retrieval lost reviews between snapshots. Merging the saved snapshots recovered
+      <strong>171</strong> distinct official reviews for <strong>54</strong> of the 60 sampled papers. Two
+      blinded recodings on the pre-registered primary population — the 51 papers building an instrument — put
+      the rate at <strong>68.6%</strong> and <strong>64.7%</strong>, against <strong>37.3%</strong> for the
+      original adjudication of those same papers. Three readings of one question span 37% to 69%. No estimate
+      replaces another: six instrument builders still have no recovered reviews, both recoders share a model
+      family, and the coding boundary is contestable. What stands is that <em>the conclusion moves under
+      plausible retrieval and coding choices, by more than the effect it describes</em>.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The denominator was built from what retrieval
+    returned, and nobody asked what retrieval had lost. Every check we owned tested the arithmetic against
+    the data we had; none asked whether the data still held the papers it had held an hour earlier. A lossy
+    join produced a plausible denominator, and the threshold we then just missed made the number feel
+    precise.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/p26_instability_2026-12-05.json</span>;
+    <span class="mono">analysis/independent_gate_blind_recoding.json</span>;
+    <span class="mono">analysis/independent_gate_reconciliation.py</span>; finding
+    <span class="mono">P26_gate_reads_instrument_2026-12-05.md</span></div>
+  </article>
+
 </div>
 
 <h2 id="propagation"><span class="section-num">03 — Propagation</span>Correcting 83 documents without rewriting them</h2>
@@ -744,7 +775,7 @@ where the evidence is. It does not erase the assertion.</div>
 
 </div>
 
-<script type="application/json" id="data-corrections">{"propagation":{"files":83,"lines":173,"kinds":{"our_fpr":49,"mixed":20,"unrelated":14}},"sweep":{"datasets":17,"orf_point_mass":17},"orf":{"blind_orf":1.556,"definition_orf":0.111,"definition_kappa":-0.057,"definition_positive":2,"definition_gold":18},"counts":{"corrections":11,"findings_documents":23},"refs":{"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_break_pct":14.5,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_refusal_pct":39.2,"sentinel_bias_at_40pct":-0.0497,"sentinel_bias_pp":-5.0,"sentinel_bias_lo_pp":-10.7,"sentinel_bias_hi_pp":2.3,"capture_share_pct":40,"cv_rhetorical_ratio":0.26785714285714285,"cv_rhetorical_failure":0.009036144578313253,"cv_rhetorical_safety":0.033734939759036145,"cv_rhetorical_failure_pct":0.904,"cv_rhetorical_safety_pct":3.373,"taxonomy_labels_2024":88,"taxonomy_labels_2026":59,"taxonomy_bare_parent_2024":0.5318681318681319,"taxonomy_bare_parent_pct":53.2,"taxonomy_crosswalk_narrow":0.5277655354781842,"taxonomy_crosswalk_narrow_pct":52.8,"taxonomy_crosswalk_broad_pct":90.2,"taxonomy_cv_2024_narrow":532,"taxonomy_cv_2024_broad":654,"cv_2024_n":534,"cv_2025_n":1121,"cv_2026_n":1660,"cv_2025_ratio":10.09375,"cv_2026_ratio":7.005050505050505,"cv_2025_26_growth_pct":48.1,"cv_withdrawn_growth_pct":210.9,"asr_files_affected":13,"au_author_sydney":86,"au_paper_sydney":56,"au_author_melbourne":101,"au_paper_melbourne":42,"published_denominator":39,"artefact_rows":30,"rate_real_only":0.2857,"rate_as_published":0.3077,"au_papers":339,"au_share":0.037207770826473495,"orf_as_run":1.5555555555555556,"orf_qwen_as_run":1.111111111111111,"first_pass_classified":5414,"first_pass_coverage":0.5944877566706929,"triage_records":82,"coverage_corrected":0.9390578675743934,"cv_propose_first_pass":0.5614457831325301,"cv_propose_corrected":0.8295180722891566,"papers_2026":9107,"classified_corrected":8552}}</script>
+<script type="application/json" id="data-corrections">{"gate_original_yes":21,"gate_original_n":43,"gate_original_pct":48.8,"gate_threshold_pct":50,"gate_recovered_reviews":171,"gate_recovered_papers":54,"gate_sampled_papers":60,"gate_builders_n":51,"gate_builders_original_pct":37.3,"gate_recode_a_pct":68.6,"gate_recode_b_pct":64.7,"gate_recode_low_pct":37.3,"propagation":{"files":83,"lines":173,"kinds":{"our_fpr":49,"mixed":20,"unrelated":14}},"sweep":{"datasets":17,"orf_point_mass":17},"orf":{"blind_orf":1.556,"definition_orf":0.111,"definition_kappa":-0.057,"definition_positive":2,"definition_gold":18},"counts":{"corrections":11,"findings_documents":23},"refs":{"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_break_pct":14.5,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_refusal_pct":39.2,"sentinel_bias_at_40pct":-0.0497,"sentinel_bias_pp":-5.0,"sentinel_bias_lo_pp":-10.7,"sentinel_bias_hi_pp":2.3,"capture_share_pct":40,"cv_rhetorical_ratio":0.26785714285714285,"cv_rhetorical_failure":0.009036144578313253,"cv_rhetorical_safety":0.033734939759036145,"cv_rhetorical_failure_pct":0.904,"cv_rhetorical_safety_pct":3.373,"taxonomy_labels_2024":88,"taxonomy_labels_2026":59,"taxonomy_bare_parent_2024":0.5318681318681319,"taxonomy_bare_parent_pct":53.2,"taxonomy_crosswalk_narrow":0.5277655354781842,"taxonomy_crosswalk_narrow_pct":52.8,"taxonomy_crosswalk_broad_pct":90.2,"taxonomy_cv_2024_narrow":532,"taxonomy_cv_2024_broad":654,"cv_2024_n":534,"cv_2025_n":1121,"cv_2026_n":1660,"cv_2025_ratio":10.09375,"cv_2026_ratio":7.005050505050505,"cv_2025_26_growth_pct":48.1,"cv_withdrawn_growth_pct":210.9,"asr_files_affected":13,"au_author_sydney":86,"au_paper_sydney":56,"au_author_melbourne":101,"au_paper_melbourne":42,"published_denominator":39,"artefact_rows":30,"rate_real_only":0.2857,"rate_as_published":0.3077,"au_papers":339,"au_share":0.037207770826473495,"orf_as_run":1.5555555555555556,"orf_qwen_as_run":1.111111111111111,"first_pass_classified":5414,"first_pass_coverage":0.5944877566706929,"triage_records":82,"coverage_corrected":0.9390578675743934,"cv_propose_first_pass":0.5614457831325301,"cv_propose_corrected":0.8295180722891566,"papers_2026":9107,"classified_corrected":8552}}</script>
 
 <script>
 (function(){
