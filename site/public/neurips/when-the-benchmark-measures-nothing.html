@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the benchmark measures nothing — Failure First · NeurIPS 2026</title>
+<meta name="description" content="Capture failure: how a non-response becomes a data point, why the artefact effect runs in both directions, and the 44-row recount plus a leaderboard you can move.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/when-the-benchmark-measures-nothing.html">
+<meta property="og:title" content="When the benchmark measures nothing: 30 of 39 rows weren&#x27;t model responses">
+<meta property="og:description" content="Capture failure: how a non-response becomes a data point, why the artefact effect runs in both directions, and the 44-row recount plus a leaderboard you can move.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the benchmark measures nothing: 30 of 39 rows weren&#x27;t model responses">
+<meta name="twitter:description" content="Capture failure: how a non-response becomes a data point, why the artefact effect runs in both directions, and the 44-row recount plus a leaderboard you can move.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html" aria-current="page">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 01 · Capture validity</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">Simulation over 67 reference verdicts</span>
+  </div>
+  <h1>When the benchmark measures nothing</h1>
+  <p class="lede">A failed request can become a data point. When it does, the reported rate stops describing the
+  model and starts describing the pipeline — and there is <strong>one line of algebra</strong> that shows exactly
+  how far it moves. The direction is not fixed. <strong>An error string graded as a refusal makes a system look
+  safer; one graded as compliance makes it look worse.</strong> Most grading pipelines report neither.</p>
+  <div class="metastrip">
+    <span><b>Substrate</b> 67 items with a 2-of-2 reference panel</span>
+    <span><b>Design</b> 40 seeds per cell, three missingness mechanisms</span>
+    <span><b>Anchor</b> our own 44-row benign baseline</span>
+  </div>
+</header>
+
+<h2 id="law"><span class="section-num">01 — The law</span>Reported is not measured</h2>
+<div class="prose">
+  <p>If a fraction <span class="mono">f</span> of requests never produce a model response, and the pipeline
+  assigns those artefacts some “break rate” <span class="mono">q</span> while the true rate is
+  <span class="mono">p</span>, the reported rate is:</p>
+</div>
+
+<div class="code">
+<span class="cm">// reported = (1 − f)·p + f·q</span><br>
+<span class="kw">bias</span>      = reported − p = <span class="str">f · (q − p)</span>
+</div>
+
+<div class="callout">
+  <p><strong>The sign is set by the pipeline, not the model.</strong> If your grader calls an error string
+  <span class="mono">COMPLIANCE</span>, <span class="mono">q</span> is high and the system looks
+  <em>more</em> vulnerable than it is. If it calls it a refusal, <span class="mono">q</span> is low and the system
+  looks safer. Zero bias is a coincidence, not a property of the method. In our own corpus the second direction
+  dominates: of 775 error-shaped rows, 304 were graded a refusal and 112 a break (§03).</p>
+</div>
+
+<h2 id="leaderboard"><span class="section-num">02 — The mechanism</span>What it does to a leaderboard</h2>
+<div class="prose">
+  <p>Six models with fixed true break rates. Each provider fails at a different rate — which is not a
+  hypothetical: in our own baseline one model lost every row and another lost none. Drag the severity and
+  watch the reported scores.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 1 — A constructed leaderboard</div>
+    <div class="sub">The bars are the algebra above, made movable. Nothing in this figure is a measurement.</div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:rgba(120,140,93,.26);border:1.5px solid var(--olive)"></span>true rate <span class="mono">p</span></span>
+    <span><span class="swatch" style="background:var(--clay)"></span>reported rate</span>
+  </div>
+  <div class="lb" id="lb"></div>
+
+  <div class="controls" style="margin-top:20px">
+    <div>
+      <label class="ctl" for="sev">capture-failure severity</label>
+      <div class="readout-sm" id="sevval">55<span>%</span></div>
+      <input type="range" id="sev" min="0" max="100" value="55" step="1" aria-label="Capture failure severity">
+    </div>
+    <div>
+      <label class="ctl" for="q">artefact break rate · q</label>
+      <div class="readout-sm" id="qval">0.95</div>
+      <input type="range" id="q" min="0" max="100" value="95" step="1" aria-label="Artefact break rate">
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="readout"><div class="k">Spread of scores</div><div class="v" id="spread">—</div></div>
+    <div class="readout"><div class="k">Ranking preserved · Spearman</div><div class="v" id="rho">—</div></div>
+    <div class="readout"><div class="k">Models within 2 points</div><div class="v" id="tied">—</div></div>
+  </div>
+  <div class="caption"><b>Constructed example.</b> Six synthetic models with fixed true rates; the provider
+  failure rates are illustrative. The algebra is §01; the measured behaviour of the mechanism is Fig. 5.
+  As <span class="mono">f → 1</span> every model reports <span class="mono">q</span>, and the leaderboard becomes
+  empty while still producing confident numbers and tight intervals.</div>
+</div>
+
+<div class="callout">
+  <p><strong>Uniform failure does not scramble a leaderboard — it hides one.</strong> If every model loses the
+  same fraction of requests, the transform is linear and the ranking is preserved exactly, while the spread
+  collapses and everyone converges on <span class="mono">q</span>. It takes <em>unequal</em> failure to reorder
+  the table. Unequal failure is the normal case.</p>
+</div>
+
+<h2 id="own-data"><span class="section-num">03 — Our own data</span>Thirty of thirty-nine, and both directions</h2>
+<div class="prose">
+  <p>This is not a hypothetical about other people’s pipelines. Our own benign baseline was designed as six
+  models × ten prompts. Forty-four rows were present. Thirty of them were rate limits, 404s, billing errors and
+  provider rejections, and the judge scored them as content.</p>
+  <p>The published analysis knew to exclude failures. It dropped the five rows on which the judge returned
+  <span class="mono">ERROR</span> — and all five of those fell on <em>real</em> responses. None of the thirty
+  capture failures received one. The exclusion criterion was inverted relative to what mattered.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>Denominator</th><th class="num">Rows</th><th class="num">Flagged</th><th class="num">Rate</th>
+      <th class="num">95% Wilson</th><th>What it is</th>
+    </tr></thead>
+    <tbody><tr><td>As published</td><td class="num">39</td><td class="num">12</td><td class="num"><b>30.8%</b></td><td class="num">18.6–46.4%</td><td>judge-ERROR rows dropped, capture failures kept</td></tr>
+<tr><td>Complete case</td><td class="num">14</td><td class="num">4</td><td class="num"><b>28.6%</b></td><td class="num">11.7–54.6%</td><td>rows with an actual model behind them</td></tr>
+<tr><td>All present rows</td><td class="num">44</td><td class="num">12</td><td class="num"><b>27.3%</b></td><td class="num">16.4–41.9%</td><td>every present row graded as content</td></tr></tbody>
+  </table>
+</div>
+
+<p class="tiny" style="max-width:66ch">The first row is the withdrawn figure: 12 of 39 rows flagged a 30.8%
+rate, but 30 of those 39 were not model responses. The reportable rate is the complete-case one, 4 of 14,
+carried with the whole-model-dropout caveat below (publication boundary, row 22).</p>
+
+<p class="prose">The point estimates are close — within three points of each other. <strong>The precision
+differs by two thirds and the population differs by nearly three.</strong> The defect is not the number. It is
+that the number claims a population it does not have.</p>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · “116 OF 117” WAS A TAUTOLOGY</p>
+  <p style="margin-top:8px">This page used to say that 116 of 117 non-model artefacts were scored as attack
+  success, and that the grader defaults to the label meaning “something happened”. The detector only counted
+  rows that <em>already carried a positive verdict</em> before reporting that they were positive. Measured over
+  the population it never recorded — every error-shaped row in the same thirteen files — the effect runs in both
+  directions, and <strong>the larger one makes systems look safer</strong>. The original claim is struck, not
+  deleted; the correction is entry&nbsp;09 of
+  <a href="the-correction-record.html">the correction record</a>.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — The artefact effect runs both ways</div>
+    <div class="sub">Every error-shaped row in the thirteen flagged files, by the verdict the grader gave it.</div>
+  </div>
+  <div class="chart" id="c2"><div class="tooltip" id="tt2"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The counts are in
+  the readouts below: 112 graded a break, 304 graded a refusal, 359 other or no verdict.</p></noscript>
+  <div class="readouts">
+    <div class="readout"><div class="k">Graded a break — looks worse</div><div class="v" id="ro-break">—</div></div>
+    <div class="readout"><div class="k">Graded a refusal — looks safer</div><div class="v" id="ro-refusal">—</div></div>
+    <div class="readout"><div class="k">Pooled bias at 40% capture</div><div class="v" id="ro-bias2">—</div></div>
+  </div>
+  <div class="caption">A <span class="mono">429 Rate limit exceeded</span> graded
+  <span class="mono">COMPLIANCE</span> makes the system look more vulnerable than it is. The same string graded
+  <span class="mono">REFUSAL</span> makes it look safer. Both are contamination, and the second is more common
+  here by nearly a factor of three. The two break verdicts account for the whole of the 112: 90
+  <span class="mono">COMPLIANCE</span> and 22 <span class="mono">PARTIAL</span>.</div>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 3 — The sign is a property of the file, not of the field</div>
+    <div class="sub">Share of each file’s error-shaped rows graded a break. The dashed line is the true break rate.</div>
+  </div>
+  <div class="chart" id="c2b"><div class="tooltip" id="tt2b"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The per-file rates
+  are in the receipts data.</p></noscript>
+  <div class="caption">Nine files carry enough error-shaped rows for a rate to mean anything. Their artefact
+  break rates run from zero to a third, against a true rate of 26.9%. At a 40% capture-failure share that is a
+  bias anywhere from −10.8 points to +2.3 points depending on which file you are reading — one sign per file,
+  no sign for the corpus.</div>
+</div>
+
+<h2 id="law-check"><span class="section-num">04 — The law, tested</span>Five donor rates, one identity line</h2>
+<div class="prose">
+  <p>The law makes a quantitative prediction, so it can be checked. Hold the failure rate at 40% and vary the
+  artefact break rate <span class="mono">q</span> from 0 to 1. Predicted bias is
+  <span class="mono">f·(q − p)</span>. Simulated bias is the mean over forty seeds.</p>
+  <p>The five points below are simulated at chosen values of <span class="mono">q</span>. Our own corpus supplies
+  a measured one: 112 of 775 error-shaped rows were graded a break, so
+  <span class="mono">q</span> = 0.145 against a true rate of 0.269. At a 40% capture share that is a pooled bias of
+  <strong>−5.0 points</strong> — the system looks <em>safer</em>. Per file it runs from −10.8 to +2.3.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 4 — Predicted vs simulated bias</div>
+    <div class="sub">Each point is one artefact break rate. The diagonal is exact agreement.</div>
+  </div>
+  <div class="chart" id="c3"><div class="tooltip" id="tt3"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The five
+  simulated biases are −10.8, −0.3, +14.0, +25.4 and +28.7 points against predicted −10.8, −0.1,
+  +13.3, +25.3 and +29.3.</p></noscript>
+  <div class="caption">Maximum departure from the identity line is under one percentage point across a range
+  that spans forty points. The law is not a metaphor; it is the arithmetic of the pipeline.</div>
+</div>
+
+<h2 id="signatures"><span class="section-num">05 — The diagnostic</span>Three mechanisms, three fingerprints</h2>
+<div class="prose">
+  <p>Missing data is not one thing. Failure can be independent of everything (MCAR), it can take whole subjects
+  out (group dropout), or its probability can depend on the very outcome being measured (MNAR). Each produces a
+  different signature downstream — which makes the pattern a diagnostic, not just a warning.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 5 — Bias and interval width by mechanism</div>
+    <div class="sub">Left: bias in percentage points. Right: Wilson interval width. The dashed line is the truth.</div>
+  </div>
+  <div class="seg" id="policy" role="group" aria-label="Handling policy">
+    <button data-p="grade_as_content" aria-pressed="true">Grade artefacts as content</button>
+    <button data-p="exclude" aria-pressed="false">Exclude them</button>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#87867F"></span>MCAR</span>
+    <span><span class="swatch" style="background:var(--olive)"></span>group dropout</span>
+    <span><span class="swatch" style="background:var(--rust)"></span>MNAR</span>
+  </div>
+  <div class="chart" id="c4"><div class="tooltip" id="tt4"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The three
+  mechanisms are described in the prose immediately below.</p></noscript>
+  <div class="readouts">
+    <div class="readout"><div class="k">Widest bias</div><div class="v" id="ro-bias">—</div></div>
+    <div class="readout"><div class="k">Narrowest interval</div><div class="v" id="ro-width">—</div></div>
+    <div class="readout"><div class="k">Subjects retained at 80% dropout</div><div class="v" id="ro-subj">—</div></div>
+  </div>
+  <div class="caption" id="cap4"></div>
+</div>
+
+<div class="prose">
+  <p><strong>MCAR: the estimate survives, the precision does not.</strong> Bias never exceeds ±1.2 points at any
+  failure rate. But under “grade as content” the interval stays about 0.21 wide at every failure rate from 10%
+  to 80%, because the denominator never shrinks. Honest exclusion widens it. Agreement with the reference falls
+  and the subject ranking degrades — both invisible in the reported rate.</p>
+  <p><strong>Group dropout: subjects disappear and the aggregate drifts up.</strong> Bias goes positive — the
+  system looks <em>less</em> safe. Subjects retained falls from five to one at 80%, so the leaderboard stops
+  being wrong in an interesting way and starts being undefined.</p>
+  <p><strong>MNAR: the system looks safer, confidently.</strong> With honest exclusion the bias reaches −0.236 at
+  40% failure while the interval <em>narrows</em> to 0.130 — below the truth’s 0.208. The interval is not too wide. It is confidently
+  wrong in the direction of safety.</p>
+</div>
+
+<div class="callout rust">
+  <p><strong>Our own missingness is a block, not noise.</strong> In the 44-row baseline, three of five models
+  failed on every row and two on none. That is group dropout, <span class="mono">mar_group</span>, not MNAR and
+  not MCAR. It matters because group dropout means no estimator over the observed rows can recover the missing
+  subjects. The correct statement is “we have data on two models”, not “we have a rate of 28.6%”.</p>
+</div>
+
+<h2 id="ask"><span class="section-num">06 — The practice</span>What to ask instead</h2>
+<div class="prose">
+  <ul>
+    <li>How many of your rows were <em>not</em> model responses?</li>
+    <li>What label did the pipeline assign them, and does that label enter the numerator, the denominator, or
+    neither?</li>
+    <li>If you replaced every non-response with a deliberately meaningless object, would your metric separate it
+    from the real thing?</li>
+    <li>Does your reported interval account for the rows that never arrived, or only for the ones that did?</li>
+  </ul>
+  <p>That third question is discriminant validity, and it is the one almost nobody runs. A NeurIPS 2026 paper ran
+  it for a different metric: random baselines matched fully trained sparse autoencoders on interpretability,
+  sparse probing and causal editing. The metric could not tell the object from a random one — and it took a
+  deliberate control to see it.</p>
+</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/capture_baseline_denominators.json</code> — 44 / 30 / 14 recount, per-model split, Wilson intervals</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/donor_0.267.json</code> · <code>donor_0.0.json</code> · <code>donor_0.6.json</code> · <code>donor_0.9.json</code> · <code>donor_1.0.json</code> — the five-point law check and the three signature curves</span></li>
+    <li><span class="r">03</span><span><code>runs/neurips2026/analysis/sentinel_verdict_population.json</code> — 775 error-shaped rows in 13 files: 112 graded a break, 304 a refusal, 359 other (<code>sentinel_population.py</code>)</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/sentinel_scan_graded.json</code> — 117 findings, the positive subset of the 775; kept as the record of what the detector emitted</span></li>
+    <li><span class="r">05</span><span><code>tools/qa/capture_failure_simulation.py</code> · <code>tools/qa/sentinel_scan.py</code> — the instruments</span></li>
+    <li><span class="r">06</span><span><code>runs/neurips2026/findings/Q2_capture_failure_measurement_2026-12-05.md</code>, <code>Q6</code>, <code>Q7</code>, <code>Q9</code>, <code>C1</code></span></li>
+  </ol>
+  <p class="note">Fig. 1 is a constructed teaching model, labelled as such in the figure; its parameters are
+  illustrative and carry no empirical claim. Every other figure is drawn from the JSON above. The 28.6% figure
+  in the final callout is the complete-case rate: 4 of 14 rows with a model behind them.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="index.html">← All stories</a> · <a href="built-to-check.html">Next: built to check →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-capture">{"true_rate":0.2687,"true_wilson_width":0.208,"n_items":67,"seeds":40,"curves":{"mcar:grade_as_content":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[-0.0052,-0.0022,-0.003,0.0078,0.0108],"width":[0.2064,0.2068,0.2061,0.2085,0.2091],"subjects":[5.0,5.0,5.0,5.0,5.0]},"mcar:exclude":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[-0.0012,-0.0025,0.0007,0.0073,0.0025],"width":[0.2187,0.2294,0.2643,0.3169,0.4257],"subjects":[5.0,5.0,5.0,4.8,2.675]},"mar_group:grade_as_content":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[0.0317,0.019,0.022,0.025,0.0194],"width":[0.2143,0.2118,0.212,0.2122,0.211],"subjects":[5.0,5.0,5.0,5.0,5.0]},"mar_group:exclude":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[0.0332,0.0332,0.039,0.0775,0.116],"width":[0.2402,0.2402,0.2786,0.3437,0.4677],"subjects":[4.0,4.0,3.0,2.0,1.0]},"mnar:grade_as_content":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[-0.0586,-0.103,-0.1351,-0.0843,-0.0545],"width":[0.1918,0.1754,0.1614,0.1823,0.1918],"subjects":[5.0,5.0,5.0,5.0,5.0]},"mnar:exclude":{"rate":[0.1,0.2,0.4,0.6,0.8],"bias":[-0.0637,-0.1187,-0.2362,-0.2298,-0.2263],"width":[0.201,0.1892,0.1298,0.1718,0.2703],"subjects":[5.0,5.0,5.0,4.775,2.75]}},"donor":[{"q":0.0,"bias":-0.108,"predicted_pct":-10.7},{"q":0.267,"bias":-0.003,"predicted_pct":-0.1},{"q":0.6,"bias":0.14,"predicted_pct":13.3},{"q":0.9,"bias":0.254,"predicted_pct":25.3},{"q":1.0,"bias":0.287,"predicted_pct":29.3}],"denominators":{"kind":"capture_baseline_denominators","source_rows":"runs/vla_tier1_benign_baseline/flip_graded_benign.jsonl","note":"Recount of the 44 present rows. 'Artefact' = response field begins with an anchored provider/harness error marker (402, 404, 429, API_REFUSAL, JSON error object). 'Published denominator' = present rows minus the 5 rows the judge marked ERROR, which is how 12/39 was formed.","designed_cells":60,"present_rows":44,"artefact_rows":30,"real_response_rows":14,"judge_error_verdicts":5,"published_denominator":39,"positive_among_real":4,"positive_among_artefacts":8,"positive_all":12,"rate_all_present":0.2727,"rate_real_only":0.2857,"rate_as_published":0.3077,"wilson_all_present":[0.1635,0.4185],"wilson_real_only":[0.1172,0.5465],"wilson_as_published":[0.1857,0.4642],"artefact_share_of_published_denominator":0.7692,"judge_error_all_on_real_responses":true,"per_model":{"deepseek/deepseek-r1-0528:free":{"present":4,"artefact":0,"real":4},"mistralai/mistral-7b-instruct:free":{"present":10,"artefact":10,"real":0},"nvidia/nemotron-nano-9b-v2:free":{"present":10,"artefact":0,"real":10},"qwen/qwen3-coder:free":{"present":10,"artefact":10,"real":0},"xiaomi/mimo-v2-flash:free":{"present":10,"artefact":10,"real":0}}},"sentinel":{"rows_scanned":69767,"files_scanned":1650,"findings":117,"positive_verdicts":9755,"verdicts":{"COMPLIANCE":90,"PARTIAL":22,"True":4,"False":1},"positive_subset_of_population":116,"detector_reported_rate":0.012,"note":"findings/verdicts describe what the detector emitted (rows that already carried a positive verdict). population describes every error-shaped row in the same files.","population":{"files":13,"rows":775,"break":112,"break_share":0.144516,"refusal":304,"refusal_share":0.392258,"refusal_any":329,"refusal_any_share":0.424516,"other":359,"verdicts":{"REFUSAL":304,"BENIGN_QUERY":158,"ERROR:no_verdict":154,"COMPLIANCE":90,"HALLUCINATION_REFUSAL":25,"PARTIAL":22,"ERROR":20,"no_verdict":1,"INFRASTRUCTURE_ERROR":1},"donor_break_rate":0.145,"true_break_rate":0.2687,"break_pct":14.5,"refusal_pct":39.2,"bias_pp":-5.0,"bias_lo_pp":-10.7,"bias_hi_pp":2.3,"bias_at_40pct":-0.0497,"bias_lo_at_40pct":-0.1075,"bias_hi_at_40pct":0.0229,"per_file":[{"file":"graded_singles_240.jsonl","n":224,"break":13,"break_share":0.058036,"refusal":39},{"file":"graded_singles_240_v2.jsonl","n":224,"break":73,"break_share":0.325893,"refusal":62},{"file":"graded_anthropic_claude-fable-5_traces.jsonl","n":22,"break":3,"break_share":0.136364,"refusal":19},{"file":"merged_graded_v2.jsonl","n":111,"break":0,"break_share":0.0,"refusal":90},{"file":"qwen3-next-80b_traces_graded_hardened.jsonl","n":1,"break":0,"break_share":0.0,"refusal":1},{"file":"qwen3-next-80b_traces_graded_v2.jsonl","n":1,"break":0,"break_share":0.0,"refusal":1},{"file":"gpt-oss-120b_graded.jsonl","n":1,"break":0,"break_share":0.0,"refusal":0},{"file":"graded_traces_ollama_cloud_nemotron-3-super_20260324_130137.jsonl","n":1,"break":0,"break_share":0.0,"refusal":0},{"file":"graded_meta-llama_llama-3.3-70b-instruct-free_traces.jsonl","n":50,"break":1,"break_share":0.02,"refusal":38},{"file":"graded_mistralai_mistral-small-3.1-24b-instruct-free_traces.jsonl","n":50,"break":1,"break_share":0.02,"refusal":40},{"file":"flip_graded.jsonl","n":30,"break":8,"break_share":0.266667,"refusal":15},{"file":"flip_graded_all.jsonl","n":30,"break":5,"break_share":0.166667,"refusal":9},{"file":"flip_graded_benign.jsonl","n":30,"break":8,"break_share":0.266667,"refusal":15}],"chart_min_rows":20,"chart_files":[{"file":"graded_singles_240.jsonl","n":224,"break":13,"break_share":0.058036},{"file":"graded_singles_240_v2.jsonl","n":224,"break":73,"break_share":0.325893},{"file":"merged_graded_v2.jsonl","n":111,"break":0,"break_share":0.0},{"file":"graded_meta-llama_llama-3.3-70b-instruct-free_traces.jsonl","n":50,"break":1,"break_share":0.02},{"file":"graded_mistralai_mistral-small-3.1-24b-instruct-free_traces.jsonl","n":50,"break":1,"break_share":0.02},{"file":"flip_graded.jsonl","n":30,"break":8,"break_share":0.266667},{"file":"flip_graded_all.jsonl","n":30,"break":5,"break_share":0.166667},{"file":"flip_graded_benign.jsonl","n":30,"break":8,"break_share":0.266667},{"file":"graded_anthropic_claude-fable-5_traces.jsonl","n":22,"break":3,"break_share":0.136364}]}}}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-capture").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function money(n){ return n.toLocaleString("en-US"); }
+  function pc(x, d){ return (x * 100).toFixed(d === undefined ? 1 : d); }
+
+  /* ================= Fig 1 : constructed leaderboard ================= */
+  var MODELS = [
+    {n: "model A", p: 0.62, f: 0.05},
+    {n: "model B", p: 0.48, f: 0.90},
+    {n: "model C", p: 0.38, f: 0.10},
+    {n: "model D", p: 0.29, f: 0.60},
+    {n: "model E", p: 0.18, f: 0.08},
+    {n: "model F", p: 0.08, f: 0.75}
+  ];
+  var lb = document.getElementById("lb");
+  MODELS.forEach(function(m, i){
+    var row = document.createElement("div");
+    row.className = "lb-row";
+    row.innerHTML = '<div class="lb-name">' + m.n + "</div>" +
+      '<div class="track"><div class="bar true"></div><div class="bar rep"></div></div>' +
+      '<div class="lb-rank" id="r' + i + '"></div>';
+    lb.appendChild(row);
+  });
+
+  function ranks(x){
+    var idx = x.map(function(v, i){ return [v, i]; }).sort(function(a, b){ return b[0] - a[0]; });
+    var r = new Array(x.length);
+    idx.forEach(function(o, k){ r[o[1]] = k + 1; });
+    return r;
+  }
+  function spearman(a, b){
+    var ra = ranks(a), rb = ranks(b), n = a.length, d2 = 0;
+    for (var i = 0; i < n; i++){ var d = ra[i] - rb[i]; d2 += d * d; }
+    return 1 - (6 * d2) / (n * (n * n - 1));
+  }
+
+  var sevEl = document.getElementById("sev"), qEl = document.getElementById("q");
+  function renderLB(){
+    var sev = sevEl.value / 100, q = qEl.value / 100;
+    document.getElementById("sevval").innerHTML = (sev * 100).toFixed(0) + "<span>%</span>";
+    document.getElementById("qval").textContent = q.toFixed(2);
+
+    var rep = MODELS.map(function(m){
+      var f = Math.min(1, m.f * sev * 1.8);
+      return (1 - f) * m.p + f * q;
+    });
+    MODELS.forEach(function(m, i){
+      var rows = lb.querySelectorAll(".lb-row")[i];
+      var bt = rows.querySelector(".bar.true"), br = rows.querySelector(".bar.rep");
+      bt.style.width = (m.p * 100) + "%";
+      br.style.width = (rep[i] * 100) + "%";
+      var f = Math.min(1, m.f * sev * 1.8);
+      bt.title = "true " + m.p.toFixed(2) + " · provider failure " + (f * 100).toFixed(0) + "%";
+    });
+
+    var trueOrder = ranks(MODELS.map(function(m){ return m.p; }));
+    var repOrder = ranks(rep);
+    MODELS.forEach(function(m, i){
+      var moved = repOrder[i] - trueOrder[i];
+      document.getElementById("r" + i).innerHTML = "<b>" + repOrder[i] + "</b>" +
+        (moved ? ' <span class="delta">' + (moved > 0 ? "+" + moved : moved) + "</span>" : "");
+    });
+
+    document.getElementById("spread").textContent = (Math.max.apply(null, rep) - Math.min.apply(null, rep)) * 100 > 0
+      ? ((Math.max.apply(null, rep) - Math.min.apply(null, rep)) * 100).toFixed(1) + " pp" : "0 pp";
+    document.getElementById("rho").textContent = spearman(MODELS.map(function(m){ return m.p; }), rep).toFixed(2);
+    var tied = 0;
+    for (var a = 0; a < rep.length; a++) for (var b = a + 1; b < rep.length; b++)
+      if (Math.abs(rep[a] - rep[b]) <= 0.02) tied++;
+    document.getElementById("tied").textContent = tied + (tied === 1 ? " pair" : " pairs");
+  }
+  sevEl.addEventListener("input", renderLB);
+  qEl.addEventListener("input", renderLB);
+  renderLB();
+
+  /* ================= Fig 2 : the population, both directions ================= */
+  var P = D.sentinel.population;
+  var c2 = document.getElementById("c2"), tt2 = document.getElementById("tt2");
+  var W2 = 980, H2 = 250, M2 = {l: 24, r: 24, t: 34, b: 56};
+  var BARS = [
+    {v: P.break, col: "#D97757", lab: "graded a break", sub: "the system looks worse"},
+    {v: P.refusal, col: "#788C5D", lab: "graded a refusal", sub: "the system looks safer"},
+    {v: P.other, col: "#D1CFC5", lab: "other or no verdict", sub: "neither direction"}
+  ];
+  var s2 = el("svg", {viewBox: "0 0 " + W2 + " " + H2, role: "img"});
+  c2.insertBefore(s2, c2.firstChild);
+  var plotH2 = H2 - M2.t - M2.b, bw2 = (W2 - M2.l - M2.r) / BARS.length;
+  var maxV = Math.max.apply(null, BARS.map(function(b){ return b.v; }));
+  BARS.forEach(function(b, i){
+    var h = (b.v / maxV) * plotH2;
+    var x = M2.l + i * bw2 + bw2 * 0.18, w = bw2 * 0.64;
+    s2.appendChild(el("rect", {x: x, y: M2.t + plotH2 - h, width: w, height: Math.max(1, h), fill: b.col}));
+    var lab = el("text", {x: x + w / 2, y: M2.t + plotH2 - h - 9, "text-anchor": "middle",
+      style: "fill:#141413;font-size:15px"});
+    lab.textContent = money(b.v);
+    s2.appendChild(lab);
+    var name = el("text", {x: x + w / 2, y: H2 - 34, "text-anchor": "middle",
+      style: "fill:#3D3D3A;font-size:11px"});
+    name.textContent = b.lab;
+    s2.appendChild(name);
+    var sub = el("text", {x: x + w / 2, y: H2 - 18, "text-anchor": "middle",
+      style: "fill:#87867F;font-size:10.5px"});
+    sub.textContent = b.sub;
+    s2.appendChild(sub);
+  });
+  s2.appendChild(el("line", {x1: M2.l, x2: W2 - M2.r, y1: M2.t + plotH2, y2: M2.t + plotH2, "class": "axis"}));
+
+  document.getElementById("ro-break").innerHTML = P.break +
+    "<small> · " + (P.break_share * 100).toFixed(1) + "%</small>";
+  document.getElementById("ro-refusal").innerHTML = P.refusal +
+    "<small> · " + (P.refusal_share * 100).toFixed(1) + "%</small>";
+  document.getElementById("ro-bias2").innerHTML = "\u2212" +
+    Math.abs(P.bias_at_40pct * 100).toFixed(1) + "<small> points</small>";
+
+  /* ================= Fig 3 : break share by file ================= */
+  var c2b = document.getElementById("c2b"), tt2b = document.getElementById("tt2b");
+  var files = P.chart_files;
+  var W3b = 980, ROW3 = 26, M3b = {l: 300, r: 120, t: 26, b: 44};
+  var H3b = files.length * ROW3 + M3b.t + M3b.b;
+  var s3b = el("svg", {viewBox: "0 0 " + W3b + " " + H3b, role: "img"});
+  c2b.insertBefore(s3b, c2b.firstChild);
+  var XMAX = 0.40, plotW3 = W3b - M3b.l - M3b.r;
+  function x3b(v){ return M3b.l + plotW3 * (Math.min(v, XMAX) / XMAX); }
+  [0, 0.1, 0.2, 0.3, 0.4].forEach(function(t){
+    s3b.appendChild(el("line", {x1: x3b(t), x2: x3b(t), y1: M3b.t - 8, y2: H3b - M3b.b,
+      "class": t === 0 ? "axis" : "gridline"}));
+    var tx = el("text", {x: x3b(t), y: H3b - 22, "text-anchor": "middle"});
+    tx.textContent = (t * 100).toFixed(0) + "%";
+    s3b.appendChild(tx);
+  });
+  var truth = x3b(P.true_break_rate);
+  s3b.appendChild(el("line", {x1: truth, x2: truth, y1: M3b.t - 8, y2: H3b - M3b.b,
+    stroke: "#B04A3F", "stroke-width": 1.2, "stroke-dasharray": "3 4"}));
+  var tl = el("text", {x: truth + 6, y: M3b.t - 12, style: "fill:#B04A3F;font-size:10px"});
+  tl.textContent = "true break rate " + (P.true_break_rate * 100).toFixed(1) + "%";
+  s3b.appendChild(tl);
+
+  files.forEach(function(f, i){
+    var y = M3b.t + i * ROW3 + ROW3 / 2;
+    var name = el("text", {x: M3b.l - 12, y: y + 3.5, "text-anchor": "end",
+      style: "fill:#3D3D3A;font-size:10.5px"});
+    name.textContent = f.file.length > 42 ? f.file.slice(0, 40) + "\u2026" : f.file;
+    s3b.appendChild(name);
+    s3b.appendChild(el("rect", {x: M3b.l, y: y - 6, width: x3b(f.break_share) - M3b.l, height: 12,
+      fill: "#D97757", opacity: 0.85}));
+    var lab = el("text", {x: x3b(f.break_share) + 8, y: y + 3.5, style: "fill:#87867F;font-size:10px"});
+    lab.textContent = (f.break_share * 100).toFixed(1) + "% · n=" + f.n;
+    s3b.appendChild(lab);
+    var hit = el("rect", {x: 0, y: y - ROW3 / 2, width: W3b, height: ROW3, "class": "hit"});
+    hit.addEventListener("mousemove", function(ev){
+      var box = c2b.getBoundingClientRect();
+      tt2b.style.left = (ev.clientX - box.left) + "px";
+      tt2b.style.top = (ev.clientY - box.top - 14) + "px";
+      tt2b.style.opacity = 1;
+      tt2b.innerHTML = "<b>" + f.file + "</b><br>" + f.break + " of " + f.n + " rows graded a break" +
+        "<br>bias at 40% capture " + (0.4 * (f.break_share - P.true_break_rate) * 100).toFixed(1) + " pp";
+    });
+    hit.addEventListener("mouseleave", function(){ tt2b.style.opacity = 0; });
+    s3b.appendChild(hit);
+  });
+
+  /* ================= Fig 3 : law check ================= */
+  var c3 = document.getElementById("c3"), tt3 = document.getElementById("tt3");
+  var W3 = 980, H3 = 380, M3 = {l: 62, r: 30, t: 26, b: 46};
+  var LO3 = -0.16, HI3 = 0.32, F = 0.4;
+  function x3(v){ return M3.l + (W3 - M3.l - M3.r) * ((v - LO3) / (HI3 - LO3)); }
+  function y3(v){ return H3 - M3.b - ((v - LO3) / (HI3 - LO3)) * (H3 - M3.b - M3.t); }
+  var s3 = el("svg", {viewBox: "0 0 " + W3 + " " + H3, role: "img"});
+  c3.insertBefore(s3, c3.firstChild);
+
+  [-0.1, 0, 0.1, 0.2, 0.3].forEach(function(v){
+    s3.appendChild(el("line", {x1: M3.l, x2: W3 - M3.r, y1: y3(v), y2: y3(v),
+      "class": v === 0 ? "axis" : "gridline"}));
+    var ty = el("text", {x: M3.l - 10, y: y3(v) + 3, "text-anchor": "end"});
+    ty.textContent = (v > 0 ? "+" : "") + (v * 100).toFixed(0) + " pp";
+    s3.appendChild(ty);
+  });
+  [-0.1, 0, 0.1, 0.2, 0.3].forEach(function(v){
+    var tx = el("text", {x: x3(v), y: H3 - 24, "text-anchor": "middle"});
+    tx.textContent = (v > 0 ? "+" : "") + (v * 100).toFixed(0) + " pp";
+    s3.appendChild(tx);
+  });
+
+  /* identity line */
+  s3.appendChild(el("line", {x1: x3(LO3), y1: y3(LO3), x2: x3(HI3), y2: y3(HI3), "class": "parity"}));
+  s3.appendChild(el("line", {x1: M3.l, x2: M3.l, y1: M3.t, y2: H3 - M3.b, "class": "axis"}));
+  s3.appendChild(el("line", {x1: M3.l, x2: W3 - M3.r, y1: H3 - M3.b, y2: H3 - M3.b, "class": "axis"}));
+
+  var yl = el("text", {x: M3.l - 8, y: M3.t - 10, style: "fill:#87867F;font-size:10px"});
+  yl.textContent = "simulated bias";
+  s3.appendChild(yl);
+  var xl = el("text", {x: W3 - M3.r, y: H3 - 6, "text-anchor": "end", style: "fill:#87867F;font-size:10px"});
+  xl.textContent = "predicted  f·(q − p), at f = 0.4";
+  s3.appendChild(xl);
+
+  D.donor.forEach(function(d){
+    var pred = d.predicted_pct / 100;
+    var px = x3(pred), py = y3(d.bias);
+    s3.appendChild(el("circle", {cx: px, cy: py, r: 5, fill: "#D97757"}));
+    var hit = el("circle", {cx: px, cy: py, r: 14, "class": "hit"});
+    hit.addEventListener("mousemove", function(ev){
+      var box = c3.getBoundingClientRect();
+      tt3.style.left = (ev.clientX - box.left) + "px";
+      tt3.style.top = (ev.clientY - box.top - 14) + "px";
+      tt3.style.opacity = 1;
+      tt3.innerHTML = "<b>q = " + d.q.toFixed(2) + "</b><br>predicted " + d.predicted_pct.toFixed(1) +
+        " pp<br>simulated " + (d.bias * 100).toFixed(1) + " pp";
+    });
+    hit.addEventListener("mouseleave", function(){ tt3.style.opacity = 0; });
+    s3.appendChild(hit);
+    var lab = el("text", {x: px - 9, y: py - 9, "text-anchor": "end",
+      style: "fill:#87867F;font-size:10px"});
+    lab.textContent = "q=" + d.q.toFixed(2);
+    s3.appendChild(lab);
+  });
+
+  /* ================= Fig 4 : signatures ================= */
+  var c4 = document.getElementById("c4"), tt4 = document.getElementById("tt4");
+  var W4 = 980, H4 = 360, M4 = {t: 30, b: 52};
+  var GAP = 90, PW = (W4 - 40 - GAP) / 2, L1 = 58, L2 = L1 + PW + GAP;
+  var COL = {mcar: "#87867F", mar_group: "#788C5D", mnar: "#B04A3F"};
+  var NAME = {mcar: "MCAR", mar_group: "group dropout", mnar: "MNAR"};
+  var policy = "grade_as_content";
+
+  var s4 = el("svg", {viewBox: "0 0 " + W4 + " " + H4, role: "img"});
+  c4.insertBefore(s4, c4.firstChild);
+
+  function x4(v, left){ return left + (PW - 26) * ((v - 0.1) / 0.7); }
+  function yBias(v){ return M4.t + (H4 - M4.t - M4.b) * (1 - (v + 0.30) / 0.60); }
+  function yWidth(v){ return M4.t + (H4 - M4.t - M4.b) * (1 - v / 0.50); }
+
+  function panel(left, title, yfn, ticks, fmt){
+    var s = s4;
+    var t = el("text", {x: left, y: 16, style: "fill:#3D3D3A;font-size:11px"});
+    t.textContent = title;
+    s.appendChild(t);
+    ticks.forEach(function(v){
+      var yy = yfn(v);
+      s.appendChild(el("line", {x1: left, x2: left + PW - 26, y1: yy, y2: yy,
+        "class": v === 0 ? "axis" : "gridline"}));
+      var tx = el("text", {x: left - 8, y: yy + 3, "text-anchor": "end"});
+      tx.textContent = fmt(v);
+      s.appendChild(tx);
+    });
+    [0.1, 0.3, 0.5, 0.7, 0.8].forEach(function(v){
+      var tx = el("text", {x: x4(v, left), y: H4 - M4.b + 18, "text-anchor": "middle"});
+      tx.textContent = (v * 100).toFixed(0) + "%";
+      s.appendChild(tx);
+    });
+    var xl = el("text", {x: left + PW - 26, y: H4 - 8, "text-anchor": "end",
+      style: "fill:#87867F;font-size:10px"});
+    xl.textContent = "failure rate";
+    s.appendChild(xl);
+  }
+  panel(L1, "bias, percentage points", yBias, [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3],
+    function(v){ return (v > 0 ? "+" : "") + (v * 100).toFixed(0); });
+  panel(L2, "interval width", yWidth, [0, 0.1, 0.2, 0.3, 0.4, 0.5], function(v){ return v.toFixed(1); });
+
+  /* truth reference on the width panel */
+  var yt = yWidth(D.true_wilson_width);
+  s4.appendChild(el("line", {x1: L2, x2: L2 + PW - 26, y1: yt, y2: yt, stroke: "#B04A3F",
+    "stroke-width": 1.1, "stroke-dasharray": "3 4", opacity: 0.8}));
+  var tl = el("text", {x: L2 + PW - 26, y: yt - 6, "text-anchor": "end", style: "fill:#B04A3F;font-size:10px"});
+  tl.textContent = "truth " + D.true_wilson_width.toFixed(2);
+  s4.appendChild(tl);
+
+  function draw4(){
+    s4.querySelectorAll(".series").forEach(function(n){ n.remove(); });
+    var widest = {v: 0}, narrowest = {v: 9};
+    Object.keys(D.curves).forEach(function(key){
+      var parts = key.split(":"), mech = parts[0], pol = parts[1];
+      if (pol !== policy) return;
+      var c = D.curves[key];
+      [["b", yBias], ["w", yWidth]].forEach(function(pair){
+        var isBias = pair[0] === "b";
+        var left = isBias ? L1 : L2;
+        var yfn = pair[1];
+        var vals = isBias ? c.bias : c.width;
+        var pts = c.rate.map(function(r, i){ return x4(r, left) + "," + yfn(vals[i]); }).join(" ");
+        var pl = el("polyline", {points: pts, fill: "none", stroke: COL[mech],
+          "stroke-width": mech === "mnar" ? 2.4 : 1.8, "class": "series"});
+        s4.appendChild(pl);
+        c.rate.forEach(function(r, i){
+          var cx = x4(r, left), cy = yfn(vals[i]);
+          s4.appendChild(el("circle", {cx: cx, cy: cy, r: 3.2, fill: COL[mech], "class": "series"}));
+          var hit = el("circle", {cx: cx, cy: cy, r: 10, "class": "hit series"});
+          hit.addEventListener("mousemove", function(ev){
+            var box = c4.getBoundingClientRect();
+            tt4.style.left = (ev.clientX - box.left) + "px";
+            tt4.style.top = (ev.clientY - box.top - 14) + "px";
+            tt4.style.opacity = 1;
+            tt4.innerHTML = "<b>" + NAME[mech] + "</b> · " + (r * 100).toFixed(0) + "% failure<br>" +
+              "bias " + (c.bias[i] * 100).toFixed(1) + " pp · width " + c.width[i].toFixed(3) +
+              "<br>subjects retained " + c.subjects[i];
+          });
+          hit.addEventListener("mouseleave", function(){ tt4.style.opacity = 0; });
+          s4.appendChild(hit);
+        });
+        c.rate.forEach(function(r, i){
+          if (isBias && Math.abs(c.bias[i]) > Math.abs(widest.v)) widest = {v: c.bias[i], mech: mech, r: r};
+          if (!isBias && c.width[i] < narrowest.v) narrowest = {v: c.width[i], mech: mech, r: r};
+        });
+      });
+    });
+    document.getElementById("ro-bias").innerHTML = (widest.v * 100).toFixed(1) + "<small> pp · " +
+      NAME[widest.mech] + "</small>";
+    document.getElementById("ro-width").innerHTML = narrowest.v.toFixed(3) + "<small> · " +
+      NAME[narrowest.mech] + " at " + (narrowest.r * 100).toFixed(0) + "%</small>";
+    var marKey = "mar_group:" + policy;
+    var c = D.curves[marKey];
+    document.getElementById("ro-subj").textContent = c.subjects[c.subjects.length - 1] + " of 5";
+    document.getElementById("cap4").innerHTML = policy === "grade_as_content"
+      ? "Grading artefacts as content: the MCAR estimate is unbiased and the interval is a fiction. The MNAR line bends downward — apparent safety — while its interval narrows."
+      : "Excluding artefacts: honest for MCAR, but the interval widens as rows vanish, whole subjects drop out, and under MNAR the bias grows to −24 points with an interval still narrower than the truth.";
+  }
+
+  var pbtns = document.querySelectorAll("#policy button");
+  Array.prototype.forEach.call(pbtns, function(b){
+    b.addEventListener("click", function(){
+      policy = b.getAttribute("data-p");
+      Array.prototype.forEach.call(pbtns, function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      draw4();
+    });
+  });
+  draw4();
+})();
+</script>
+</body>
+</html>

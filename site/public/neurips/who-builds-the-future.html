@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is building the future — Failure First · NeurIPS 2026</title>
+<meta name="description" content="The institutional shape of NeurIPS 2026: 6,244 named institutions, 58% appearing once, and 36% of papers touching twenty of them.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/who-builds-the-future.html">
+<meta property="og:title" content="Who builds the future: the shape of 9,107 NeurIPS papers">
+<meta property="og:description" content="The institutional shape of NeurIPS 2026: 6,244 named institutions, 58% appearing once, and 36% of papers touching twenty of them.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who builds the future: the shape of 9,107 NeurIPS papers">
+<meta name="twitter:description" content="The institutional shape of NeurIPS 2026: 6,244 named institutions, 58% appearing once, and 36% of papers touching twenty of them.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html" aria-current="page">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 03 · Institutional shape</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">9,111 papers · free-text affiliations</span>
+  </div>
+  <h1>Who is building the future</h1>
+  <p class="lede">A conference’s author list is a map of where the work is made. This one is broad at the base and
+  narrow at the top: <strong>six thousand named institutions, more than half of them on a single paper</strong>,
+  and a third of the conference running through twenty.</p>
+  <div class="metastrip">
+    <span><b>Unit</b> paper-level credit, one author credits the institution</span>
+    <span><b>Input</b> free-text affiliations, no identifiers</span>
+    <span><b>Every figure</b> a lower bound on concentration</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">6,244</div><div class="l">distinct institutions<br>named in the corpus</div></div>
+  <div class="stat"><div class="n">3,628</div><div class="l">appear on exactly one paper<br>58.1% of all institutions</div></div>
+  <div class="stat"><div class="n">36.1<small>%</small></div><div class="l">of affiliated papers touch<br>a top-20 institution</div></div>
+  <div class="stat"><div class="n">0.707</div><div class="l">Gini across institutions, 2026<br><span class="tiny">cross-year rise withdrawn · row 15</span></div></div>
+</div>
+
+<h2 id="map"><span class="section-num">01 — The map</span>A concentrated apex and a very long tail</h2>
+<div class="prose">
+  <p>Rank institutions by the number of papers carrying at least one author from them, and plot papers against
+  rank on a log axis. The top thirty fall from 424 papers to 117; by rank 96 the count is 56. Nothing about that
+  curve is surprising for a prestige-gated venue. What is worth noticing is how much of the field is not on it
+  at all.</p>
+  <p>The vertical axis stops at 130th place because that is where the Australian story lives. Beyond it the tail
+  continues for another six thousand institutions, 3,628 of which appear exactly once.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 1 — Papers per institution by rank</div>
+    <div class="sub">Log rank axis. Top 30 in clay, Australian institutions in olive. Hover any point.</div>
+  </div>
+  <div class="chart" id="c1"><div class="tooltip" id="tt1"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The top
+  institution has 424 papers, the twentieth 117, and the ninety-sixth 56.</p></noscript>
+  <div class="caption">Rank is by paper count with at least one author affiliated. Ties are broken arbitrarily,
+  so ranks near the bottom of this window are approximate. The shaded band is the top twenty.</div>
+</div>
+
+<div class="callout">
+  <p><strong>Read the apex as a lower bound, not a leaderboard.</strong> “Google”, “Google Research”,
+  “Google DeepMind” and “Google Brain” are four strings for overlapping employers, and only some of them are
+  merged. Company presence is therefore understated; university presence is comparatively accurate because
+  universities have stable unique names.</p>
+</div>
+
+<h2 id="tail"><span class="section-num">02 — The tail</span>Most of the field is not in the room</h2>
+<div class="prose">
+  <p>Both facts sit in tension and both are true. More than a third of the conference runs through twenty
+  institutions. And more than half the named institutions appear once — a long tail of individual labs, small
+  universities and one-paper groups that is, in aggregate, most of the field.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — Every institution, one square each</div>
+    <div class="sub">A 100-square sample of the 6,244. Fifty-eight would be one-paper institutions.</div>
+  </div>
+  <div class="waffle" id="waffle" aria-hidden="true"></div>
+  <div class="readouts">
+    <div class="readout"><div class="k">Single-paper institutions</div><div class="v">58.1<small>%</small></div></div>
+    <div class="readout"><div class="k">Credit held by the top 20</div><div class="v">15.0<small>%</small></div></div>
+    <div class="readout"><div class="k">Reach of the top 20</div><div class="v">36.1<small>%</small></div></div>
+  </div>
+  <div class="caption">Reach counts any paper touching a top-20 institution; credit counts each
+  institution-paper link and so sums to 100%. The gap between the two is the difference between presence and
+  share of authorship.</div>
+</div>
+
+<h2 id="australia"><span class="section-num">03 — Australia</span>Present at scale, positioned as a participant</h2>
+<div class="prose">
+  <p>Australia is not absent from this conference; it is <strong>339 papers, 3.7% of the corpus</strong>. But the
+  country’s strongest single institution is roughly 96th, and the whole national presence is about four-fifths of
+  Tsinghua’s count on its own.</p>
+  <p>Two structural facts sharpen that. Of those 339 papers, <strong>289 (85.3%) carry at least one foreign
+  affiliation</strong>, and 142 involve two or more distinct Australian institutions. Australian work here
+  largely happens inside international teams — which is a normal and healthy pattern, and also a statement about
+  where the centre of a research programme sits.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th class="num">Global rank</th><th>Institution</th><th class="num">Papers</th></tr></thead>
+    <tbody><tr><td class="num">96</td><td>University Of Sydney</td><td class="num">56</td></tr>
+<tr><td class="num">109</td><td>University Of New South Wales</td><td class="num">48</td></tr>
+<tr><td class="num">113</td><td>Monash University</td><td class="num">47</td></tr>
+<tr><td class="num">125</td><td>University Of Melbourne</td><td class="num">42</td></tr>
+<tr><td class="num">127</td><td>University Of Technology Sydney</td><td class="num">42</td></tr>
+<tr><td class="num">163</td><td>Australian National University</td><td class="num">32</td></tr>
+<tr><td class="num">216</td><td>CSIRO</td><td class="num">24</td></tr>
+<tr><td class="num">219</td><td>University Of Queensland</td><td class="num">23</td></tr></tbody>
+  </table>
+</div>
+
+<p class="prose">Where the presence is denser than the 3.7% base rate is more interesting than the total. Two
+buckets stand out at more than double it: <strong>time series and forecasting</strong> (14 of 152 papers, 9.2%)
+and <strong>fairness and safety</strong> (30 of 490, 6.1%). Both are small buckets, so treat the absolute counts
+lightly — but the pattern is what a structural rather than a volume story would predict.</p>
+
+<div class="callout olive">
+  <p><strong>The story the data killed.</strong> The tempting claim was that Australian research at NeurIPS is
+  distinctively collaborative, because 85.3% of its papers have a foreign co-author. It is not: Australian papers
+  average more authors, and once team size is accounted for the collaboration structure is ordinary. The honest
+  statement is narrower — Australia appears at roughly its share of the field, inside unusually large teams.</p>
+</div>
+
+<h2 id="errors"><span class="section-num">04 — Normalisation</span>Three errors this table survived</h2>
+<div class="prose">
+  <p>The first three versions of this table were wrong in instructive ways, and every one was caught by looking
+  at the output and disbelieving it rather than by a validator.</p>
+  <ol>
+    <li><strong>“The University of Sydney” and “University of Sydney” counted separately</strong> — halving the
+    largest Australian university. A leading-article strip fixed it.</li>
+    <li><strong>Splitting affiliation fields on commas</strong> aggregated every University of California campus
+    into one fictitious giant, which then outranked everything. Fixed by splitting only to detect exact repeats.</li>
+    <li><strong>“Shanghai Jiao Tong University” and “Shanghai Jiaotong University”</strong> — one space — appeared
+    as two institutions. Merged, they are second.</li>
+    <li><strong>Author instances counted as papers.</strong> The first Australian table counted an affiliation
+    once per author, roughly doubling every number. Sydney reads 86 on that count and 56 on the paper-level count;
+    Melbourne reads 101 and 42.</li>
+  </ol>
+  <p>There is no validator for this. It is the same problem the whole research front is about, one layer down.</p>
+</div>
+
+<h2 id="limits"><span class="section-num">05 — Limits</span>What this map cannot tell you</h2>
+<div class="prose">
+  <ul>
+    <li><strong>Presence is not contribution.</strong> One author from an institution credits the whole
+    institution. This measures affiliation, not leadership, funding or intellectual origin.</li>
+    <li><strong>Free text, no identifiers.</strong> The remaining fragmentation is not measurable from this data,
+    so concentration is understated everywhere.</li>
+    <li><strong>No prior year — and the one cross-year rise was an artefact.</strong> Whether concentration is
+    rising is the interesting question, and this snapshot cannot answer it. An earlier Gini rise on this page
+    was a tail-growth artefact; the single-year 0.707 stands, the trend does not (row 15). Rank-fixed
+    concentration is flat.</li>
+    <li><strong>Satellites pooled.</strong> Atlanta and Paris are in the same corpus; a location breakdown is
+    possible from the programme data and not yet done.</li>
+    <li><strong>Not a ranking of quality.</strong> A large affiliation count is a statement about headcount and
+    collaboration scale, nothing else.</li>
+  </ul>
+</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/institution_concentration.json</code> — 6,244 institutions, top 30, Australian ranks, Gini, reach and credit shares</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/australia_affiliations.json</code> — 339 papers, 3.7%, 289 foreign, topic mix (author-level table retained; superseded by 01)</span></li>
+    <li><span class="r">03</span><span><code>tools/neurips2026/institution_concentration.py</code> — the instrument</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/findings/AU2_institution_concentration_2026-12-05.md</code> and <code>AU1_australia_presence_2026-12-05.md</code></span></li>
+  </ol>
+  <p class="note">The Australian institution table on this page is the paper-level count from
+  <code>institution_concentration.json</code>, not the author-level count in <code>australia_affiliations.json</code>.
+  Both are published; the difference is documented above.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="built-to-check.html">← Previous</a> · <a href="the-word-failure.html">Next: the word “failure” →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-institutions">{"papers_total":9111,"papers_with_affiliation_data":9097,"distinct_institutions":6244,"institutions_with_one_paper":3628,"single_share":0.5810377962844331,"papers_touching_a_top20_institution":3284,"top20_reach_share":0.361,"top20_credit_share":0.14989973262032086,"gini":0.7074129024826401,"credits_top30":5761,"credits_top10":2744,"points":[{"name":"tsinghua university","papers":424,"rank":1,"au":false},{"name":"shanghai jiao tong university","papers":319,"rank":2,"au":false},{"name":"peking university","papers":291,"rank":3,"au":false},{"name":"massachusetts institute of technology","papers":270,"rank":4,"au":false},{"name":"stanford university","papers":262,"rank":5,"au":false},{"name":"national university of singapore","papers":255,"rank":6,"au":false},{"name":"nanyang technological university","papers":247,"rank":7,"au":false},{"name":"hong kong university of science and technology","papers":242,"rank":8,"au":false},{"name":"zhejiang university","papers":232,"rank":9,"au":false},{"name":"chinese university of hong kong","papers":202,"rank":10,"au":false},{"name":"carnegie mellon university","papers":194,"rank":11,"au":false},{"name":"university of science and technology of china","papers":194,"rank":12,"au":false},{"name":"kaist","papers":187,"rank":13,"au":false},{"name":"university of oxford","papers":187,"rank":14,"au":false},{"name":"alibaba group","papers":181,"rank":15,"au":false},{"name":"fudan university","papers":178,"rank":16,"au":false},{"name":"university of california berkeley","papers":159,"rank":17,"au":false},{"name":"google deepmind","papers":157,"rank":18,"au":false},{"name":"university of hong kong","papers":155,"rank":19,"au":false},{"name":"google","papers":149,"rank":20,"au":false},{"name":"new york university","papers":140,"rank":21,"au":false},{"name":"microsoft","papers":132,"rank":22,"au":false},{"name":"harvard university","papers":131,"rank":23,"au":false},{"name":"tencent","papers":128,"rank":24,"au":false},{"name":"nanjing university","papers":128,"rank":25,"au":false},{"name":"seoul national university","papers":127,"rank":26,"au":false},{"name":"nvidia","papers":126,"rank":27,"au":false},{"name":"korea advanced institute of science amp technology","papers":124,"rank":28,"au":false},{"name":"amazon","papers":123,"rank":29,"au":false},{"name":"georgia institute of technology","papers":117,"rank":30,"au":false},{"name":"university of sydney","papers":56,"rank":96,"au":true},{"name":"university of new south wales","papers":48,"rank":109,"au":true},{"name":"monash university","papers":47,"rank":113,"au":true},{"name":"university of melbourne","papers":42,"rank":125,"au":true},{"name":"university of technology sydney","papers":42,"rank":127,"au":true}],"au_ranked":[{"name":"university of sydney","papers":56,"rank":96},{"name":"university of new south wales","papers":48,"rank":109},{"name":"monash university","papers":47,"rank":113},{"name":"university of melbourne","papers":42,"rank":125},{"name":"university of technology sydney","papers":42,"rank":127},{"name":"australian national university","papers":32,"rank":163},{"name":"csiro","papers":24,"rank":216},{"name":"university of queensland","papers":23,"rank":219},{"name":"griffith university","papers":19,"rank":262},{"name":"university of adelaide","papers":17,"rank":288},{"name":"deakin university","papers":15,"rank":310},{"name":"macquarie university","papers":10,"rank":453},{"name":"university of wollongong","papers":7,"rank":634},{"name":"rmit university","papers":7,"rank":647},{"name":"university of western australia","papers":6,"rank":679}],"au_papers":339,"au_share":0.037207770826473495,"au_two_or_more":142,"au_foreign":289,"au_foreign_share":0.8525073746312685,"au_author_level":{"sydney":86,"melbourne":101},"au_topic_shares":[{"bucket":"Other / uncategorised","au":94,"all":2568,"share":0.03660436137071651},{"bucket":"Vision & multimodal","au":69,"all":1662,"share":0.04151624548736462},{"bucket":"Fairness & safety","au":30,"all":490,"share":0.061224489795918366},{"bucket":"Reinforcement learning","au":27,"all":731,"share":0.036935704514363885},{"bucket":"Time series & forecasting","au":14,"all":152,"share":0.09210526315789473},{"bucket":"Optimization","au":14,"all":510,"share":0.027450980392156862},{"bucket":"Data-centric AI","au":12,"all":269,"share":0.04460966542750929},{"bucket":"Representation learning","au":12,"all":243,"share":0.04938271604938271},{"bucket":"Language & speech","au":11,"all":369,"share":0.02981029810298103},{"bucket":"Health & biology","au":10,"all":265,"share":0.03773584905660377},{"bucket":"Generative models","au":10,"all":341,"share":0.02932551319648094},{"bucket":"Accountability & interpretability","au":9,"all":235,"share":0.03829787234042553},{"bucket":"Theory","au":9,"all":623,"share":0.014446227929373997},{"bucket":"Robotics & embodied","au":8,"all":295,"share":0.02711864406779661},{"bucket":"Neuroscience & cognitive","au":5,"all":216,"share":0.023148148148148147},{"bucket":"Chemistry & materials","au":5,"all":142,"share":0.035211267605633804}],"au_topic_mix":[["Other / uncategorised",94],["Vision & multimodal",69],["Fairness & safety",30],["Reinforcement learning",27],["Time series & forecasting",14],["Optimization",14],["Data-centric AI",12],["Representation learning",12],["Language & speech",11],["Health & biology",10],["Generative models",10],["Accountability & interpretability",9],["Theory",9],["Robotics & embodied",8],["Neuroscience & cognitive",5],["Chemistry & materials",5]],"all_topic_mix":[["Other / uncategorised",2568],["Vision & multimodal",1662],["Reinforcement learning",731],["Theory",623],["Optimization",510],["Fairness & safety",490],["Language & speech",369],["Generative models",341],["Robotics & embodied",295],["Data-centric AI",269],["Health & biology",265],["Representation learning",243],["Accountability & interpretability",235],["Neuroscience & cognitive",216],["Time series & forecasting",152],["Chemistry & materials",142]]}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-institutions").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function money(n){ return n.toLocaleString("en-US"); }
+  var ACRONYM = {"csiro": "CSIRO", "rmit university": "RMIT University", "kaist": "KAIST"};
+  function title(s){
+    if (ACRONYM[s]) return ACRONYM[s];
+    return s.replace(/(^|\s)\w/g, function(c){ return c.toUpperCase(); });
+  }
+
+  /* ---------- waffle ---------- */
+  var w = document.getElementById("waffle");
+  var on = Math.round(D.single_share * 100);
+  for (var i = 0; i < 100; i++){
+    var c = document.createElement("span");
+    if (i < on) c.className = "on";
+    w.appendChild(c);
+  }
+
+  /* ---------- fig 1 ---------- */
+  var c1 = document.getElementById("c1"), tt1 = document.getElementById("tt1");
+  var W = 980, H = 420, M = {l: 58, r: 26, t: 26, b: 46};
+  var RMAX = 130, PMAX = 450;
+  function xr(r){ return M.l + (W - M.l - M.r) * (Math.log(Math.max(1, r)) / Math.log(RMAX)); }
+  function yp(p){ return M.t + (H - M.t - M.b) * (1 - p / PMAX); }
+
+  var s = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+  c1.insertBefore(s, c1.firstChild);
+
+  /* top-20 band */
+  var bandX = xr(0.9), bandW = xr(20.5) - bandX;
+  s.appendChild(el("rect", {x: bandX, y: M.t, width: bandW, height: H - M.t - M.b,
+    fill: "rgba(227,218,204,.38)"}));
+  var bandLabel = el("text", {x: bandX + bandW / 2, y: M.t - 8, "text-anchor": "middle",
+    style: "fill:#87867F;font-size:10px"});
+  bandLabel.textContent = "top 20 · 36.1% of affiliated papers";
+  s.appendChild(bandLabel);
+
+  [1, 5, 10, 30, 60, 100, 130].forEach(function(t){
+    var xx = xr(t);
+    s.appendChild(el("line", {x1: xx, x2: xx, y1: M.t, y2: H - M.b,
+      "class": t === 1 ? "axis" : "gridline"}));
+    var tx = el("text", {x: xx, y: H - 18, "text-anchor": "middle"});
+    tx.textContent = t;
+    s.appendChild(tx);
+  });
+  [0, 100, 200, 300, 400].forEach(function(t){
+    var yy = yp(t);
+    s.appendChild(el("line", {x1: M.l, x2: W - M.r, y1: yy, y2: yy, "class": t === 0 ? "axis" : "gridline"}));
+    var tx = el("text", {x: M.l - 10, y: yy + 3, "text-anchor": "end"});
+    tx.textContent = t;
+    s.appendChild(tx);
+  });
+  var xl = el("text", {x: W - M.r, y: H - 4, "text-anchor": "end", style: "fill:#87867F;font-size:10px"});
+  xl.textContent = "institution rank";
+  s.appendChild(xl);
+
+  D.points.forEach(function(p){
+    var dot = el("circle", {
+      cx: xr(p.rank), cy: yp(p.papers), r: p.au ? 5 : 3.6,
+      fill: p.au ? "#788C5D" : "#D97757",
+      opacity: p.au ? 1 : 0.85
+    });
+    s.appendChild(dot);
+    var hit = el("circle", {cx: xr(p.rank), cy: yp(p.papers), r: 11, "class": "hit"});
+    hit.addEventListener("mousemove", function(ev){
+      var box = c1.getBoundingClientRect();
+      tt1.style.left = (ev.clientX - box.left) + "px";
+      tt1.style.top = (ev.clientY - box.top - 12) + "px";
+      tt1.style.opacity = 1;
+      tt1.innerHTML = "<b>" + title(p.name) + "</b><br>rank " + p.rank + " · " + p.papers + " papers" +
+        (p.au ? "<br>Australian affiliation" : "");
+    });
+    hit.addEventListener("mouseleave", function(){ tt1.style.opacity = 0; });
+    s.appendChild(hit);
+  });
+
+  /* leader for the strongest Australian institution */
+  var best = D.au_ranked[0];
+  var bx = xr(best.rank), by = yp(best.papers);
+  s.appendChild(el("line", {x1: bx - 6, y1: by - 8, x2: bx - 58, y2: by - 76,
+    stroke: "#788C5D", "stroke-width": 1, "stroke-dasharray": "2 3"}));
+  var note = el("text", {x: bx - 62, y: by - 80, "text-anchor": "end",
+    style: "fill:#5c6b45;font-size:10px"});
+  note.textContent = "Australia’s best · " + best.rank + "th · " + best.papers + " papers";
+  s.appendChild(note);
+})();
+</script>
+</body>
+</html>

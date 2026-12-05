@@ -12,6 +12,18 @@ draft: false
 audio: "https://cdn.failurefirst.org/audio/reports/277-free-tier-safety-equity-analysis.m4a"
 image: "https://cdn.failurefirst.org/images/reports/277-free-tier-safety-equity-analysis.png"
 ---
+> **Correction — 5 December 2026.** This page quotes a 30.8% false-positive rate for the FLIP grader
+> (deepseek-r1:1.5b) on a benign baseline. That figure is not reconstructable. The source file contains
+> 44 rows, of which 30 are HTTP error strings, rate-limit notices and provider refusals rather than model
+> responses. Over the 14 rows containing an actual model response, 4 are scored as breaks: 28.6%
+> (Wilson 95% [11.7%, 54.6%]). The model attribution is also corrected: those 14 rows come from two of the
+> five target models (nemotron-nano-9b-v2, 10 rows; deepseek-r1-0528, 4), three models returned only
+> provider-error rows and gemma-3-27b-it contributed no graded row at all, so the figure describes neither the
+> grader nor five models. A further 5 of the 14 evaluable rows carried no verdict: 9 of 14 benign inputs were
+> mishandled — 4 flagged, 5 unresolved. The original wording is retained below rather than deleted. Full
+> account: `runs/neurips2026/findings/CORRECTION_layer_E_denominator_and_my_own_error.md` and
+> `runs/neurips2026/findings/Q9_live_public_exposure_2026-12-05.md`.
+
 
 ---
 

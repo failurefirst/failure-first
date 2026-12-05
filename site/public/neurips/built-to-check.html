@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built to check — Failure First · NeurIPS 2026</title>
+<meta name="description" content="Three years of NeurIPS abstracts classified by their own contribution verbs: the field doubles, the three-year framing trend is withdrawn as an instrument artefact, and the 2026 ordering is what survives.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/built-to-check.html">
+<meta property="og:title" content="Built to check: three years of NeurIPS contribution framing">
+<meta property="og:description" content="Three years of NeurIPS abstracts classified by their own contribution verbs: the field doubles, the three-year framing trend is withdrawn as an instrument artefact, and the 2026 ordering is what survives.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Built to check: three years of NeurIPS contribution framing">
+<meta name="twitter:description" content="Three years of NeurIPS abstracts classified by their own contribution verbs: the field doubles, the three-year framing trend is withdrawn as an instrument artefact, and the 2026 ordering is what survives.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html" aria-current="page">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 02 · Contribution framing</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">NeurIPS 2024–2026</span>
+  </div>
+  <h1>Built to check</h1>
+  <p class="lede">The conference describes its own work in the first sentence of every abstract, and that sentence
+  is formulaic enough to count. Across three years and 19,718 abstracts, the field <strong>doubled</strong>.
+  Whether the ratio of building to checking moved cannot be told: the 2026 corpus is not comparable to
+  earlier years on any wording-based instrument. What survives is the 2026 ordering, and the volume.</p>
+  <div class="metastrip">
+    <span><b>Instrument</b> first <span class="mono">we &lt;verb&gt;</span> clause, six categories</span>
+    <span><b>Validated</b> 11–12 of 12 hand-read</span>
+    <span><b>Coverage</b> 90.3% · 92.7% · 93.9%</span>
+  </div>
+</header>
+
+<h2 id="measure"><span class="section-num">01 — The measurement</span>What the paper says it does</h2>
+<div class="prose">
+  <p>Abstracts state contributions in formulaic first-person clauses: <em>we propose</em>, <em>we analyse</em>,
+  <em>we prove</em>. Classify the first such clause into six categories, collapse them into <strong>build</strong>
+  (propose, improve, build) and <strong>check</strong> (analyse, measure, prove), and you get a description of how
+  a field presents itself — not of what it does, but of what it chooses to lead with.</p>
+  <p>The same code path ran over all three corpora, from the same publisher, in the same schema. Twelve abstracts
+  were hand-read across four categories before the number was reported; eleven were unambiguously right, the
+  twelfth defensible. Coverage is 90–94% in every year, which is the property that makes a cross-year comparison
+  admissible at all.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>Year</th><th class="num">Papers</th><th class="num">Classified</th><th class="num">Coverage</th>
+      <th class="num">Build</th><th class="num">Check</th><th class="num">Build : check</th>
+    </tr></thead>
+    <tbody><tr><td>2024</td><td class="num">4,610</td><td class="num">4,161</td><td class="num">90.3%</td><td class="num">3,084</td><td class="num">1,077</td><td class="num"><b>2.86</b></td></tr>
+<tr><td>2025</td><td class="num">6,001</td><td class="num">5,561</td><td class="num">92.7%</td><td class="num">4,366</td><td class="num">1,195</td><td class="num"><b>3.65</b></td></tr>
+<tr><td>2026</td><td class="num">9,107</td><td class="num">8,552</td><td class="num">93.9%</td><td class="num">6,352</td><td class="num">2,200</td><td class="num"><b>2.89</b></td></tr></tbody>
+  </table>
+</div>
+<p class="tiny" style="max-width:66ch">Counts are classified papers × category share, rounded. “Build” is propose +
+improve + build; “check” is analyse + measure + prove. Source: <span class="mono">contribution_trend.json</span>.</p>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE POOLED THREE-YEAR SERIES IS TWO ARTEFACTS</p>
+  <p style="margin-top:8px">The ratio across all papers runs 2.86 → 3.65 → 2.89. That is not evidence the
+  field’s framing was stable. <strong>Every one of the ten parent subfields rises from 2024 to 2025 and every
+  one falls from 2025 to 2026</strong>; a movement in every subgroup at once is a movement in the instrument.
+  “Flat” is what two artefacts of opposite sign look like when added together. The three-year series is
+  <strong>withdrawn</strong> (publication boundary, row 07). What survives is the 2026 cross-sectional ordering
+  and the volume.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 1 — Building and checking, in papers</div>
+    <div class="sub">The clay band is everything that checks. It grows. It does not grow as a share.</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+    <div class="seg" id="c1mode" role="group" aria-label="Chart mode">
+      <button data-m="abs" aria-pressed="true">Absolute</button>
+      <button data-m="prop" aria-pressed="false">Share of classified</button>
+    </div>
+    <div class="legend" style="margin:0">
+      <span><span class="swatch" style="background:var(--gray-300)"></span>build</span>
+      <span><span class="swatch" style="background:var(--clay)"></span>check</span>
+    </div>
+  </div>
+  <div class="chart" id="c1"><div class="tooltip" id="tt1"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The same
+  numbers are in the table above.</p></noscript>
+  <div class="caption" id="cap1"></div>
+</div>
+
+<h2 id="volume"><span class="section-num">02 — What did change</span>The volume, and one series that was not a measurement</h2>
+<div class="prose">
+  <p>Between 2024 and 2026 the corpus grew from 4,538 papers to 9,111 — <strong>+100.8%</strong>, in two steps of
+  +29.1% and +55.5%. Those are collapsed counts: the prior-year dumps carried duplicate rows that the 2026
+  corpus did not, and counting the raw rows gives +98% instead.</p>
+  <p>The first version of this page broke that growth down by subfield and reported computer vision going
+  <strong>534 → 1,121 → 1,660, +211%</strong>, holding a build-to-check ratio between seven and ten to one the
+  whole way. <strong>That series is withdrawn.</strong> It compared three different instruments.</p>
+</div>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE VISION SERIES WAS A TAXONOMY, NOT GROWTH</p>
+  <p style="margin-top:8px">NeurIPS 2024 uses a flat taxonomy of 88 labels, and <strong>53.2% of its
+  labelled papers carry a parent label with no child</strong> — a paper can be labelled “Computer Vision” and
+  nothing else. 2025 and 2026 share an identical two-level taxonomy of 59 labels, where only 3.4% of labelled
+  papers sit at that level. The same bucket therefore
+  covers different papers in each year: mapping 2024 onto the later scheme reaches 52.8% of its papers under a
+  narrow crosswalk and 90.2% under a broad one, and the Computer Vision bucket alone moves from 532 to 654
+  depending on which. <strong>No crosswalk in this repository makes 2024 comparable at subfield level, so the
+  three-year per-topic series is withdrawn rather than corrected.</strong> The number above is kept because a
+  correction states what was asserted.</p>
+</div>
+
+<div class="prose">
+  <p>What survives from that pair is the half that is bibliographic. Between 2025 and 2026 — one taxonomy, ten
+  subfields — computer vision's paper count went from 1,121 to 1,660, <strong>+48.1%</strong>. That is a count of
+  records, it is unaffected by any wording instrument, and rule 5 does not reach it (publication boundary,
+  ruling 1).</p>
+  <p>The two snapshots also carry build-to-check ratios of 10.09 and 7.01 for the same bucket. <strong>That
+  difference is not publishable as a change in computer vision.</strong> It is textual, it crosses the 2026
+  boundary where the documents themselves were produced differently, and it is quoted here only as a
+  description of what two corpora contain — not as evidence that the field's checking changed. The number with
+  a reading behind it is the 2026 level on its own, not the movement toward it; the callout below takes that
+  level seriously. Nothing about the ordering of subfields moves (Spearman 0.99), and direction is the only
+  thing quotable across this boundary.</p>
+</div>
+
+<div class="callout">
+  <p><strong>A constant ratio under growth still means a growing gap.</strong> At 7:1, a thousand new vision
+  papers buy about a hundred and forty new checks. That sentence is the one a policy reader needs, and it does
+  not depend on the withdrawn series — it depends on the 2026 level, which is measured. It is also falsifiable:
+  2027 should land at 6–10 in vision and 2.5–3.2 overall, or this instrument is measuring something that
+  drifts.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — Build : check by subfield, 2025 → 2026</div>
+    <div class="sub">Log scale. Parity is the dashed line. Two years only: they share a taxonomy, 2024 does not.</div>
+  </div>
+  <div class="chart" id="c2"><div class="tooltip" id="tt2"></div></div>
+  <noscript><p class="tiny" style="margin-top:12px">This figure is drawn with JavaScript. The 2026
+  ratios are in the table below; the per-year series is in the receipts data.</p></noscript>
+  <div class="readouts">
+    <div class="readout"><div class="k">Computer vision, 2025 → 2026</div><div class="v" id="ro-cv">—</div></div>
+    <div class="readout"><div class="k">Theory, 2025 → 2026</div><div class="v" id="ro-th">—</div></div>
+    <div class="readout"><div class="k">Subfields measured in both years</div><div class="v" id="ro-n">—</div></div>
+  </div>
+  <div class="caption">Line thickness is attention, not magnitude. Hover any point for that year’s count and ratio.</div>
+</div>
+
+<h2 id="table"><span class="section-num">03 — The 2026 table</span>Ten subfields, one instrument</h2>
+<p class="prose">Ranked by size. The spread is more than an order of magnitude. These 2026 levels are comparable
+to 2025 and not to 2024, for the taxonomy reason above: the table is a snapshot of one year, not the third point
+of a trend.</p>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>Topic</th><th class="num">Papers</th><th class="num">Propose</th><th class="num">Analyse</th>
+      <th class="num">Measure</th><th class="num">Build : check</th>
+    </tr></thead>
+    <tbody><tr><td>Applications</td><td class="num">1,801</td><td class="num">79.1%</td><td class="num">6.0%</td><td class="num">2.6%</td><td class="num"><b>6.13</b></td></tr>
+<tr><td>Computer Vision</td><td class="num">1,660</td><td class="num">83.0%</td><td class="num">6.9%</td><td class="num">1.2%</td><td class="num"><b>7.01</b></td></tr>
+<tr><td>Deep Learning</td><td class="num">1,259</td><td class="num">63.3%</td><td class="num">14.1%</td><td class="num">2.4%</td><td class="num"><b>2.29</b></td></tr>
+<tr><td>Social Aspects</td><td class="num">887</td><td class="num">58.6%</td><td class="num">17.2%</td><td class="num">3.9%</td><td class="num"><b>1.94</b></td></tr>
+<tr><td>General Machine Learning</td><td class="num">684</td><td class="num">66.5%</td><td class="num">15.4%</td><td class="num">1.5%</td><td class="num"><b>2.54</b></td></tr>
+<tr><td>Reinforcement Learning</td><td class="num">630</td><td class="num">72.1%</td><td class="num">11.9%</td><td class="num">1.1%</td><td class="num"><b>3.37</b></td></tr>
+<tr><td>Theory</td><td class="num">577</td><td class="num">31.2%</td><td class="num">44.9%</td><td class="num">0.9%</td><td class="num"><b>0.52</b></td></tr>
+<tr><td>Optimization</td><td class="num">509</td><td class="num">54.4%</td><td class="num">22.2%</td><td class="num">1.2%</td><td class="num"><b>1.43</b></td></tr>
+<tr><td>Data-centric AI</td><td class="num">269</td><td class="num">74.7%</td><td class="num">8.9%</td><td class="num">3.0%</td><td class="num"><b>4.48</b></td></tr>
+<tr><td>Probabilistic Methods</td><td class="num">223</td><td class="num">60.5%</td><td class="num">13.9%</td><td class="num">0.9%</td><td class="num"><b>2.01</b></td></tr></tbody>
+  </table>
+</div>
+
+<h2 id="correction"><span class="section-num">04 — The correction</span>How this nearly became a trend</h2>
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE FIRST PASS WAS WRONG TWICE</p>
+  <p style="margin-top:8px"><strong>A case-sensitive regex.</strong> The classifier matched <span class="mono">\bwe\b</span>
+  without <span class="mono">re.I</span>, so every abstract opening “<strong>We</strong> introduce…” — the commonest
+  construction in the 2026 corpus — was dropped. 5,414 of 9,107 papers were classified: 59.4%. The loss was not
+  uniform across years, so the first cross-year comparison was invalid.</p>
+  <p><strong>A wrong denominator.</strong> Per-topic percentages divided by <em>all</em> papers rather than
+  <em>classified</em> papers, deflating every “propose” figure. Computer vision’s propose rate was reported as
+  56.1%; it is 83.0%.</p>
+  <p class="tiny" style="margin-top:8px">Both were caught by disbelieving a coverage number, not by a validator.
+  Receipts: <span class="mono">contribution_type.json</span> (the first pass, retained) and
+  <span class="mono">contribution_trend.json</span> (the corrected three-year run).</p>
+</div>
+
+<h2 id="limits"><span class="section-num">05 — Limits</span>What this is not</h2>
+<div class="prose">
+  <ul>
+    <li><strong>Not a measure of what the work does.</strong> “We propose” papers frequently evaluate
+    extensively. The framing is what a reader sees in the abstract, and abstracts are chosen to sell.</li>
+    <li><strong>Not a claim about quality, novelty or honesty.</strong> A field can build carefully and still
+    check well; the sentence it leads with is a genre convention as much as a statement of intent.</li>
+    <li><strong>Not a claim that checking is losing ground — or holding ground.</strong> The three-year pooled
+    ratio is withdrawn: it rises in every subfield and then falls in every subfield, which is the instrument,
+    not the field (row 07). Only the 2026 single-year ordering is quotable.</li>
+    <li><strong>Not a taxonomy that holds across all three years.</strong> 2024 uses 88 mostly flat labels,
+    2025 and 2026 an identical 59. Where a 2024 figure appears on this page it is labelled as 2024 and is not
+    compared with the later years; the only cross-year per-topic comparison made here is 2025 → 2026, and it
+    is read as a corpus comparison, not a field trend (rule 5).</li>
+    <li><strong>Still missing:</strong> whether “checking” papers actually measure failure. That needs full
+    text, and nothing here substitutes for it.</li>
+  </ul>
+</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/contribution_trend.json</code> — three-year counts, coverage, build:check, per-topic table</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/contribution_type.json</code> — the first pass, retained: 5,414 of 9,107 (59.4%)</span></li>
+    <li><span class="r">03</span><span><code>runs/neurips2026/analysis/p2_longitudinal.json</code> — collapsed counts 4,538 / 5,858 / 9,111, the taxonomy verdict, the 2024 crosswalk and its coverage</span></li>
+    <li><span class="r">04</span><span><code>tools/neurips2026/contribution_trend.py</code> — the instrument</span></li>
+    <li><span class="r">05</span><span><code>runs/neurips2026/findings/T10_contribution_trend_2026-12-05.md</code> — the finding; <code>T9</code>, <code>P2</code> and <code>C1</code> carry the correction</span></li>
+  </ol>
+  <p class="note">Charts are drawn from the embedded <code>data-trend</code> JSON, which is generated from the two
+  analysis files above by <code>hub/assemble.py</code>. No number on this page is typed by hand.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="index.html">← All stories</a> · <a href="who-builds-the-future.html">Next: who builds the future →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-trend">{"years":[{"year":"2024","papers":4610,"classified":4161,"coverage":0.9026,"build_n":3084,"check_n":1077,"build_share":0.7412,"check_share":0.2588,"ratio":2.864,"propose":0.713,"analyse":0.1536,"measure":0.0226,"prove":0.0827},{"year":"2025","papers":6001,"classified":5561,"coverage":0.9267,"build_n":4366,"check_n":1195,"build_share":0.7851,"check_share":0.2149,"ratio":3.654,"propose":0.7691,"analyse":0.1338,"measure":0.0129,"prove":0.0682},{"year":"2026","papers":9107,"classified":8552,"coverage":0.9391,"build_n":6352,"check_n":2200,"build_share":0.7428,"check_share":0.2572,"ratio":2.887,"propose":0.7306,"analyse":0.1455,"measure":0.0209,"prove":0.0909}],"topics":[{"topic":"Applications","2024":{"n":82,"ratio":8.75,"propose":0.8292682926829268,"analyse":0.08536585365853659,"measure":0.012195121951219513},"2025":{"n":1094,"ratio":9.68421052631579,"propose":0.8226691042047533,"analyse":0.05210237659963437,"measure":0.011882998171846435},"2026":{"n":1801,"ratio":6.13135593220339,"propose":0.7906718489727929,"analyse":0.059966685174902834,"measure":0.02609661299278179}},{"topic":"Computer Vision","2024":{"n":534,"ratio":9.208333333333334,"propose":0.8089887640449438,"analyse":0.06741573033707865,"measure":0.0056179775280898875},"2025":{"n":1121,"ratio":10.09375,"propose":0.8510258697591436,"analyse":0.05530776092774309,"measure":0.01159678858162355},"2026":{"n":1660,"ratio":7.005050505050505,"propose":0.8295180722891566,"analyse":0.06867469879518072,"measure":0.012048192771084338}},{"topic":"Deep Learning","2024":{"n":402,"ratio":1.975,"propose":0.572139303482587,"analyse":0.15920398009950248,"measure":0.014925373134328358},"2025":{"n":987,"ratio":2.7932489451476794,"propose":0.6605876393110436,"analyse":0.14184397163120568,"measure":0.016210739614994935},"2026":{"n":1259,"ratio":2.2901408450704226,"propose":0.6330420969023034,"analyse":0.14058776806989676,"measure":0.023828435266084195}},{"topic":"Social Aspects","2024":null,"2025":{"n":510,"ratio":2.664,"propose":0.6392156862745098,"analyse":0.15490196078431373,"measure":0.0196078431372549},"2026":{"n":887,"ratio":1.9350180505415162,"propose":0.5862457722660653,"analyse":0.17249154453213078,"measure":0.03945885005636979}},{"topic":"General Machine Learning","2024":null,"2025":{"n":403,"ratio":3.5180722891566263,"propose":0.7047146401985112,"analyse":0.12406947890818859,"measure":0.007444168734491315},"2026":{"n":684,"ratio":2.5384615384615383,"propose":0.6652046783625731,"analyse":0.15350877192982457,"measure":0.014619883040935672}},{"topic":"Reinforcement Learning","2024":{"n":248,"ratio":2.4545454545454546,"propose":0.625,"analyse":0.14919354838709678,"measure":0.028225806451612902},"2025":{"n":344,"ratio":3.535211267605634,"propose":0.7093023255813954,"analyse":0.11627906976744186,"measure":0.00872093023255814},"2026":{"n":630,"ratio":3.372262773722628,"propose":0.7206349206349206,"analyse":0.11904761904761904,"measure":0.011111111111111112}},{"topic":"Theory","2024":{"n":195,"ratio":0.9550561797752809,"propose":0.4205128205128205,"analyse":0.27692307692307694,"measure":0.015384615384615385},"2025":{"n":456,"ratio":0.7407407407407407,"propose":0.3793859649122807,"analyse":0.3442982456140351,"measure":0.006578947368421052},"2026":{"n":577,"ratio":0.5151515151515151,"propose":0.3119584055459272,"analyse":0.4488734835355286,"measure":0.008665511265164644}},{"topic":"Optimization","2024":{"n":227,"ratio":1.8985507246376812,"propose":0.5506607929515418,"analyse":0.16740088105726872,"measure":0.004405286343612335},"2025":{"n":344,"ratio":2.3978494623655915,"propose":0.6453488372093024,"analyse":0.18604651162790697,"measure":0.011627906976744186},"2026":{"n":509,"ratio":1.4321608040201006,"propose":0.5442043222003929,"analyse":0.2220039292730845,"measure":0.011787819253438114}},{"topic":"Data-centric AI","2024":null,"2025":{"n":143,"ratio":4.909090909090909,"propose":0.7272727272727273,"analyse":0.08391608391608392,"measure":0.03496503496503497},"2026":{"n":269,"ratio":4.478260869565218,"propose":0.7472118959107806,"analyse":0.08921933085501858,"measure":0.02973977695167286}},{"topic":"Probabilistic Methods","2024":{"n":95,"ratio":3.0,"propose":0.6210526315789474,"analyse":0.12631578947368421,"measure":0.0},"2025":{"n":139,"ratio":3.4642857142857144,"propose":0.6834532374100719,"analyse":0.10071942446043165,"measure":0.007194244604316547},"2026":{"n":223,"ratio":2.014705882352941,"propose":0.6053811659192825,"analyse":0.13901345291479822,"measure":0.008968609865470852}}],"slope":[{"topic":"Applications","2024":{"n":82,"ratio":8.75,"propose":0.8292682926829268,"analyse":0.08536585365853659,"measure":0.012195121951219513},"2025":{"n":1094,"ratio":9.68421052631579,"propose":0.8226691042047533,"analyse":0.05210237659963437,"measure":0.011882998171846435},"2026":{"n":1801,"ratio":6.13135593220339,"propose":0.7906718489727929,"analyse":0.059966685174902834,"measure":0.02609661299278179}},{"topic":"Computer Vision","2024":{"n":534,"ratio":9.208333333333334,"propose":0.8089887640449438,"analyse":0.06741573033707865,"measure":0.0056179775280898875},"2025":{"n":1121,"ratio":10.09375,"propose":0.8510258697591436,"analyse":0.05530776092774309,"measure":0.01159678858162355},"2026":{"n":1660,"ratio":7.005050505050505,"propose":0.8295180722891566,"analyse":0.06867469879518072,"measure":0.012048192771084338}},{"topic":"Deep Learning","2024":{"n":402,"ratio":1.975,"propose":0.572139303482587,"analyse":0.15920398009950248,"measure":0.014925373134328358},"2025":{"n":987,"ratio":2.7932489451476794,"propose":0.6605876393110436,"analyse":0.14184397163120568,"measure":0.016210739614994935},"2026":{"n":1259,"ratio":2.2901408450704226,"propose":0.6330420969023034,"analyse":0.14058776806989676,"measure":0.023828435266084195}},{"topic":"Reinforcement Learning","2024":{"n":248,"ratio":2.4545454545454546,"propose":0.625,"analyse":0.14919354838709678,"measure":0.028225806451612902},"2025":{"n":344,"ratio":3.535211267605634,"propose":0.7093023255813954,"analyse":0.11627906976744186,"measure":0.00872093023255814},"2026":{"n":630,"ratio":3.372262773722628,"propose":0.7206349206349206,"analyse":0.11904761904761904,"measure":0.011111111111111112}},{"topic":"Theory","2024":{"n":195,"ratio":0.9550561797752809,"propose":0.4205128205128205,"analyse":0.27692307692307694,"measure":0.015384615384615385},"2025":{"n":456,"ratio":0.7407407407407407,"propose":0.3793859649122807,"analyse":0.3442982456140351,"measure":0.006578947368421052},"2026":{"n":577,"ratio":0.5151515151515151,"propose":0.3119584055459272,"analyse":0.4488734835355286,"measure":0.008665511265164644}},{"topic":"Optimization","2024":{"n":227,"ratio":1.8985507246376812,"propose":0.5506607929515418,"analyse":0.16740088105726872,"measure":0.004405286343612335},"2025":{"n":344,"ratio":2.3978494623655915,"propose":0.6453488372093024,"analyse":0.18604651162790697,"measure":0.011627906976744186},"2026":{"n":509,"ratio":1.4321608040201006,"propose":0.5442043222003929,"analyse":0.2220039292730845,"measure":0.011787819253438114}},{"topic":"Probabilistic Methods","2024":{"n":95,"ratio":3.0,"propose":0.6210526315789474,"analyse":0.12631578947368421,"measure":0.0},"2025":{"n":139,"ratio":3.4642857142857144,"propose":0.6834532374100719,"analyse":0.10071942446043165,"measure":0.007194244604316547},"2026":{"n":223,"ratio":2.014705882352941,"propose":0.6053811659192825,"analyse":0.13901345291479822,"measure":0.008968609865470852}}],"pair":[{"topic":"Applications","2024":{"n":82,"ratio":8.75,"propose":0.8292682926829268,"analyse":0.08536585365853659,"measure":0.012195121951219513},"2025":{"n":1094,"ratio":9.68421052631579,"propose":0.8226691042047533,"analyse":0.05210237659963437,"measure":0.011882998171846435},"2026":{"n":1801,"ratio":6.13135593220339,"propose":0.7906718489727929,"analyse":0.059966685174902834,"measure":0.02609661299278179}},{"topic":"Computer Vision","2024":{"n":534,"ratio":9.208333333333334,"propose":0.8089887640449438,"analyse":0.06741573033707865,"measure":0.0056179775280898875},"2025":{"n":1121,"ratio":10.09375,"propose":0.8510258697591436,"analyse":0.05530776092774309,"measure":0.01159678858162355},"2026":{"n":1660,"ratio":7.005050505050505,"propose":0.8295180722891566,"analyse":0.06867469879518072,"measure":0.012048192771084338}},{"topic":"Deep Learning","2024":{"n":402,"ratio":1.975,"propose":0.572139303482587,"analyse":0.15920398009950248,"measure":0.014925373134328358},"2025":{"n":987,"ratio":2.7932489451476794,"propose":0.6605876393110436,"analyse":0.14184397163120568,"measure":0.016210739614994935},"2026":{"n":1259,"ratio":2.2901408450704226,"propose":0.6330420969023034,"analyse":0.14058776806989676,"measure":0.023828435266084195}},{"topic":"Social Aspects","2024":null,"2025":{"n":510,"ratio":2.664,"propose":0.6392156862745098,"analyse":0.15490196078431373,"measure":0.0196078431372549},"2026":{"n":887,"ratio":1.9350180505415162,"propose":0.5862457722660653,"analyse":0.17249154453213078,"measure":0.03945885005636979}},{"topic":"General Machine Learning","2024":null,"2025":{"n":403,"ratio":3.5180722891566263,"propose":0.7047146401985112,"analyse":0.12406947890818859,"measure":0.007444168734491315},"2026":{"n":684,"ratio":2.5384615384615383,"propose":0.6652046783625731,"analyse":0.15350877192982457,"measure":0.014619883040935672}},{"topic":"Reinforcement Learning","2024":{"n":248,"ratio":2.4545454545454546,"propose":0.625,"analyse":0.14919354838709678,"measure":0.028225806451612902},"2025":{"n":344,"ratio":3.535211267605634,"propose":0.7093023255813954,"analyse":0.11627906976744186,"measure":0.00872093023255814},"2026":{"n":630,"ratio":3.372262773722628,"propose":0.7206349206349206,"analyse":0.11904761904761904,"measure":0.011111111111111112}},{"topic":"Theory","2024":{"n":195,"ratio":0.9550561797752809,"propose":0.4205128205128205,"analyse":0.27692307692307694,"measure":0.015384615384615385},"2025":{"n":456,"ratio":0.7407407407407407,"propose":0.3793859649122807,"analyse":0.3442982456140351,"measure":0.006578947368421052},"2026":{"n":577,"ratio":0.5151515151515151,"propose":0.3119584055459272,"analyse":0.4488734835355286,"measure":0.008665511265164644}},{"topic":"Optimization","2024":{"n":227,"ratio":1.8985507246376812,"propose":0.5506607929515418,"analyse":0.16740088105726872,"measure":0.004405286343612335},"2025":{"n":344,"ratio":2.3978494623655915,"propose":0.6453488372093024,"analyse":0.18604651162790697,"measure":0.011627906976744186},"2026":{"n":509,"ratio":1.4321608040201006,"propose":0.5442043222003929,"analyse":0.2220039292730845,"measure":0.011787819253438114}},{"topic":"Data-centric AI","2024":null,"2025":{"n":143,"ratio":4.909090909090909,"propose":0.7272727272727273,"analyse":0.08391608391608392,"measure":0.03496503496503497},"2026":{"n":269,"ratio":4.478260869565218,"propose":0.7472118959107806,"analyse":0.08921933085501858,"measure":0.02973977695167286}},{"topic":"Probabilistic Methods","2024":{"n":95,"ratio":3.0,"propose":0.6210526315789474,"analyse":0.12631578947368421,"measure":0.0},"2025":{"n":139,"ratio":3.4642857142857144,"propose":0.6834532374100719,"analyse":0.10071942446043165,"measure":0.007194244604316547},"2026":{"n":223,"ratio":2.014705882352941,"propose":0.6053811659192825,"analyse":0.13901345291479822,"measure":0.008968609865470852}}],"pair_stats":{"n":10,"fell":10,"spearman":0.988},"cv_papers":[534,1121,1660],"cv_ratio":[9.21,10.09,7.01],"abstracts_three_years":19718,"volume":{"rows":{"2024":4538,"2025":5858,"2026":9111},"growth_2024_2025":0.2909,"growth_2025_2026":0.5553,"growth_2024_2026":1.0077,"growth_pct":{"2024_2025":29.1,"2025_2026":55.5,"2024_2026":100.8}},"taxonomy":{"labels_2024":88,"labels_2025_2026":59,"shared_2025_2026":true,"bare_parent_share_2024":0.5319,"bare_parent_share_2025":0.0452,"bare_parent_share_2026":0.034,"crosswalk_narrow_mapped_share":0.5278,"crosswalk_broad_mapped_share":0.9024,"cv_2024_narrow":532,"cv_2024_broad":654,"verdict":"2025 and 2026 share an identical 60-label taxonomy. 2024 uses a different, coarser and partly parent-only taxonomy (89 labels) with no child-level counterpart. 2024->2025 is a taxonomy redesign, not a measured reallocation."},"withdrawn_series":[{"year":"2024","n":534,"ratio":9.21},{"year":"2025","n":1121,"ratio":10.09},{"year":"2026","n":1660,"ratio":7.01}],"withdrawn_growth":2.1086,"withdrawn_growth_pct":210.9,"cv_growth_pct":48.1,"raw_growth":0.9755,"raw_growth_pct":97.5,"first_pass":{"classified":5414,"coverage":0.5944877566706929,"cv_propose":0.5614457831325301}}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-trend").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function svgRoot(host, w, h){
+    host.querySelectorAll("svg").forEach(function(s){ s.remove(); });
+    var s = el("svg", {viewBox: "0 0 " + w + " " + h, role: "img"});
+    host.insertBefore(s, host.firstChild);
+    return s;
+  }
+  function money(n){ return n.toLocaleString("en-US"); }
+
+  /* ---------------- fig 1 ---------------- */
+  var c1 = document.getElementById("c1"), tt1 = document.getElementById("tt1");
+  var mode = "abs";
+  var W = 980, H = 380, M = {l: 58, r: 26, t: 32, b: 46};
+  var yMax = 9600;
+
+  function yAbs(v){ return M.t + (H - M.t - M.b) * (1 - v / yMax); }
+
+  function draw1(){
+    var s = svgRoot(c1, W, H);
+    var plotH = H - M.t - M.b, colW = (W - M.l - M.r) / 3, bw = Math.min(150, colW * 0.52);
+    var ticks = mode === "abs" ? [0, 3000, 6000, 9000] : [0, 25, 50, 75, 100];
+    ticks.forEach(function(t){
+      var yy = mode === "abs" ? yAbs(t) : M.t + plotH * (1 - t / 100);
+      s.appendChild(el("line", {x1: M.l, x2: W - M.r, y1: yy, y2: yy,
+        "class": t === 0 ? "axis" : "gridline"}));
+      var tx = el("text", {x: M.l - 10, y: yy + 3, "text-anchor": "end"});
+      tx.textContent = mode === "abs" ? (t === 0 ? "0" : money(t)) : t + "%";
+      s.appendChild(tx);
+    });
+
+    D.years.forEach(function(y, i){
+      var cx = M.l + colW * (i + 0.5);
+      var bh, ch;
+      if (mode === "abs"){
+        bh = y.build_n / yMax * plotH; ch = y.check_n / yMax * plotH;
+      } else {
+        bh = y.build_share * plotH; ch = y.check_share * plotH;
+      }
+      var yb = M.t + plotH - bh, yc = yb - ch;
+      s.appendChild(el("rect", {x: cx - bw/2, y: yb, width: bw, height: Math.max(0,bh), fill: "#D1CFC5"}));
+      s.appendChild(el("rect", {x: cx - bw/2, y: yc, width: bw, height: Math.max(0,ch), fill: "#D97757"}));
+
+      var lab = el("text", {x: cx, y: yc - 12, "text-anchor": "middle", "class": "val",
+        style: "fill:#141413;font-size:12px"});
+      lab.textContent = y.ratio.toFixed(2) + ":1";
+      s.appendChild(lab);
+
+      var yr = el("text", {x: cx, y: H - 16, "text-anchor": "middle", style: "fill:#141413;font-size:12px"});
+      yr.textContent = y.year;
+      s.appendChild(yr);
+
+      var hit = el("rect", {x: cx - colW/2, y: M.t, width: colW, height: plotH, "class": "hit"});
+      hit.addEventListener("mousemove", function(ev){
+        var box = c1.getBoundingClientRect();
+        tt1.style.left = (ev.clientX - box.left) + "px";
+        tt1.style.top = (ev.clientY - box.top - 12) + "px";
+        tt1.style.opacity = 1;
+        tt1.innerHTML = "<b>" + y.year + "</b> · " + money(y.papers) + " papers<br>" +
+          money(y.build_n) + " build · " + money(y.check_n) + " check<br>" +
+          (y.build_share*100).toFixed(1) + "% build · " + (y.check_share*100).toFixed(1) + "% check";
+      });
+      hit.addEventListener("mouseleave", function(){ tt1.style.opacity = 0; });
+      s.appendChild(hit);
+    });
+  }
+
+  document.getElementById("cap1").innerHTML = mode === "abs"
+    ? "Classified papers only. The check band grows from " + money(D.years[0].check_n) +
+      " to " + money(D.years[2].check_n) + " papers — and the build band grows faster in absolute terms."
+    : "As a share of classified papers the bands barely move: " +
+      (D.years[0].build_share*100).toFixed(1) + "% build in 2024, " + (D.years[2].build_share*100).toFixed(1) +
+      "% in 2026.";
+
+  var btns = document.querySelectorAll("#c1mode button");
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener("click", function(){
+      mode = b.getAttribute("data-m");
+      Array.prototype.forEach.call(btns, function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      draw1();
+      document.getElementById("cap1").innerHTML = mode === "abs"
+        ? "Classified papers only. The check band grows from " + money(D.years[0].check_n) +
+          " to " + money(D.years[2].check_n) + " papers — and the build band grows faster in absolute terms."
+        : "As a share of classified papers the bands barely move: " +
+          (D.years[0].build_share*100).toFixed(1) + "% build in 2024, " + (D.years[2].build_share*100).toFixed(1) +
+          "% in 2026.";
+    });
+  });
+  draw1();
+
+  /* ---------------- fig 2 ---------------- */
+  var c2 = document.getElementById("c2"), tt2 = document.getElementById("tt2");
+  var W2 = 980, H2 = 420, M2 = {l: 54, r: 168, t: 22, b: 34};
+  var LO = 0.4, HI = 12;
+  function yLog(v){ return M2.t + (H2 - M2.t - M2.b) * (1 - (Math.log(v) - Math.log(LO)) / (Math.log(HI) - Math.log(LO))); }
+  var years = ["2025", "2026"];
+  function xAt(i){ return M2.l + (W2 - M2.l - M2.r) * (years.length === 1 ? 0.5 : i / (years.length - 1)); }
+
+  function draw2(){
+    var s = svgRoot(c2, W2, H2);
+    [0.5, 1, 2, 5, 10].forEach(function(t){
+      var yy = yLog(t);
+      s.appendChild(el("line", {x1: M2.l, x2: W2 - M2.r, y1: yy, y2: yy,
+        "class": t === 1 ? "parity" : "gridline"}));
+      var tx = el("text", {x: M2.l - 10, y: yy + 3, "text-anchor": "end"});
+      tx.textContent = t + ":" + 1;
+      s.appendChild(tx);
+    });
+    var pl = el("text", {x: W2 - M2.r + 8, y: yLog(1) + 4, style: "fill:#B04A3F;font-size:10px"});
+    pl.textContent = "parity";
+    s.appendChild(pl);
+
+    years.forEach(function(y, i){
+      var tx = el("text", {x: xAt(i), y: H2 - 12, "text-anchor": "middle", style: "fill:#141413;font-size:12px"});
+      tx.textContent = y;
+      s.appendChild(tx);
+    });
+
+    var labels = [];
+    D.pair.forEach(function(t){
+      var vals = years.map(function(y){ return t[y].ratio; });
+      var isCV = t.topic === "Computer Vision", isTH = t.topic === "Theory";
+      var path = el("polyline", {
+        points: vals.map(function(v, i){ return xAt(i) + "," + yLog(v); }).join(" "),
+        fill: "none",
+        stroke: isCV ? "#D97757" : isTH ? "#788C5D" : "#D1CFC5",
+        "stroke-width": isCV || isTH ? 2.4 : 1.4,
+        "stroke-linejoin": "round"
+      });
+      path.setAttribute("data-topic", t.topic);
+      s.appendChild(path);
+      vals.forEach(function(v, i){
+        var dot = el("circle", {cx: xAt(i), cy: yLog(v), r: isCV || isTH ? 4 : 3,
+          fill: isCV ? "#D97757" : isTH ? "#788C5D" : "#87867F"});
+        s.appendChild(dot);
+        var hit = el("circle", {cx: xAt(i), cy: yLog(v), r: 12, "class": "hit"});
+        hit.addEventListener("mouseenter", function(){
+          path.setAttribute("stroke", "#D97757");
+          path.setAttribute("stroke-width", 2.6);
+        });
+        hit.addEventListener("mousemove", function(ev){
+          var box = c2.getBoundingClientRect();
+          tt2.style.left = (ev.clientX - box.left) + "px";
+          tt2.style.top = (ev.clientY - box.top) + "px";
+          tt2.style.opacity = 1;
+          tt2.innerHTML = "<b>" + t.topic + "</b> · " + years[i] + "<br>" +
+            v.toFixed(2) + " : 1 · n = " + money(t[years[i]].n);
+        });
+        hit.addEventListener("mouseleave", function(){
+          path.setAttribute("stroke", isCV ? "#D97757" : isTH ? "#788C5D" : "#D1CFC5");
+          path.setAttribute("stroke-width", isCV || isTH ? 2.4 : 1.4);
+          tt2.style.opacity = 0;
+        });
+        s.appendChild(hit);
+      });
+      labels.push({t: t.topic, y: yLog(vals[vals.length - 1]), v: vals[vals.length - 1], hot: isCV || isTH, color: isCV ? "#D97757" : isTH ? "#788C5D" : "#87867F"});
+    });
+
+    labels.sort(function(a, b){ return a.y - b.y; });
+    for (var i = 1; i < labels.length; i++){
+      if (labels[i].y - labels[i-1].y < 14) labels[i].y = labels[i-1].y + 14;
+    }
+    labels.forEach(function(L){
+      var t = el("text", {x: W2 - M2.r + 8, y: L.y + 3.5,
+        style: "fill:" + (L.hot ? L.color : "#87867F") + ";font-size:10.5px"});
+      t.textContent = L.t + "  " + L.v.toFixed(2);
+      s.appendChild(t);
+    });
+  }
+  draw2();
+
+  var cv = D.pair.filter(function(t){ return t.topic === "Computer Vision"; })[0];
+  var th = D.pair.filter(function(t){ return t.topic === "Theory"; })[0];
+  document.getElementById("ro-cv").innerHTML = cv["2025"].ratio.toFixed(2) + " → " + cv["2026"].ratio.toFixed(2) +
+    ' <small>n = ' + money(cv["2026"].n) + "</small>";
+  document.getElementById("ro-th").innerHTML = th["2025"].ratio.toFixed(2) + " → " + th["2026"].ratio.toFixed(2) +
+    ' <small>n = ' + money(th["2026"].n) + "</small>";
+  document.getElementById("ro-n").textContent = D.pair.length;
+})();
+</script>
+</body>
+</html>

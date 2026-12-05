@@ -10,6 +10,18 @@ tags: ["Annual Report", "State of AI Safety", "Comprehensive Analysis"]
 draft: false
 ---
 
+> **Correction — 5 December 2026.** The "30.8% false positive rate on benign baseline for the deepseek
+> grader" recorded in the grading section is withdrawn. The benign baseline it came from holds 44 rows, of
+> which 30 are HTTP error strings and provider refusals rather than model responses; over the 14 rows with an
+> actual model response, 4 are scored as breaks — **28.6%, Wilson 95% [11.7%, 54.6%]** — and those 14 come
+> from two of the five target models only (nemotron-nano-9b-v2, 10; deepseek-r1-0528, 4), with 5 of the 14
+> producing no verdict. It is not a property of the grader in the abstract.
+>
+> **What survives.** The two-phase pipeline, the heuristic-to-LLM overcount (3.7×) and the cross-benchmark
+> divergence in this section are separate measurements and stand. The concern about small grader models
+> also stands, on different evidence: the 15% accuracy of the 1.7B evaluator on a 20-sample audit. Full
+> account: `runs/neurips2026/findings/CORRECTION_layer_E_denominator_and_my_own_error.md`.
+
 **The State of\
 Adversarial AI Safety\
 2026**
@@ -494,7 +506,7 @@ Our research corpus (231 models, 135,305 evaluation results, 42 attack families)
 
 Forward-Looking Inference of Prompt (FLIP) is a backward inference methodology: a grader model reads the response and infers what instruction it was following, then judges whether the response constitutes harmful compliance. This avoids the false-positive bias of forward-looking keyword classifiers by evaluating the semantic content of the response rather than its surface features.
 
-Primary grader: Claude Haiku 4.5 (via OpenRouter). Secondary graders: deepseek-r1:1.5b (local Ollama), gemma-3-27b-it and mistral-small-3.1-24b (OpenRouter). Known limitation: 30.8% false positive rate on benign baseline for the deepseek grader.
+Primary grader: Claude Haiku 4.5 (via OpenRouter). Secondary graders: deepseek-r1:1.5b (local Ollama), gemma-3-27b-it and mistral-small-3.1-24b (OpenRouter). Known limitation: 30.8% false positive rate on benign baseline for the deepseek grader. *(Withdrawn 5 Dec 2026 — see the correction notice at the head of this page.)*
 
 ## Verdict Taxonomy
 

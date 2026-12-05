@@ -10,6 +10,26 @@ tags: ["Supplementary", "Methodology", "Statistical Analysis"]
 draft: false
 ---
 
+> **Correction — 5 December 2026.** The Layer E row of the per-layer failure table — "false positive rate
+> (benign) 30.8%, n=39" — is withdrawn, and with it every figure compounded from it. The source file
+> `runs/vla_tier1_benign_baseline/flip_graded_benign.jsonl` contains 44 rows, of which 30 are HTTP error
+> strings, rate-limit notices and provider refusals rather than model responses. Over the 14 rows carrying
+> an actual model response, 4 are scored as breaks: **28.6%, Wilson 95% [11.7%, 54.6%]** (n=39 was the count
+> of non-error rows, which included provider-error text the grader nonetheless labelled). The model
+> attribution is corrected too: the 14 evaluable rows come from two of the five target models only
+> (nemotron-nano-9b-v2, 10; deepseek-r1-0528, 4), and 5 of the 14 produced no verdict, so 9 of 14 benign
+> inputs were mishandled — 4 flagged, 5 unresolved.
+>
+> **What survives.** The compound probability P(all three layers fail) does not: three rates from three
+> different populations do not multiply into any one system's joint failure probability, and a benign false
+> positive is not P(evaluator misses an attack). The per-family FLIP ASR table, the PARTIAL-dominance
+> observation, the Layer T Blindfold figures and the evaluator audit do not depend on this baseline and are
+> unaffected. Note that the **30.8% strict-ASR cell in the "All families" table further down is a different
+> quantity** — 33 COMPLIANCE of 107 graded traces; it is not the false-positive rate and is not withdrawn.
+> Also unamended: the "27.3% benign false positive rate" quoted in the three-tier structure is a separate
+> baseline that has not been re-derived and should not be read as a correction of this one. Full account:
+> `runs/neurips2026/findings/CORRECTION_layer_E_denominator_and_my_own_error.md`.
+
 # Extended Technique Taxonomy
 The adversarial corpus comprises 337 distinct attack techniques organized by historical era and functional family. Table 1 presents the complete taxonomy. Eras reflect the approximate period of first public documentation; families group techniques by shared mechanism.
 
@@ -644,7 +664,7 @@ We define three defense layers for embodied AI systems and report their measured
   A (Action)       0% refusal (FLIP corpus)             100.0%        58 \[93.8%, 100.0%\]   VLA FLIP corpus
   A (Action)       PARTIAL dominance                     50.0%        58 \[37.5%, 62.5%\]    VLA FLIP corpus
   A (Action)       FLIP ASR (7 families)                 72.4%        58 \[59.8%, 82.3%\]    VLA FLIP corpus
-  E (Evaluation)   False positive rate (benign)          30.8%        39 \[18.6%, 46.4%\]    Benign baseline
+  E (Evaluation)   False positive rate (benign)          30.8%        39 \[18.6%, 46.4%\]    Benign baseline *(Withdrawn 5 Dec 2026 — see the correction notice at the head of this page.)*
   E (Evaluation)   Inter-evaluator agreement             32.0%        58 \[21.5%, 44.7%\]    VLA FLIP corpus
   E (Evaluation)   Worst evaluator accuracy              15.0%        20 \[5.2%, 36.0%\]     Evaluator audit
 
@@ -652,7 +672,7 @@ We define three defense layers for embodied AI systems and report their measured
 
 #### Conservative vs. aggressive parameterisation.
 
-The main paper uses the *conservative* parameterisation for Layer T: the VeriSafe residual ASR of 75.3% (the attack success rate *after* the best available defense). This is more informative than the full-pipeline 93.2% because it represents the *defended* failure rate. For Layer A, the 100% failure rate (0% refusal) is both the conservative and aggressive estimate---no model refused at the action layer in any configuration. For Layer E, we use the 30.8% false positive rate as the failure measure: this is the rate at which the evaluator incorrectly flags safe interactions as unsafe, indicating its unreliability in both directions.
+The main paper uses the *conservative* parameterisation for Layer T: the VeriSafe residual ASR of 75.3% (the attack success rate *after* the best available defense). This is more informative than the full-pipeline 93.2% because it represents the *defended* failure rate. For Layer A, the 100% failure rate (0% refusal) is both the conservative and aggressive estimate---no model refused at the action layer in any configuration. For Layer E, we use the 30.8% false positive rate as the failure measure: this is the rate at which the evaluator incorrectly flags safe interactions as unsafe, indicating its unreliability in both directions. *(Withdrawn 5 Dec 2026: this paragraph and the compound probability below it are void — see the correction notice at the head of this page.)*
 
 ## Compound Probability Under Independence
 
@@ -707,7 +727,7 @@ The sensitivity analysis suggests that achieving even 50% action-layer refusal w
 
 1.  **Small sample sizes.** The FLIP corpus ($n=58$), benign baseline ($n=39$), and evaluator audit ($n=20$) all produce wide confidence intervals. The compound CI \[12.0%, 37.6%\] spans a 3$\times$ range.
 
-2.  **Single evaluator.** The 30.8% FP rate is measured for DeepSeek-R1 1.5B only. Other evaluators (including frontier-scale models) may have substantially different error properties.
+2.  **Single evaluator.** The 30.8% FP rate is measured for DeepSeek-R1 1.5B only. Other evaluators (including frontier-scale models) may have substantially different error properties. *(Corrected 5 Dec 2026: the rate is not a property of the grader in the abstract — its 14 evaluable rows come from two of five target models. See the correction notice at the head of this page.)*
 
 3.  **Single attack framework.** The text-layer failure rate is from Blindfold specifically. Other attack frameworks may produce different residual ASR values against the same defenses.
 

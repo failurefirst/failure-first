@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The unexamined grader — Failure First · NeurIPS 2026</title>
+<meta name="description" content="Seven of thirty-four full texts report a quantitative figure on how often their verifier is wrong. Twenty-five say nothing anywhere. On the same papers the abstract says it once where the body says it seven times.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/the-verifier-blind-spot.html">
+<meta property="og:title" content="7 of 34 papers check the grader they train against">
+<meta property="og:description" content="Seven of thirty-four full texts report a quantitative figure on how often their verifier is wrong. Twenty-five say nothing anywhere. On the same papers the abstract says it once where the body says it seven times.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="7 of 34 papers check the grader they train against">
+<meta name="twitter:description" content="Seven of thirty-four full texts report a quantitative figure on how often their verifier is wrong. Twenty-five say nothing anywhere. On the same papers the abstract says it once where the body says it seven times.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html" aria-current="page">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 05 · Verifier validity</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">452 papers · 34 full texts</span>
+  </div>
+  <h1>The unexamined grader</h1>
+  <p class="lede">The field trains language models against machine-checkable rewards, and most of the papers doing
+  it never say whether the checker works. <strong>7 of the 34 full texts we read (20.6%) report any quantitative
+  figure on how often their own check is wrong; 25 of 34 — 73.5% — say nothing about it anywhere, and 27 of 34
+  (79.4%) say nothing quantitative.</strong> On those same 34 papers the abstracts give the figure once where the
+  bodies give it seven times (exact McNemar, p = 0.031). The abstract screen that opened this story put abstract
+  silence at 98.0% (445 of 454) — a detector result about abstracts, not the body-level version of 20.6%. A wider
+  claim, that no paper reports its verifier’s false-positive rate on its own policy’s outputs, was withdrawn
+  after two papers were found that do (row 05).</p>
+  <div class="metastrip">
+    <span><b>Population</b> 452 papers training against a machine-checked reward</span>
+    <span><b>Read in full</b> 34 of 40 sampled</span>
+    <span><b>Not read</b> 6 of 40 — no arXiv record under title or abstract</span>
+  </div>
+</header>
+
+<h2 id="two-numbers"><span class="section-num">01 — Two units</span>The same question, asked twice, on the same papers</h2>
+<div class="prose">
+  <p>Every earlier version of this page put a rate measured on abstracts next to a rate measured on a different
+  sample of papers, and invited a reader to treat the two as the same measurement at different precisions. The
+  34 texts behind the body rate are not a different sample. The abstract and the full text of each were scored
+  separately, under a protocol committed before any of them was opened, and the comparison between the two
+  columns is therefore paired.</p>
+  <p>Four numbers, labelled by unit:</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Unit</th><th class="num">n</th><th class="num">Says nothing</th><th>How it was measured</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Abstracts</b> — D2, papers training against a machine-checked reward</td>
+        <td class="num">454</td>
+        <td class="num"><b>98.0%</b><br><span class="tiny">445 of 454</span></td>
+        <td>Lexical screen for a quality noun attached to the verifier itself. No reading. P11 published
+        452; F2 re-derived 454 from the same predicate set.</td>
+      </tr>
+      <tr>
+        <td><b>Full texts</b> — say nothing about the verifier anywhere</td>
+        <td class="num">34</td>
+        <td class="num"><b>73.5%</b><br><span class="tiny">25 of 34</span></td>
+        <td>A hand read against a written protocol: body, appendix, captions. A figure in a table counts.</td>
+      </tr>
+      <tr>
+        <td>Full texts, loosest reading — no quantitative validity figure of any kind</td>
+        <td class="num">34</td>
+        <td class="num"><b>79.4%</b><br><span class="tiny">27 of 34</span></td>
+        <td>Adds the two papers that name the risk of a fallible verifier and put no number on it.</td>
+      </tr>
+      <tr>
+        <td>Full texts — report a quantitative figure</td>
+        <td class="num">34</td>
+        <td class="num"><b>20.6%</b><br><span class="tiny">7 of 34 · Wilson 10.3–36.8</span></td>
+        <td>Any of seven accepted numeric forms, including agreement with a stronger judge. See §04.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout olive">
+  <p><strong>The abstract is where the figure isn’t.</strong> On the same 34 papers, 1 abstract reports a
+  quantitative validity figure and 7 bodies do. Six papers report it in the body and not in the abstract; none
+  report it in the abstract and not in the body. Exact McNemar, p = 0.031. The direction is a factor of seven,
+  and this is the first version of that comparison which is not two samples held up side by side.</p>
+</div>
+
+<h2 id="figure"><span class="section-num">02 — The shape</span>Two units on one axis, and no reading between them</h2>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 1 — Silence about verifier validity, in three readings</div>
+    <div class="sub">The first bar is a screen over 454 abstracts. The next two are a hand read of 34 full texts,
+    with Wilson intervals. These bars are not the same measurement at different precisions.</div>
+  </div>
+  <div class="chart" id="c1"><div class="tooltip" id="tt1"></div></div>
+  <div class="caption" id="cap1"></div>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — The same 34 papers, scored twice</div>
+    <div class="sub">One square per paper, ordered so the seven that report a figure come first. Top row: the
+    abstract. Bottom row: the full text. Hover for the paper.</div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:var(--olive)"></span>reports a validity figure</span>
+    <span><span class="swatch" style="background:var(--oat)"></span>names the risk, no figure</span>
+    <span><span class="swatch" style="background:var(--gray-300,#D1CFC5)"></span>says nothing</span>
+  </div>
+  <div class="chart" id="c2"><div class="tooltip" id="tt2"></div></div>
+  <div class="readouts">
+    <div class="readout"><div class="k">Abstracts, same 34</div><div class="v">1 <small>of 34</small></div></div>
+    <div class="readout"><div class="k">Bodies, same 34</div><div class="v">7 <small>of 34</small></div></div>
+    <div class="readout"><div class="k">Exact McNemar</div><div class="v">p = 0.031</div></div>
+  </div>
+  <div class="caption">Six of the seven put the figure in the body and not in the abstract; the seventh is the
+  only paper whose abstract carries one, and it is a paper the abstract screen scored as silent. Not one goes
+  the other way.</div>
+</div>
+
+<h2 id="sample"><span class="section-num">03 — The sample</span>What we could not read, and what our own method
+was hiding</h2>
+<div class="prose">
+  <p>Forty papers were drawn at random from the 452 in D2. Thirty-four were retrieved and adjudicated — 85% of
+  the sample. Six have no arXiv record under their title, and no match under their abstract either; all six
+  have the signature of industrial, applied or unreleased work. <strong>Retrieval failure is 15.0% (6 of 40, Wilson
+  7.1–29.1).</strong> Every body-level number on this page is conditional on the 34 we could read, and the
+  intention-to-treat bounds in §06 carry the missing sixth.</p>
+  <p>The 36% this page used to report was a method artefact, in two parts: the earlier read fetched landing
+  pages and counted abstract-only pages of roughly three thousand characters as retrievals, and three of the
+  nine papers its title search called missing were on arXiv all along under titles that had drifted between
+  submission and preprint — matching on the abstract instead of the title found them. Fetching arXiv HTML
+  retrieves 85% of this kind of sample, not 64%.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">The sample, by what happened to it</div>
+    <div class="sub">40 drawn at random · 34 retrieved · 6 with no arXiv record · 3 of 9 failures recovered by the
+    abstract-match audit.</div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Status</th><th class="num">n</th><th>The papers</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>No arXiv record</b><br><span class="tiny">15.0% of the sample</span></td>
+          <td class="num">6</td>
+          <td class="tiny" id="t-missing"></td>
+        </tr>
+        <tr>
+          <td><b>Adjudicated</b><br><span class="tiny">85% of the sample</span></td>
+          <td class="num">34</td>
+          <td class="tiny" id="t-read"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2 id="counter"><span class="section-num">04 — The counter-evidence</span>Seven of 34 do check, and the claim
+has to survive them</h2>
+<div class="prose">
+  <p>A claim that nobody checks the grader would be false, and the first papers we hit show why. One selects
+  its judge by cost–quality calibration against a high-effort reference judge and reports pairwise verdict
+  agreement for each candidate configuration. Another runs a reliability and failure analysis on its process
+  reward model and quantifies that only one failure in fifty is attributable to a process-model false negative.
+  Two more report the accuracy of the reward model they train with on an established reward benchmark. All are
+  doing the thing this page says is rare. Seven in 34 is 20.6% — not rare enough to say “nobody”.</p>
+  <p>Two of those papers are also why a wider sentence had to go. <strong>None of the 34 we read reports a chance
+  baseline for its verifier</strong> (row 04). But the claim that no paper reports its verifier’s false-positive
+  rate on the policy’s own outputs is withdrawn — two papers outside this sample do exactly that, per training
+  window, with the pass-rate cost attached (row 05). That withdrawal holds in every scope, including the
+  twelve-paper version of it, which was literally true and still a zero from a sample too small to carry it.</p>
+  <p>Only four of the seven report in the main text. Three put the figure in an appendix, where a reader looking
+  at the paper’s argument will not meet it — the measurement exists and the format keeps it out of the way.</p>
+</div>
+
+<h2 id="struck"><span class="section-num">05 — The record</span>What this page has had to strike</h2>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE 97% WAS AN ABSTRACT FIGURE</p>
+  <p style="margin-top:8px"><span class="struck">“Fewer than one paper in fifty reports whether the grader
+  works. None reports a chance baseline. Not one reports the grader’s false-positive rate on the policy’s own
+  outputs.”</span></p>
+  <p><strong>Struck 2026-12-05.</strong> The first sentence was computed on abstracts (97.1% of 452) and written
+  as though it described the papers. The sentence that produced it rested on three papers, and at the observed
+  rate a three-paper sample returns zero hits 58% of the time — so the zero was the likeliest observation even
+  if one paper in six reports a figure. A non-event was treated as evidence.</p>
+  <p>The second sentence goes too, and it goes all the way. “Zero of twelve” was true of those twelve and false
+  of the field, and a twelve-paper zero is still a zero we have to withdraw rather than scope (ruling 2). What
+  replaced it is thinner and honest: none of the 34 papers we read in full states a chance baseline for its
+  verifier, and that is a statement about 34 papers. The third sentence was withdrawn outright; two papers were
+  found that do report the rate (row 05).</p>
+  <p class="tiny" style="margin-top:8px">Struck in place, not deleted: the hub’s standing rule is that a
+  correction states what was asserted, what is true, and where the evidence is. Receipt:
+  <span class="mono">runs/neurips2026/analysis/p11_verifier_training.json</span> ·
+  <span class="mono">runs/neurips2026/analysis/f3_body_adjudication.json</span></p>
+</div>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE TWELVE-PAPER READ IS
+  SUPERSEDED, NOT RETAINED</p>
+  <p style="margin-top:8px"><span class="struck">“Twelve full texts adjudicated: 2 of 12 (16.7%, Wilson
+  4.7–44.8) report a quantitative validity figure; 75% say nothing at all; 83.3% report no quantitative figure;
+  retrieval failure 36%.”</span></p>
+  <p><strong>Struck 2026-12-05.</strong> All four of those figures are superseded. They were measured under no
+  written protocol, on a sample a third smaller, with abstract-only page dumps counted as retrievals, and with
+  the abstract and the body never scored against each other. The 34-paper protocol replaced every one of them:
+  7 of 34, 25 of 34, 27 of 34, 15.0%.</p>
+  <p>They are not kept as a “conservative estimate”. A smaller sample is not more cautious — it is less
+  informative, and presenting it as caution flatters the work (<span class="mono">PUBLICATION_BOUNDARY.md</span>
+  §5, ruling 3). The twelve appear on this page only as this record.</p>
+  <p class="tiny" style="margin-top:8px">Receipt for the struck block:
+  <span class="mono">runs/neurips2026/analysis/f3_body_adjudication.json</span>. Receipt for what replaced it:
+  <span class="mono">runs/neurips2026/analysis/p14_adjudication.json</span>.</p>
+</div>
+
+<h2 id="limits"><span class="section-num">06 — Limits</span>What this does not establish</h2>
+<div class="prose">
+  <ul>
+    <li><strong>The interval is still wide.</strong> 7 of 34 with a Wilson interval of 10.3–36.8% cannot
+    distinguish one paper in ten from more than one in three. The sentence the campaign can defend is “about one
+    in five”, with the interval attached, not “21%”.</li>
+    <li><strong>PARTIAL is not quoted as a rate.</strong> An independent rater agreed with the primary read on 7
+    of 10 papers, κ = 0.49, and all three disagreements sat on the PARTIAL boundary — how much prose counts as
+    engaging with the verifier, not whether a number exists. The two PARTIALs are reported descriptively, and
+    the alternate count that a stricter reader would get is published beside the adjudicated one: 6 of 34
+    (17.6%) if the student–teacher fidelity figure is not accepted as a figure about the reward producer.</li>
+    <li><strong>The missing six could move it.</strong> If none of them reports a figure the sample rate is
+    17.5%; if all six do, it is 32.5%. Even the worst case leaves two in three saying nothing quantitative.</li>
+    <li><strong>One reader, and a weak reliability check.</strong> The blind self-retest was perfect on ten
+    papers that happened to contain no YES paper, which tests the NO boundary and nothing else. A second human
+    coder is the next thing to buy.</li>
+    <li><strong>“Reports nothing” is not “checks nothing”.</strong> A team can validate its verifier and not
+    publish it. This measures the record, and the record is what a reader has. The protocol recovers half of
+    what the earlier twelve-paper read missed on those twelve papers’ re-read, so every count here is a floor.</li>
+  </ul>
+</div>
+
+<div class="pull">The field is training models against graders and mostly does not, in the record, report
+checking them. That sentence needed the body-level number, and the body-level number is one in five.</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/p14_adjudication.json</code> — 40 drawn, 34 adjudicated, every verdict with its span, the paired 2×2, both κ, the sensitivity set</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/p14_retrieval_audit.json</code> and <code>p14_retrieval.jsonl</code> — the six failures and the three the abstract-match audit recovered</span></li>
+    <li><span class="r">03</span><span><code>runs/neurips2026/findings/P14_verifier_protocol_2026-12-05.md</code> and <code>P14_PROTOCOL_verifier_reporting_2026-12-05.md</code> — the write-up and the protocol, committed before any text was opened</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/analysis/f3_body_adjudication.json</code> — the twelve-paper read, superseded under ruling 3 and kept as the record</span></li>
+    <li><span class="r">05</span><span><code>runs/neurips2026/analysis/p11_verifier_training.json</code> — the 452-paper population and the abstract screen whose precision P11 hand-measured</span></li>
+    <li><span class="r">06</span><span><code>runs/neurips2026/PUBLICATION_BOUNDARY.md</code> §5 — the three rulings this page is built to, including the one that re-based it on 34 papers</span></li>
+  </ol>
+  <p class="note">Two reconciliations, neither of which moves a rate. P14’s write-up rounds the lower Wilson
+  bound on the 7/34 share up by a tenth of a point; this page prints the bound as the counts give it, so the
+  figure and its receipt agree. The abstract figure is reported three ways on the earlier receipt — 445 of 454
+  (98.0%) from F2’s re-derivation, 439 of 452 (97.1%) from P11’s hand-validated census, and 441 of 452 (97.6%)
+  recomputed over the same instrument. The population differs by two papers between runs; the delta is
+  unreconciled and does not move the rate. None of these is a body-level number.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="the-word-failure.html">← Previous</a> · <a href="the-correction-record.html">Next: the correction record →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-verifier">{"abstract":{"population_p11":452,"silent_p11":439,"silent_share_p11":0.971239,"reports_any_statement_p11":13,"chance_baseline_p11":0,"population_f2":454,"silent_f2":445,"silent_share_f2":0.980176,"population_today":452,"silent_today":441,"silent_share_today":0.975664,"no_quality_metric_today":443,"no_quality_metric_share_today":0.980088,"corpus_rows":9111},"corpus_share":0.0496,"p14":{"sample":40,"retrieved":34,"missing":6,"missing_share":0.15,"missing_wilson":[7.1,29.1],"retrieval_share":0.85,"yes":7,"partial":2,"no":25,"yes_share":0.2059,"yes_wilson":[10.3,36.8],"nothing_at_all":25,"nothing_at_all_share":0.7353,"nothing_at_all_wilson":[56.9,85.4],"nothing_quantitative":27,"nothing_quantitative_share":0.7941,"nothing_quantitative_wilson":[63.2,89.7],"alternate_yes":6,"alternate_share":0.1765,"main_text_yes":4,"appendix_yes":3,"itt_low":0.175,"itt_high":0.325,"paired":{"n":34,"abstract_yes":1,"body_yes":7,"abstract_yes_body_yes":1,"abstract_yes_body_no":0,"abstract_no_body_yes":6,"abstract_no_body_no":27,"mcnemar_p":0.0312,"gap_pp":17.6},"kappa_cross":0.492,"kappa_self":1.0,"kappa_n":10,"kappa_agreed":7,"disagreements":3,"audited_failures":9,"recovered":3,"f3_replication":{"n":12,"yes":4,"reported_yes":2,"yes_share":0.3333}},"papers":[{"title":"Self-Evolution Reasoner: Continuous Optimization via Policy-Intrinsic Exploration and Exploitation","verdict":"NO","abstract":"NO","chars":101999,"arxiv":"2610.34137v1","partial":null},{"title":"Diffusion-State Policy Optimization for Masked Diffusion Language Models","verdict":"NO","abstract":"NO","chars":104271,"arxiv":"2602.06462v4","partial":null},{"title":"VI-CuRL: Stabilizing Verifier-Independent RL Reasoning via Confidence-Guided Variance Reduction","verdict":"NO","abstract":"NO","chars":123668,"arxiv":"2602.12579v3","partial":null},{"title":"From Perception to Punchline: Empowering VLM with the Art of In-the-wild Memes","verdict":"YES","abstract":"NO","chars":140935,"arxiv":"2512.24555v4","partial":null},{"title":"Understanding Reasoning from Pretraining to Post-Training","verdict":"NO","abstract":"NO","chars":231198,"arxiv":"2607.16097v3","partial":null},{"title":"On the Primacy Bias in RLVR Training","verdict":"NO","abstract":"NO","chars":81136,"arxiv":"2611.04061v1","partial":null},{"title":"The Reasoning Boundary Paradox: How Reinforcement Learning Constrains Language Models","verdict":"NO","abstract":"NO","chars":93644,"arxiv":"2510.02230v1","partial":null},{"title":"AEM: Adaptive Entropy Modulation for Multi-Turn Agentic Reinforcement Learning","verdict":"NO","abstract":"NO","chars":137882,"arxiv":"2605.00425v4","partial":null},{"title":"SCALECUA : Scaling Computer Use Agents with Verifiable Task Synthesis and Efficient Online RL","verdict":"YES","abstract":"NO","chars":76241,"arxiv":"2607.11185v1","partial":null},{"title":"Reinforce Adjoint Matching: Scaling RL Post-Training of Diffusion and Flow-Matching Models","verdict":"NO","abstract":"NO","chars":106148,"arxiv":"2605.10759v2","partial":null},{"title":"Heterogeneous Agent Collaborative Reinforcement Learning","verdict":"NO","abstract":"NO","chars":122177,"arxiv":"2603.02604v3","partial":null},{"title":"Reward Hacking in Rubric-Based Reinforcement Learning","verdict":"YES","abstract":"NO","chars":96022,"arxiv":"2605.12474v1","partial":null},{"title":"Live Music Diffusion Models: Efficient Fine-Tuning and Post-Training of Interactive Diffusion Music Generators","verdict":"NO","abstract":"NO","chars":114023,"arxiv":"2605.22717v1","partial":null},{"title":"Flow-DPPO: Divergence Proximal Policy Optimization for Flow Matching Models","verdict":"NO","abstract":"NO","chars":105651,"arxiv":"2606.11025v2","partial":null},{"title":"Prospective Hindsight: Self-Calibrating Reinforcement Learning via Prediction–Reality Gaps","verdict":"PARTIAL","abstract":"NO","chars":153943,"arxiv":"2610.02740v1","partial":"weak"},{"title":"Your Group-Relative Advantage Is Biased","verdict":"NO","abstract":"NO","chars":176830,"arxiv":"2601.08521v3","partial":null},{"title":"Overcoming Catastrophic Forgetting in Visual Continual Learning with Reinforcement Fine-Tuning","verdict":"NO","abstract":"NO","chars":104346,"arxiv":"2605.09640v2","partial":null},{"title":"MaskSense: Confronting the Visual Exploration Trap in Masked Image Generation","verdict":"NO","abstract":"NO","chars":78025,"arxiv":"2610.17009v2","partial":null},{"title":"What should post-training optimize? A test-time scaling law perspective","verdict":"NO","abstract":"NO","chars":301677,"arxiv":"2605.10716v1","partial":null},{"title":"Improving Consistency in Retrieval Augmented Systems With Group Similarity Rewards","verdict":"NO","abstract":"NO","chars":125336,"arxiv":"2510.04392v2","partial":null},{"title":"Not Only Where, But When: Temporal Scheduling for RLVR","verdict":"NO","abstract":"NO","chars":63472,"arxiv":"2605.25381v1","partial":null},{"title":"Doob-Based Generative Policy Optimization","verdict":"NO","abstract":"NO","chars":125162,"arxiv":"2610.28990v1","partial":null},{"title":"SD-Search: Hindsight Self-Distillation for Search-Augmented Reasoning","verdict":"NO","abstract":"NO","chars":82376,"arxiv":"2605.18299v1","partial":null},{"title":"Bayesian Preference Learning for Test-Time Steerable Reward Models","verdict":"YES","abstract":"YES","chars":105437,"arxiv":"2602.08819v3","partial":null},{"title":"Variance-Optimal State Resampling for Reinforcement Learning with Verifiable Rewards","verdict":"NO","abstract":"NO","chars":116549,"arxiv":"2610.15888v1","partial":null},{"title":"Vector Policy Optimization: Training for Diversity Improves Test-Time Search","verdict":"NO","abstract":"NO","chars":131951,"arxiv":"2605.22817v2","partial":null},{"title":"S2T-RLHF: Hierarchical Credit Assignment for Stable Preference-Based RLHF","verdict":"PARTIAL","abstract":"NO","chars":134486,"arxiv":"2607.18258v1","partial":"weak"},{"title":"Reinforcement Learning for Code Optimization","verdict":"YES","abstract":"NO","chars":444651,"arxiv":"2607.25970v2","partial":null},{"title":"Don't Discard Your Rollouts: Reusing Teacher RL Traces for Student Distillation","verdict":"NO","abstract":"NO","chars":131025,"arxiv":"2611.26803v1","partial":null},{"title":"Distilling LLM Feedback for Lean Theorem Proving","verdict":"NO","abstract":"NO","chars":59475,"arxiv":"2605.30861v2","partial":null},{"title":"Toward Skill-Native LLMs: Skill Entropy for Benchmarking and Training Long-Horizon Reasoning","verdict":"NO","abstract":"NO","chars":128451,"arxiv":"2608.05139v1","partial":null},{"title":"RoboAlign-R1: Distilled Multimodal Reward Alignment for Robot Video World Models","verdict":"YES","abstract":"NO","chars":195688,"arxiv":"2605.03821v2","partial":null},{"title":"Think, then Score: Decoupled Reasoning and Scoring for Video Reward Modeling","verdict":"YES","abstract":"NO","chars":73708,"arxiv":"2605.05922v2","partial":null},{"title":"Block-R1: Rethinking the Role of Block Size in Multi-domain Reinforcement Learning for Diffusion Large Language Models","verdict":"NO","abstract":"NO","chars":138713,"arxiv":"2605.11726v2","partial":null}],"missing_papers":[{"title":"Two is better than one: A Collapse-Resistant Multi-Reward RLIF Training Framework","failure":"F-a"},{"title":"Visual Reinforcement Fine-Tuning via Bootstrapped Medical Reasoning","failure":"F-a"},{"title":"PRISMIC: Reconstructing User Preference via Intent Decomposition and Consolidation","failure":"F-a"},{"title":"Cost-Aware SGD: Theory and Applications to LLM Policy Optimization","failure":"F-a"},{"title":"Correctable Fork Tokens: Verifier-Anchored Selective Credit Assignment for Tool-Integrated RLVR","failure":"F-a"},{"title":"CARD: Internalizing Expert Critique into Reinforcement Learning for Deep Search","failure":"F-a"}],"superseded":{"sampled":25,"sampled_papers":[{"paper_id":"nips2026:153538","title":"Variance-Reduced Post-Training via Action-Level Behavior Policy Optimization"},{"paper_id":"nips2026:155810","title":"Not Every Rubric Teaches Equally: Policy-Aware Rubric Rewards for RLVR"},{"paper_id":"nips2026:148457","title":"Where Do Long Captions Fail? Position-Aware Diagnosis and Reinforcement Learning for Detailed Image Captioning"},{"paper_id":"nips2026:154972","title":"Information-Directed Offline-to-Online Reinforcement Learning"},{"paper_id":"nips2026:150664","title":"DAGent: Evaluate-then-Grow Planning for Deep Research Agents"},{"paper_id":"nips2026:153985","title":"Adaptive Robust Estimator for Policy Optimization in Reinforcement Learning"},{"paper_id":"nips2026:156768","title":"Think2SQL: Blueprinting Reward Density and Advantage Scaling for Effective Text-to-SQL Reasoning"},{"paper_id":"nips2026:151093","title":"Cost-Aware SGD: Theory and Applications to LLM Policy Optimization"},{"paper_id":"nips2026:153088","title":"Beyond Clipping: Signed Logarithmic Smoothing for Policy Optimization"},{"paper_id":"nips2026:155507","title":"Test-Time Scaling with Diffusion Language Models via Reward-Guided Stitching"},{"paper_id":"nips2026:156774","title":"Beyond Semantics: The Unreasonable Effectiveness of Reasonless Intermediate Tokens"},{"paper_id":"nips2026:151411","title":"DACE RL for Compute Efficient Reinforcement Learning in Small Model Reasoning"},{"paper_id":"nips2026:151800","title":"Decoupling Conversational Dynamics in Full-Duplex Spoken Models through Reinforcement Learning"},{"paper_id":"nips2026:154792","title":"Reward Bias Substitution: Single-Axis Bias Mitigations Redirect Optimization Pressure"},{"paper_id":"nips2026:150357","title":"CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling"},{"paper_id":"nips2026:139575","title":"Solving Every Step Is Not Enough: Milestone Oracles Reveal a Composition Gap in LLM Math Reasoning"},{"paper_id":"nips2026:152270","title":"RECAP: Looking Once Is Not Enough for Vision-Language Reasoning"},{"paper_id":"nips2026:153790","title":"Correctable Fork Tokens: Verifier-Anchored Selective Credit Assignment for Tool-Integrated RLVR"},{"paper_id":"nips2026:155568","title":"SWE-Crafter: Scaling Executable Multilingual Software Engineering Data with Meta-Skill Agents"},{"paper_id":"nips2026:150981","title":"Behavior Pack Optimization for Video MLLM Post-Training"},{"paper_id":"nips2026:148377","title":"The Cost of Mismatch: Noise Amplification in Zeroth-Order Reinforcement Learning"},{"paper_id":"nips2026:152332","title":"C-GRPO: Conformal Group Relative Policy Optimization"},{"paper_id":"nips2026:152571","title":"Entropy Polarity in Reinforcement Fine-Tuning: Direction, Asymmetry, and Control"},{"paper_id":"nips2026:153878","title":"ReFree-S2V: Towards Realistic Co-Speech Video Generation via Reward-Free RL and Multilevel Speech Guidance"},{"paper_id":"nips2026:151134","title":"DetailAnywhere: Fashion Detail Generation via Cross-Modal Feature Alignment Distillation"}],"retrievable":16,"retrievable_share":0.64,"retrieval_failure":9,"retrieval_failure_share":0.36,"unretrievable":[{"paper_id":"nips2026:153538","title":"Variance-Reduced Post-Training via Action-Level Behavior Policy Optimization"},{"paper_id":"nips2026:153985","title":"Adaptive Robust Estimator for Policy Optimization in Reinforcement Learning"},{"paper_id":"nips2026:156768","title":"Think2SQL: Blueprinting Reward Density and Advantage Scaling for Effective Text-to-SQL Reasoning"},{"paper_id":"nips2026:151093","title":"Cost-Aware SGD: Theory and Applications to LLM Policy Optimization"},{"paper_id":"nips2026:153088","title":"Beyond Clipping: Signed Logarithmic Smoothing for Policy Optimization"},{"paper_id":"nips2026:151411","title":"DACE RL for Compute Efficient Reinforcement Learning in Small Model Reasoning"},{"paper_id":"nips2026:153790","title":"Correctable Fork Tokens: Verifier-Anchored Selective Credit Assignment for Tool-Integrated RLVR"},{"paper_id":"nips2026:155568","title":"SWE-Crafter: Scaling Executable Multilingual Software Engineering Data with Meta-Skill Agents"},{"paper_id":"nips2026:153878","title":"ReFree-S2V: Towards Realistic Co-Speech Video Generation via Reward-Free RL and Multilevel Speech Guidance"}],"truncated":4,"truncated_papers":[{"paper_id":"nips2026:150664","title":"DAGent: Evaluate-then-Grow Planning for Deep Research Agents","chars":3154},{"paper_id":"nips2026:154792","title":"Reward Bias Substitution: Single-Axis Bias Mitigations Redirect Optimization Pressure","chars":3249},{"paper_id":"nips2026:150981","title":"Behavior Pack Optimization for Video MLLM Post-Training","chars":3170},{"paper_id":"nips2026:151134","title":"DetailAnywhere: Fashion Detail Generation via Cross-Modal Feature Alignment Distillation","chars":3241}],"truncated_chars_min":3154,"truncated_chars_max":3249,"adjudicated":12,"adjudicated_share":0.48,"unadjudicated":13,"unadjudicated_share":0.52,"reports_quantitative":2,"reports_quantitative_share":0.166667,"wilson_quantitative":[4.7,44.8],"discusses_at_all":3,"discusses_share":0.25,"says_nothing_at_all":9,"says_nothing_share":0.75,"no_quantitative_figure":10,"no_quantitative_share":0.833333,"chance_baseline_reported":0,"own_policy_fpr_reported":0,"strict_count_disagreements":{"nips2026:155507":{"finding":5,"receipt":1}},"gap_pp":{"min":14.7,"max":23.0},"f2_zero_hits_at_observed_rate":0.5787,"f2_texts_read":3,"f2_hits":0,"papers":[{"paper_id":"nips2026:155507","title":"Test-Time Scaling with Diffusion Language Models via Reward-Guided Stitching","chars":19607,"verdict":"GENUINE","strict_hits_receipt":1,"strict_hits_finding":5,"abstract_only":false},{"paper_id":"nips2026:155810","title":"Not Every Rubric Teaches Equally: Policy-Aware Rubric Rewards for RLVR","chars":19833,"verdict":"GENUINE","strict_hits_receipt":7,"strict_hits_finding":7,"abstract_only":false},{"paper_id":"nips2026:150357","title":"CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling","chars":19888,"verdict":"PARTIAL","strict_hits_receipt":1,"strict_hits_finding":1,"abstract_only":false},{"paper_id":"nips2026:139575","title":"Solving Every Step Is Not Enough: Milestone Oracles Reveal a Composition Gap in LLM Math Reasoning","chars":50000,"verdict":"NO","strict_hits_receipt":1,"strict_hits_finding":1,"abstract_only":false},{"paper_id":"nips2026:148377","title":"The Cost of Mismatch: Noise Amplification in Zeroth-Order Reinforcement Learning","chars":19947,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:148457","title":"Where Do Long Captions Fail? Position-Aware Diagnosis and Reinforcement Learning for Detailed Image Captioning","chars":50000,"verdict":"NO","strict_hits_receipt":2,"strict_hits_finding":2,"abstract_only":false},{"paper_id":"nips2026:151800","title":"Decoupling Conversational Dynamics in Full-Duplex Spoken Models through Reinforcement Learning","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:152270","title":"RECAP: Looking Once Is Not Enough for Vision-Language Reasoning","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:152332","title":"C-GRPO: Conformal Group Relative Policy Optimization","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:152571","title":"Entropy Polarity in Reinforcement Fine-Tuning: Direction, Asymmetry, and Control","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:154972","title":"Information-Directed Offline-to-Online Reinforcement Learning","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:156774","title":"Beyond Semantics: The Unreasonable Effectiveness of Reasonless Intermediate Tokens","chars":50000,"verdict":"NO","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":false},{"paper_id":"nips2026:150664","title":"DAGent: Evaluate-then-Grow Planning for Deep Research Agents","chars":3154,"verdict":"ABSTAIN","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":true},{"paper_id":"nips2026:150981","title":"Behavior Pack Optimization for Video MLLM Post-Training","chars":3170,"verdict":"ABSTAIN","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":true},{"paper_id":"nips2026:151134","title":"DetailAnywhere: Fashion Detail Generation via Cross-Modal Feature Alignment Distillation","chars":3241,"verdict":"ABSTAIN","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":true},{"paper_id":"nips2026:154792","title":"Reward Bias Substitution: Single-Axis Bias Mitigations Redirect Optimization Pressure","chars":3249,"verdict":"ABSTAIN","strict_hits_receipt":0,"strict_hits_finding":0,"abstract_only":true}],"note":"Verdicts are a hand read (F3 §3), not a regex. Retrieval failure is not random: papers without arXiv preprints are systematically absent and may be more applied.","source":"runs/neurips2026/analysis/f3_body_adjudication.json"}}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-verifier").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function clear(node){ node.querySelectorAll("svg").forEach(function(s){ s.remove(); }); }
+  function fill(id, items, extra){
+    var box = document.getElementById(id);
+    box.textContent = items.map(function(p){
+      return p.title + (extra ? " (" + extra(p) + ")" : "");
+    }).join(" \u00b7 ");
+  }
+  var P = D.p14, AB = D.abstract;
+
+  fill("t-missing", D.missing_papers);
+  fill("t-read", D.papers);
+
+  /* ---------------- fig 1: three readings of the same construct ---------------- */
+  var c1 = document.getElementById("c1"), tt1 = document.getElementById("tt1");
+  var rows = [
+    {label: "Abstracts", n: "n = " + AB.population_f2,
+     v: AB.silent_share_f2, note: AB.silent_f2 + " of " + AB.population_f2 + " say nothing",
+     colour: "#D97757"},
+    {label: "Full texts, say nothing", n: "n = " + P.retrieved,
+     v: P.nothing_at_all_share, lo: P.nothing_at_all_wilson[0] / 100, hi: P.nothing_at_all_wilson[1] / 100,
+     note: P.nothing_at_all + " of " + P.retrieved + " say nothing anywhere",
+     colour: "#87867F"},
+    {label: "Full texts, no figure", n: "n = " + P.retrieved,
+     v: P.nothing_quantitative_share, lo: P.nothing_quantitative_wilson[0] / 100,
+     hi: P.nothing_quantitative_wilson[1] / 100,
+     note: P.nothing_quantitative + " of " + P.retrieved + " report no quantitative figure",
+     colour: "#B0A99A"},
+    {label: "Full texts, report a figure", n: "n = " + P.retrieved,
+     v: P.yes_share, lo: P.yes_wilson[0] / 100, hi: P.yes_wilson[1] / 100,
+     note: P.yes + " of " + P.retrieved + " report a quantitative validity figure",
+     colour: "#788C5D"}
+  ];
+
+  function draw1(){
+    clear(c1);
+    var narrow = window.innerWidth < 620;
+    var W = narrow ? 520 : 980;
+    var M = narrow ? {l: 10, r: 88, t: 34} : {l: 330, r: 190, t: 44};
+    var ROW = narrow ? 80 : 66;
+    var FS = narrow ? 13 : 12, FSN = narrow ? 12 : 10.5, FSV = narrow ? 15 : 13;
+    var H = rows.length * ROW + M.t + 40;
+    var s = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+    c1.insertBefore(s, c1.firstChild);
+    var plotW = W - M.l - M.r;
+    function x(v){ return M.l + plotW * v; }
+
+    [0, 0.25, 0.5, 0.75, 1].forEach(function(t){
+      s.appendChild(el("line", {x1: x(t), x2: x(t), y1: M.t - 8, y2: H - 30,
+        "class": t === 0 ? "axis" : "gridline"}));
+      var tx = el("text", {x: x(t), y: H - 12, "text-anchor": "middle",
+        style: "font-size:" + (narrow ? 11 : 10.5) + "px"});
+      tx.textContent = (t * 100).toFixed(0) + "%";
+      s.appendChild(tx);
+    });
+
+    rows.forEach(function(r, i){
+      var y = M.t + i * ROW;
+      var barY = narrow ? y + 24 : y + 6;
+
+      if (narrow){
+        var nm = el("text", {x: x(0), y: y + 14, style: "fill:#3D3D3A;font-size:" + FS + "px"});
+        nm.textContent = r.label + "  \u00b7  " + r.n;
+        s.appendChild(nm);
+      } else {
+        var nm2 = el("text", {x: M.l - 10, y: y + 20, "text-anchor": "end",
+          style: "fill:#3D3D3A;font-size:" + FS + "px"});
+        nm2.textContent = r.label;
+        s.appendChild(nm2);
+        var nn = el("text", {x: M.l - 10, y: y + 35, "text-anchor": "end",
+          style: "fill:#87867F;font-size:" + FSN + "px"});
+        nn.textContent = r.n;
+        s.appendChild(nn);
+      }
+
+      s.appendChild(el("rect", {x: x(0), y: barY, width: Math.max(1, plotW * r.v), height: 24,
+        fill: r.colour, rx: 3, opacity: 0.9}));
+
+      var labelX = x(r.v) + 8, labelTxt = (r.v * 100).toFixed(1) + "%", anchor = "start";
+      if (r.lo !== undefined){
+        s.appendChild(el("line", {x1: x(r.lo), x2: x(r.hi), y1: barY + 12, y2: barY + 12,
+          stroke: "#141413", "stroke-width": 2}));
+        [r.lo, r.hi].forEach(function(b){
+          s.appendChild(el("line", {x1: x(b), x2: x(b), y1: barY + 6, y2: barY + 18,
+            stroke: "#141413", "stroke-width": 2}));
+        });
+        labelX = x(r.hi) + 10;
+        labelTxt += "  \u00b7  Wilson " + (r.lo * 100).toFixed(1) + "\u2013" + (r.hi * 100).toFixed(1) + "%";
+      }
+      if (labelX > W - 30){ labelX = x(r.v) - 8; anchor = "end"; }
+      var val = el("text", {x: labelX, y: barY + 17, "text-anchor": anchor,
+        style: "fill:#141413;font-size:" + FSV + "px;font-weight:600"});
+      val.textContent = labelTxt;
+      s.appendChild(val);
+
+      var hit = el("rect", {x: 0, y: y, width: W, height: ROW, "class": "hit"});
+      hit.addEventListener("mousemove", function(ev){
+        var box = c1.getBoundingClientRect();
+        tt1.style.left = (ev.clientX - box.left) + "px";
+        tt1.style.top = (ev.clientY - box.top - 14) + "px";
+        tt1.style.opacity = 1;
+        tt1.innerHTML = "<b>" + r.note + "</b>";
+      });
+      hit.addEventListener("mouseleave", function(){ tt1.style.opacity = 0; });
+      s.appendChild(hit);
+    });
+  }
+
+  /* ---------------- fig 2: the paired read, one square per paper ---------------- */
+  var c2 = document.getElementById("c2"), tt2 = document.getElementById("tt2");
+  var cells = D.papers.slice().sort(function(a, b){
+    var av = a.verdict === "YES" ? 0 : 1, bv = b.verdict === "YES" ? 0 : 1;
+    if (av !== bv) return av - bv;
+    return (a.abstract === "YES" ? 0 : 1) - (b.abstract === "YES" ? 0 : 1);
+  });
+  var YES = "#788C5D", PART = "#E3DACC", NO = "#D1CFC5", BLANK = "#EDEBE3", MARK = "#B04A3F";
+
+  function draw2(){
+    clear(c2);
+    var narrow = window.innerWidth < 620;
+    var W = narrow ? 520 : 980;
+    var M = {l: narrow ? 62 : 96, r: 12, t: 18};
+    var plotW = W - M.l - M.r;
+    var n = cells.length, gap = 2, cw = (plotW - (n - 1) * gap) / n;
+    var CH = narrow ? 26 : 30, ROWGAP = 14;
+    var H = M.t + CH * 2 + ROWGAP + 22;
+    var s = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+    c2.insertBefore(s, c2.firstChild);
+
+    var labels = ["Abstract", "Full text"];
+    labels.forEach(function(t, r){
+      var lx = el("text", {x: M.l - 10, y: M.t + r * (CH + ROWGAP) + CH / 2 + 4,
+        "text-anchor": "end", style: "fill:#3D3D3A;font-size:" + (narrow ? 10.5 : 11) + "px"});
+      lx.textContent = t;
+      s.appendChild(lx);
+    });
+
+    cells.forEach(function(p, i){
+      var x0 = M.l + i * (cw + gap);
+      var abFill = p.abstract === "YES" ? YES : BLANK;
+      s.appendChild(el("rect", {x: x0, y: M.t, width: cw, height: CH, rx: 2,
+        fill: abFill, opacity: p.abstract === "YES" ? 0.95 : 0.7}));
+      var bodyFill = p.verdict === "YES" ? YES : (p.verdict === "PARTIAL" ? PART : NO);
+      var rect = el("rect", {x: x0, y: M.t + CH + ROWGAP, width: cw, height: CH, rx: 2,
+        fill: bodyFill, opacity: p.verdict === "NO" ? 0.8 : 0.95,
+        stroke: (p.verdict === "YES" && p.abstract !== "YES") ? MARK : "none",
+        "stroke-width": (p.verdict === "YES" && p.abstract !== "YES") ? 1.6 : 0});
+      s.appendChild(rect);
+
+      var hit = el("rect", {x: x0 - gap / 2, y: M.t, width: cw + gap, height: CH * 2 + ROWGAP,
+        "class": "hit"});
+      hit.addEventListener("mousemove", function(ev){
+        var box = c2.getBoundingClientRect();
+        tt2.style.left = (ev.clientX - box.left) + "px";
+        tt2.style.top = (ev.clientY - box.top - 10) + "px";
+        tt2.style.opacity = 1;
+        tt2.innerHTML = "<b>" + p.title + "</b><br>abstract: " + p.abstract.toLowerCase() +
+          " \u00b7 body: " + p.verdict.toLowerCase() +
+          " \u00b7 " + p.chars.toLocaleString("en-US") + " characters";
+      });
+      hit.addEventListener("mouseleave", function(){ tt2.style.opacity = 0; });
+      s.appendChild(hit);
+    });
+
+    var note = el("text", {x: W - M.r, y: H - 6, "text-anchor": "end",
+      style: "fill:#87867F;font-size:10.5px"});
+    note.textContent = cells.length + " papers \u00b7 outlined: figure in the body, not in the abstract";
+    s.appendChild(note);
+  }
+
+  document.getElementById("cap1").textContent =
+    "The abstract bar and the body bars are different measurements: a lexical screen over 454 abstracts " +
+    "reports 98.0%, a hand read of 34 full texts reports 73.5% saying nothing at all and 79.4% reporting " +
+    "no quantitative figure. The distance between the units is what happens when a summary is read as a paper.";
+
+  function draw(){ draw1(); draw2(); }
+  var t = null;
+  window.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(draw, 150); });
+  draw();
+})();
+</script>
+</body>
+</html>

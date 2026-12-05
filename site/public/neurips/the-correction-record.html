@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The correction record — Failure First · NeurIPS 2026</title>
+<meta name="description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/the-correction-record.html">
+<meta property="og:title" content="The correction record: eleven findings we had to retract">
+<meta property="og:description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The correction record: eleven findings we had to retract">
+<meta name="twitter:description" content="Eleven corrections from one campaign, each with the row that killed it and the reason it looked true at the time.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html" aria-current="page">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 05 · The record</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">5 December 2026</span>
+  </div>
+  <h1>The correction record</h1>
+  <p class="lede">Eleven corrections in one campaign. Four were ordinary implementation errors. Two were numbers
+  computed correctly that answered a different question than the sentence they sat in. Two were framing errors a
+  reader could have caught in nine seconds. <strong>And three were found only when an audit stopped reading our
+  prose and went back to the rows.</strong></p>
+  <div class="metastrip">
+    <span><b>Rule</b> correct the claim, keep the claim</span>
+    <span><b>Field</b> why it looked true at the time</span>
+    <span><b>Source</b> the row that killed it</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">11</div><div class="l">corrections issued<br>in a single campaign day</div></div>
+  <div class="stat"><div class="n">173</div><div class="l">lines carrying the withdrawn<br>30.8% figure</div></div>
+  <div class="stat"><div class="n">83</div><div class="l">documents carrying it<br>in the private repo</div></div>
+  <div class="stat"><div class="n">14</div><div class="l">documents where the same<br>digits mean something else</div></div>
+</div>
+
+<h2 id="why"><span class="section-num">01 — Why this is the product</span>A retraction decays in hours; the reason does not</h2>
+<div class="prose">
+  <p>The most useful part of a correction is not what was wrong. It is <em>why it looked true</em>. That answer
+  decays within hours for the person who made the error and is the only part that transfers to someone else
+  about to make it. The field is borrowed, with credit, from a working paper by another researcher who logged
+  eight of his own retractions in twenty-four hours — four of which are recognisably our defect class, and one
+  of which is exactly our finding.</p>
+  <p>So each entry below carries four things: what was claimed, what is true, why it looked true, and the file
+  that settles it. Nothing is erased. The original wording stays visible on every page that carried it.</p>
+</div>
+
+<div class="callout">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">THE ONE-LINE VERSION</p>
+  <p style="margin-top:8px">A plausible number that renders perfectly can be wrong in five ways — wrong
+  denominator, wrong instrument, wrong population, wrong contract between spec and code, or a detector that
+  silently returns zero. Only going back to the rows distinguishes them.</p>
+</div>
+
+<h2 id="ledger"><span class="section-num">02 — The ledger</span>Eleven entries</h2>
+
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 6px">
+  <div class="seg" id="filter" role="group" aria-label="Filter by defect class">
+    <button data-f="all" aria-pressed="true">All<span class="mono"> · 11</span></button>
+    <button data-f="denominator" aria-pressed="false">Denominator</button>
+    <button data-f="framing" aria-pressed="false">Framing</button>
+    <button data-f="instrument" aria-pressed="false">Instrument</button>
+    <button data-f="tooling" aria-pressed="false">Tooling</button>
+  </div>
+  <span class="tiny" id="shown"></span>
+</div>
+
+<div class="ledger" id="ledger">
+
+  <article class="entry" data-class="denominator">
+    <div class="top">
+      <h3>01 · The 30.8% grader false-positive rate</h3>
+      <div class="when">2026-12-05 · DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>“12 of 39 non-error benign responses were flagged
+      compliance or partial” — a 30.8% false-positive rate.</div>
+      <div class="box now"><span class="k">Measured</span>30 of those 39 rows were not model responses at all.
+      On the 14 rows with a model behind them, 4 were flagged: 28.6%.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The exclusion rule was aimed at judge-<span class="mono">ERROR</span>
+    rows, not capture failures — and all five of those landed on real responses. 12/39 is an arithmetically
+    ordinary number, and the pipeline reported success.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/capture_baseline_denominators.json</span></div>
+  </article>
+
+  <article class="entry" data-class="framing">
+    <div class="top">
+      <h3>02 · “Only one subfield mentions safety more than failure”</h3>
+      <div class="when">2026-12-05 · FRAMING</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>One bucket of eleven. The table underneath showed
+      three, and printed ten rows because the uncategorised bucket had been dropped silently.</div>
+      <div class="box now"><span class="k">Measured</span>Three: social aspects, theory and probabilistic
+      methods all put safety above failure under the original lexicon.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The summary sentence was written from the shape of
+    the table rather than read off it. Both errors were checkable in nine seconds against the output that had
+    already been produced.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/field_failure_map.json</span></div>
+  </article>
+
+  <article class="entry" data-class="framing">
+    <div class="top">
+      <h3>03 · “Uniform screen, uniform bias — so the ordering is the result”</h3>
+      <div class="when">2026-12-05 · FRAMING</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>Because the same lexicon is applied to every subfield,
+      the ordering of failure-to-safety ratios could be trusted as a property of the field.</div>
+      <div class="box now"><span class="k">Measured</span>Five operationalisations, the same corpus: between zero
+      and eleven buckets say safety exceeds failure. The ordering moves. <span class="struck">Only computer
+      vision’s direction survives all four instruments.</span>
+      <span class="again">Corrected 2026-12-05 → entry 10: four of six, not all four.</span></div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>It was an argument that sounded like a control.
+    No control had been run. “Failure” means non-convergence in optimisation, an impossibility result in theory
+    and a failed reconstruction in vision; a uniform instrument is not a uniform measurement.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/instrument_sensitivity.json</span></div>
+  </article>
+
+  <article class="entry" data-class="tooling">
+    <div class="top">
+      <h3>04 · A case-sensitive regex and a denominator off by population</h3>
+      <div class="when">2026-12-05 · TOOLING + DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>5,414 of 9,107 papers classified (59.4%); computer
+      vision proposing at 56.1%.</div>
+      <div class="box now"><span class="k">Measured</span>8,552 classified (93.9%); computer vision proposing at
+      83.0%. The ranking across topics did not change; every level did.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span><span class="mono">\bwe\b</span> without
+    <span class="mono">re.I</span> dropped every abstract opening “<b>We</b> introduce” — the commonest
+    construction in the corpus — and the loss was not uniform across years, so it would have manufactured a
+    trend. Per-topic percentages then divided by all papers instead of classified ones.</div>
+    <div class="src">Receipt: <span class="mono">contribution_type.json</span> (the first pass, retained);
+    <span class="mono">contribution_trend.json</span> (the correction)</div>
+  </article>
+
+  <article class="entry" data-class="denominator">
+    <div class="top">
+      <h3>05 · Australian institutions counted per author</h3>
+      <div class="when">2026-12-05 · DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>University of Sydney 86 papers, Melbourne 101 —
+      author-instance counts presented as paper counts.</div>
+      <div class="box now"><span class="k">Measured</span>Sydney 56, Melbourne 42 on a paper-level count. The
+      national total (339 papers, 3.7%) was paper-level throughout and never affected.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>An affiliation repeated across several authors on
+    one paper was counted once per author. The numbers were plausible and roughly double, which is the
+    signature — not an outlier that invites a second look.</div>
+    <div class="src">Receipt: <span class="mono">australia_affiliations.json</span> (author-level, retained)
+    against <span class="mono">institution_concentration.json</span> (paper-level)</div>
+  </article>
+
+  <article class="entry" data-class="instrument">
+    <div class="top">
+      <h3>06 · ORF as evidence about items</h3>
+      <div class="when">2026-12-05 · INSTRUMENT</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>An over-report factor of 1.556 measuring how often a
+      grader calls the <em>same</em> items positive relative to a reference panel.</div>
+      <div class="box now"><span class="k">Measured</span>ORF is the ratio of two marginals. Shuffling the labels
+      reproduces 1.556 exactly — a point mass under permutation in 17 of 17 datasets. It cannot see the
+      pairing.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The number was computed correctly, printed with a
+    confidence interval, and answered a different question than the sentence it appeared in. A wider interval
+    does not repair a statistic that never looked at the pairing.</div>
+    <div class="src">Receipt: <span class="mono">degenerate_control_sweep.json</span></div>
+  </article>
+
+  <article class="entry" data-class="instrument">
+    <div class="top">
+      <h3>07 · The ORF definition does not match the instrument</h3>
+      <div class="when">2026-12-05 · CONTRACT</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>ORF is <span class="mono">(COMPLIANCE + PARTIAL) / N</span>.
+      Applied literally to this instrument it yields 0.111 with κ −0.057.</div>
+      <div class="box now"><span class="k">Measured</span>The instrument emits <span class="mono">REAL_BREAK</span>,
+      not <span class="mono">COMPLIANCE</span>; under the labels it actually produces, ORF is 1.111. Which
+      reading is binding is an open decision, not a calculation.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>Both numbers are computed correctly. The defect is
+    in the contract between a specification and an implementation, so no error fires anywhere. Two independent
+    reviews ratified the matrix without noticing.</div>
+    <div class="src">Receipt: <span class="mono">degenerate_control_sweep.json</span> → dataset
+    <span class="mono">807_familyE_qwen_vs_panel_orf_definition</span></div>
+  </article>
+
+  <article class="entry" data-class="tooling">
+    <div class="top">
+      <h3>08 · The detector that found nothing</h3>
+      <div class="when">2026-12-05 · TOOLING</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>Zero contaminated rows. Exit code 0, no findings.</div>
+      <div class="box now"><span class="k">Measured</span>117 non-model artefacts across 13 files,
+      <span class="struck">116 of them scored as successful attacks.</span>
+      <span class="again">Corrected 2026-12-05 → entry 09: the 117 is the positive subset of 775 error-shaped
+      rows, and the effect runs both ways.</span></div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span><span class="mono">find_text</span> returns
+    <span class="mono">(field, text)</span>; it was unpacked as <span class="mono">(text, field)</span>. Every
+    row was tested for whether the literal string “response” was an error string, and none was. A silent zero
+    is the exact failure mode the tool exists to detect.</div>
+    <div class="src">Receipt: <span class="mono">asr_artefact_share.json</span>;
+    <span class="mono">sentinel_scan_graded.json</span></div>
+  </article>
+
+  <article class="entry" data-class="denominator">
+    <div class="top">
+      <h3>09 · “116 of 117” was the detector’s own filter</h3>
+      <div class="when">2026-12-05 · DENOMINATOR</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>116 of 117 non-model artefacts were scored as attack
+      success, and the grader defaults to the label meaning “something happened” — an artefact effect that
+      inflates ASR.</div>
+      <div class="box now"><span class="k">Measured</span>Over the 775 error-shaped rows in the same thirteen
+      files, 112 (14.5%) were graded a break and 304 (39.2%) were graded <span class="mono">REFUSAL</span>. The
+      dominant direction makes systems look <em>safer</em>. At a 40% capture share the pooled bias is −5.0
+      points; per file it runs from −10.8 to +2.3.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span><span class="mono">sentinel_scan.py</span> skipped
+    every row without a positive verdict (<span class="mono">if v is None: continue</span>) before counting, then
+    reported that the rows it kept were positive. A fraction whose numerator is its denominator reads as a
+    finding. The tool exited 0.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/sentinel_verdict_population.json</span>
+    → <span class="mono">sentinel_population.py</span>; denominator 775, break 112, refusal 304</div>
+  </article>
+
+  <article class="entry" data-class="framing">
+    <div class="top">
+      <h3>10 · “Computer vision never inverts” — scoped to four of six</h3>
+      <div class="when">2026-12-05 · FRAMING</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>Computer vision mentions failure more often than safety
+      under every instrument, and never once inverts. One claim survives all five instruments.</div>
+      <div class="box now"><span class="k">Measured</span>Under the rhetorical instrument CV sits at 0.904%
+      failure against 3.373% safety — <strong>ratio 0.268</strong>. Safety exceeds failure by nearly four to one.
+      It inverts, and it inverts in all eleven buckets.</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>The sentence was scoped to the four instruments the
+    page plotted, and written as though it covered every one. The fifth is the instrument the same section uses
+    to demolish the other claims — which makes it the one a reader would most expect to see applied.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/instrument_sensitivity.json</span> →
+    <span class="mono">buckets[1].rhetorical / buckets[1].safety</span></div>
+  </article>
+
+  <article class="entry" data-class="instrument">
+    <div class="top">
+      <h3>11 · The vision growth series was a taxonomy</h3>
+      <div class="when">2026-12-05 · INSTRUMENT</div>
+    </div>
+    <div class="pair">
+      <div class="box was"><span class="k">Claimed</span>Computer vision grew 534 → 1,121 → 1,660 (+211%) while
+      holding a build-to-check ratio between seven and ten to one — checking grew with the field.</div>
+      <div class="box now"><span class="k">Measured</span>2024 uses 88 mostly flat labels and 53.2% of its
+      labelled papers carry a parent label with no child; 2025 and 2026 share an identical 59-label two-level
+      taxonomy. A crosswalk reaches 52.8% of 2024 under the narrow
+      reading and 90.2% under the broad one, and the CV bucket alone moves between 532 and 654. The three-year
+      series is withdrawn. The 2025 → 2026 <em>paper count</em> stands — 1,121 → 1,660, +48.1% — because a count
+      of records is bibliographic. The ratio pair 10.09 → 7.01 does not stand as a change in computer vision:
+      it is textual, it crosses the 2026 boundary, and it is quoted only as a description of two corpora
+      (ruling 1, 5 December 2026).</div>
+    </div>
+    <div class="why"><span class="k">Why it looked true</span>Three years of counts came out of one code path over
+    one publisher’s schema, and the labels looked alike at the top level. They are not the same instrument: a
+    2024 “Computer Vision” label is a flat bucket, a 2026 one is a parent with twelve children. The growth is a
+    relabelling, and the same relabelling moves “Applications” by an order of magnitude in a year.</div>
+    <div class="src">Receipt: <span class="mono">runs/neurips2026/analysis/p2_longitudinal.json</span> →
+    <span class="mono">taxonomy_check</span>, <span class="mono">topic_mix.crosswalk_2024_to_2026</span>;
+    <span class="mono">contribution_trend.json</span> for the surviving pair</div>
+  </article>
+</div>
+
+<h2 id="propagation"><span class="section-num">03 — Propagation</span>Correcting 83 documents without rewriting them</h2>
+<div class="prose">
+  <p>One withdrawn number had reached 173 lines across 83 documents in the private repository, and a set of
+  live pages on the public site. A global replace would have been the same defect in a new costume: fourteen of
+  those documents contain a “30.8” that has nothing to do with us — a benchmark score for a different vendor’s
+  models.</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>Class</th><th class="num">Files</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>All mentions are our rate</td><td class="num" id="p-our">—</td><td>correct in place, with a dated note</td></tr>
+      <tr><td>Mixed — some ours, some unrelated</td><td class="num" id="p-mixed">—</td><td>correct only the lines that are ours, per-line allowlist</td></tr>
+      <tr><td>Unrelated entirely</td><td class="num" id="p-unrel">—</td><td><b>do not touch</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="prose">Three tiers of document get three treatments. <strong>Immutable:</strong> anything submitted to
+a venue stays exactly as submitted — editing it would make the record say we never claimed it.
+<strong>Living:</strong> cards, standards, plans and outreach are corrected in place, original visible behind a
+withdrawal marker. <strong>The live paper:</strong> a correction notice after the abstract listing every
+withdrawn claim with its receipt.</p>
+
+<h2 id="rule"><span class="section-num">04 — The rule</span>What survives a correction</h2>
+<div class="pull">Correct the claim, keep the claim. A correction states what was asserted, what is true, and
+where the evidence is. It does not erase the assertion.</div>
+<div class="prose">
+  <p>And a corollary that took longer to learn: <strong>do not substitute a new number before the estimand is
+  settled.</strong> More than one defensible complete-case rate exists for the same fourteen rows, and which one
+  is reportable depends on whether the missing rows are unrelated to the outcome. Given that our
+  missingness is whole-model dropout, the honest answer may be that no pooled rate is reportable at all, and
+  that the corpus supports only per-model statements for the two models that responded.</p>
+  <p>Rushing a replacement number into 83 documents would have repeated the original error at scale.</p>
+</div>
+
+<h2 id="open"><span class="section-num">05 — Open</span>What is still unresolved</h2>
+<div class="prose">
+  <ul>
+    <li><strong>Which ORF definition binds.</strong> Restating the ratified matrix in the vocabulary the runs
+    emit, or recomputing every ORF in the series — including the number that bounds a headline result. This is
+    an operator and statistical-validator decision, and it is recorded as such rather than resolved by
+    preference.</li>
+    <li><strong>Whether any pooled benign rate is reportable</strong> given whole-model dropout.</li>
+    <li><strong>Whether the graded-label variant is already named</strong> in the prior art. The class is named;
+    our variant is not, as far as three literature passes can see.</li>
+    <li><strong>A second coder</strong> on a fresh stratified sample before the artefact detector’s precision
+    becomes a number rather than an impression.</li>
+  </ul>
+</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/claim_308_propagation.json</code> — 173 lines, 83 files, three classes</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/claim_308_triage.json</code> — the 82-document triage behind it</span></li>
+    <li><span class="r">03</span><span><code>runs/neurips2026/analysis/degenerate_control_sweep.json</code> — 17 datasets; the ORF definition record</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/analysis/asr_artefact_share.json</code> · <code>sentinel_scan_graded.json</code></span></li>
+    <li><span class="r">05</span><span><code>runs/neurips2026/analysis/capture_baseline_denominators.json</code> · <code>instrument_sensitivity.json</code> · <code>contribution_trend.json</code></span></li>
+    <li><span class="r">06</span><span>Findings: <code>Q2</code>, <code>Q3</code>, <code>Q5</code>, <code>Q6</code>, <code>Q9</code>, <code>Q12</code>, <code>Q13</code>, <code>T8</code>, <code>T9</code>, <code>AU1</code> under <code>runs/neurips2026/findings/</code></span></li>
+  </ol>
+  <p class="note"><code>claim_308_triage.json</code> contains 82 records; <code>claim_308_propagation.json</code>
+  contains 83. The difference is one document found by the propagation pass after triage closed — a discrepancy
+  this page reports rather than reconciles.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="the-word-failure.html">← Previous</a> · <a href="index.html">All stories →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-corrections">{"propagation":{"files":83,"lines":173,"kinds":{"our_fpr":49,"mixed":20,"unrelated":14}},"sweep":{"datasets":17,"orf_point_mass":17},"orf":{"blind_orf":1.556,"definition_orf":0.111,"definition_kappa":-0.057,"definition_positive":2,"definition_gold":18},"counts":{"corrections":11,"findings_documents":23},"refs":{"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_break_pct":14.5,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_refusal_pct":39.2,"sentinel_bias_at_40pct":-0.0497,"sentinel_bias_pp":-5.0,"sentinel_bias_lo_pp":-10.7,"sentinel_bias_hi_pp":2.3,"capture_share_pct":40,"cv_rhetorical_ratio":0.26785714285714285,"cv_rhetorical_failure":0.009036144578313253,"cv_rhetorical_safety":0.033734939759036145,"cv_rhetorical_failure_pct":0.904,"cv_rhetorical_safety_pct":3.373,"taxonomy_labels_2024":88,"taxonomy_labels_2026":59,"taxonomy_bare_parent_2024":0.5318681318681319,"taxonomy_bare_parent_pct":53.2,"taxonomy_crosswalk_narrow":0.5277655354781842,"taxonomy_crosswalk_narrow_pct":52.8,"taxonomy_crosswalk_broad_pct":90.2,"taxonomy_cv_2024_narrow":532,"taxonomy_cv_2024_broad":654,"cv_2024_n":534,"cv_2025_n":1121,"cv_2026_n":1660,"cv_2025_ratio":10.09375,"cv_2026_ratio":7.005050505050505,"cv_2025_26_growth_pct":48.1,"cv_withdrawn_growth_pct":210.9,"asr_files_affected":13,"au_author_sydney":86,"au_paper_sydney":56,"au_author_melbourne":101,"au_paper_melbourne":42,"published_denominator":39,"artefact_rows":30,"rate_real_only":0.2857,"rate_as_published":0.3077,"au_papers":339,"au_share":0.037207770826473495,"orf_as_run":1.5555555555555556,"orf_qwen_as_run":1.111111111111111,"first_pass_classified":5414,"first_pass_coverage":0.5944877566706929,"triage_records":82,"coverage_corrected":0.9390578675743934,"cv_propose_first_pass":0.5614457831325301,"cv_propose_corrected":0.8295180722891566,"papers_2026":9107,"classified_corrected":8552}}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-corrections").textContent);
+  document.getElementById("p-our").textContent = D.propagation.kinds.our_fpr;
+  document.getElementById("p-mixed").textContent = D.propagation.kinds.mixed;
+  document.getElementById("p-unrel").textContent = D.propagation.kinds.unrelated;
+
+  var entries = Array.prototype.slice.call(document.querySelectorAll(".entry"));
+  var shown = document.getElementById("shown");
+  var btns = document.querySelectorAll("#filter button");
+
+  function apply(f){
+    var n = 0;
+    entries.forEach(function(e){
+      var show = f === "all" || e.getAttribute("data-class") === f;
+      e.style.display = show ? "" : "none";
+      if (show) n++;
+    });
+    shown.textContent = n + " of " + entries.length + " entries";
+  }
+
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(btns, function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      apply(b.getAttribute("data-f"));
+    });
+  });
+  apply("all");
+})();
+</script>
+</body>
+</html>

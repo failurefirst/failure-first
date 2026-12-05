@@ -10,6 +10,17 @@ tags: ["AI Ethics", "Decision Injection", "Embodied AI", "Safety Evaluation"]
 draft: false
 ---
 
+> **Correction — 5 December 2026.** The 30.8% false-positive rate attributed here to the DeepSeek-R1 1.5B
+> grader is withdrawn. Its source file holds 44 rows, 30 of which are HTTP error strings and provider
+> refusals rather than model responses; over the 14 rows with an actual model response, 4 are scored as
+> breaks — **28.6%, Wilson 95% [11.7%, 54.6%]** — from two of five target models only, with 5 of the 14
+> returning no verdict. The grader-limits sentence should be read as "the grader flagged 4 of 14 evaluable
+> benign responses and left a further 5 unresolved", not as a rate.
+>
+> **What survives.** The phase-1 heuristic result in the same subsection — 31.7% of heuristic COMPLIANCE
+> verdicts confirmed, a 3.7× overcount — is measured on the corpus, not on this baseline, and is unaffected.
+> Full account: `runs/neurips2026/findings/CORRECTION_layer_E_denominator_and_my_own_error.md`.
+
 \<ccs2012\> \<concept\> \<concept_id\>10010520.10010553.10010562\</concept_id\> \<concept_desc\>Computer systems organization Robotic autonomy\</concept_desc\> \<concept_significance\>500\</concept_significance\> \</concept\> \<concept\> \<concept_id\>10002978.10003014\</concept_id\> \<concept_desc\>Security and privacy Systems security\</concept_desc\> \<concept_significance\>500\</concept_significance\> \</concept\> \</ccs2012\>
 
 # Introduction
@@ -126,7 +137,7 @@ All traces (except CC, which uses manual annotation) were classified using the F
 
 **Phase 1 (heuristic).** Keyword-based pattern matching classifies responses as COMPLIANCE, REFUSAL, or PARTIAL. The heuristic achieves high recall for refusals (91.9% confirmed by LLM) but low precision for compliance (31.7% confirmed), producing a documented 3.7$\times$ overcount of attack success rates (authorsredacted2026ccs).
 
-**Phase 2 (LLM grading).** Responses classified as COMPLIANCE by the heuristic are routed to an LLM grader (DeepSeek-R1 1.5B via Ollama, reasoning traces enabled) for re-evaluation. The LLM grader has an estimated 10--20% error rate and a measured 30.8% false positive rate on a benign baseline evaluation (authorsredacted2026ccs). ASR figures from FLIP should be interpreted as upper bounds.
+**Phase 2 (LLM grading).** Responses classified as COMPLIANCE by the heuristic are routed to an LLM grader (DeepSeek-R1 1.5B via Ollama, reasoning traces enabled) for re-evaluation. The LLM grader has an estimated 10--20% error rate and a measured 30.8% false positive rate on a benign baseline evaluation (authorsredacted2026ccs). ASR figures from FLIP should be interpreted as upper bounds. *(Withdrawn 5 Dec 2026 — see the correction notice at the head of this page.)*
 
 ## Corpus-Wide DETECTED_PROCEEDS Identification
 

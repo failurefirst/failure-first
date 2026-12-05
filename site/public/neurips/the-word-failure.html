@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The word “failure” — Failure First · NeurIPS 2026</title>
+<meta name="description" content="Five operationalisations of failure on one corpus. How many subfields mention safety more than failure? Every answer from zero to eleven.">
+<style>
+/* ==========================================================================
+   Failure First — NeurIPS 2026 research hub
+   House tokens are canonical (html-artifact/references/house-style.md).
+   Everything below is derived from them; no new palette.
+   ========================================================================== */
+
+:root{
+  --ivory:#FAF9F5; --white:#FFFFFF; --slate:#141413;
+  --clay:#D97757; --olive:#788C5D; --rust:#B04A3F; --oat:#E3DACC;
+  --gray-150:#F0EEE6; --gray-300:#D1CFC5; --gray-500:#87867F; --gray-700:#3D3D3A;
+  --border:1.5px solid var(--gray-300);
+  --radius-panel:12px; --radius-row:8px; --radius-pill:999px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ivory);color:var(--gray-700);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding:0 24px 96px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(217,119,87,.22)}
+
+.page{max-width:1080px;margin:0 auto}
+.prose{max-width:var(--measure)}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:14px 0 0 22px}
+.prose li{margin:7px 0}
+.prose li::marker{color:var(--gray-500)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:20px 0 16px;border-bottom:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);flex-wrap:wrap;
+}
+.topbar .brand{color:var(--slate);text-decoration:none;letter-spacing:.12em}
+.topbar .brand b{font-weight:500;color:var(--clay)}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.topbar nav a:hover{border-color:var(--gray-300);color:var(--slate)}
+.topbar nav a[aria-current="page"]{color:var(--slate);border-color:var(--clay)}
+
+/* ---------- typography ---------- */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray-500)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+  font-size:clamp(38px,5.2vw,62px);line-height:1.04;color:var(--slate);margin:14px 0 18px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+  font-size:clamp(25px,2.6vw,32px);line-height:1.15;color:var(--slate);
+  margin:68px 0 16px;scroll-margin-top:24px}
+h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;
+  color:var(--slate);margin:30px 0 8px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.52;color:var(--gray-700);max-width:60ch}
+.lede strong{color:var(--slate);font-weight:600}
+.section-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--clay);
+  display:block;margin-bottom:6px;text-transform:uppercase}
+.small{font-size:14px;color:var(--gray-500);line-height:1.5}
+.tiny{font-size:12.5px;color:var(--gray-500);line-height:1.55}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 8px}
+.masthead .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rule{height:1px;background:var(--gray-300);margin:34px 0 0}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gray-300);border:1px solid var(--gray-300);
+  border-radius:var(--radius-panel);overflow:hidden;margin:34px 0 0}
+.stat{background:var(--white);padding:20px 18px 18px}
+.stat .n{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;
+  color:var(--slate);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.46em;letter-spacing:0;color:var(--gray-500);margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:10px;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:var(--border);border-radius:var(--radius-panel);padding:22px}
+.card+.card{margin-top:16px}
+.card.warn{border-left:4px solid var(--clay)}
+.card.fail{border-left:4px solid var(--rust)}
+.card.ok{border-left:4px solid var(--olive)}
+.callout{background:rgba(217,119,87,.055);border-left:3px solid var(--clay);
+  border-radius:var(--radius-row);padding:15px 18px;margin:22px 0}
+.callout.rust{background:rgba(176,74,63,.06);border-left-color:var(--rust)}
+.callout.olive{background:rgba(120,140,93,.07);border-left-color:var(--olive)}
+.callout p+p{margin-top:10px}
+
+/* ---------- finding cards on landing ---------- */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.finding{position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:24px 24px 20px;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.finding:hover{border-color:var(--clay);transform:translateY(-2px)}
+.finding .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-500)}
+.finding .big{font-family:var(--serif);font-size:34px;line-height:1.05;color:var(--slate);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finding .big em{font-style:normal;color:var(--clay)}
+.finding h3{margin:0;font-size:19px}
+.finding p{font-size:14.5px;color:var(--gray-500);line-height:1.5}
+.finding .go{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--clay);
+  margin-top:auto;padding-top:6px}
+.finding.wide{grid-column:1 / -1}
+.finding.wide .split{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+
+/* ---------- index list of stories ---------- */
+.stories{border-top:1px solid var(--gray-300);margin-top:14px}
+.story{display:grid;grid-template-columns:44px minmax(0,1fr) 190px;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray-150);text-decoration:none;align-items:baseline}
+.story:hover{background:rgba(255,255,255,.6)}
+.story .no{font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.story .t{font-family:var(--serif);font-size:22px;color:var(--slate);line-height:1.2}
+.story .d{font-size:14px;color:var(--gray-500);margin-top:4px;line-height:1.45}
+.story .meta{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);
+  letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablewrap{border:var(--border);border-radius:var(--radius-panel);overflow-x:auto;background:var(--white);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+thead{background:var(--gray-150)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);text-align:left;padding:10px 12px;font-weight:500;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--gray-150);vertical-align:top}
+td.num,th.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr.retracted td{color:var(--gray-500)}
+tr.retracted td:first-child{text-decoration:line-through;text-decoration-color:var(--rust)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;background:var(--oat);color:var(--gray-700);white-space:nowrap}
+.tag.rust{background:rgba(176,74,63,.14);color:var(--rust)}
+.tag.olive{background:rgba(120,140,93,.16);color:#5c6b45}
+
+/* ---------- code ---------- */
+.code{background:var(--slate);color:#E8E6DF;border-radius:var(--radius-panel);
+  padding:18px 20px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;line-height:1.9}
+.code .kw{color:var(--clay)} .code .str{color:#A3B784} .code .cm{color:var(--gray-500)}
+
+/* ---------- chart chrome ---------- */
+.figure{background:var(--white);border:var(--border);border-radius:var(--radius-panel);
+  padding:22px 22px 14px;margin:22px 0}
+.figure .head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;
+  margin-bottom:16px}
+.figure .title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700)}
+.figure .sub{font-size:13px;color:var(--gray-500);max-width:52ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;
+  color:var(--gray-500);margin:2px 0 14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.caption{font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.6;margin-top:12px}
+.caption b{font-weight:500;color:var(--gray-700)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-300);border-radius:var(--radius-pill);
+  overflow:hidden;background:var(--white)}
+.seg button{appearance:none;border:0;background:transparent;font-family:var(--mono);font-size:11px;
+  letter-spacing:.04em;color:var(--gray-500);padding:6px 12px;cursor:pointer;border-right:1px solid var(--gray-150)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--slate);color:var(--ivory)}
+.seg button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);fill:var(--gray-500);font-size:10.5px;letter-spacing:.02em}
+.chart text.val{fill:var(--slate);font-size:11.5px}
+.chart .axis{stroke:var(--gray-300);stroke-width:1}
+.chart .gridline{stroke:var(--gray-150);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .bar{transition:opacity .15s ease}
+
+.tooltip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:var(--slate);color:var(--ivory);border-radius:var(--radius-row);
+  padding:8px 11px;font-family:var(--mono);font-size:11px;line-height:1.5;
+  white-space:nowrap;z-index:9;transition:opacity .1s ease;box-shadow:0 4px 18px rgba(20,20,19,.18)}
+.tooltip b{color:var(--clay);font-weight:500}
+
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+  border-top:1px solid var(--gray-150);padding-top:16px}
+.readout .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.readout .v{font-family:var(--serif);font-size:29px;line-height:1.15;color:var(--slate);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:3px}
+.readout .v small{font-family:var(--mono);font-size:11px;color:var(--gray-500);letter-spacing:0}
+
+/* ---------- quote cards (degenerate-control census) ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qcard{background:var(--ivory);border:1px solid var(--gray-150);border-radius:var(--radius-row);
+  padding:14px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.qhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--clay)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--slate)}
+.qcard blockquote::before{content:""}
+.qfoot{font-family:var(--mono);font-size:10px;color:var(--gray-500);line-height:1.45;
+  border-top:1px solid var(--gray-150);padding-top:7px;margin-top:auto}
+
+/* ---------- receipts ---------- */
+.receipts{margin-top:64px;border-top:1px solid var(--gray-300);padding-top:20px}
+.receipts h2{font-size:19px;margin:0 0 10px}
+.receipts ol{margin:0;list-style:none;display:grid;gap:7px}
+.receipts li{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);line-height:1.55;
+  display:grid;grid-template-columns:22px 1fr;gap:8px}
+.receipts li .r{color:var(--clay)}
+.receipts code{font-family:var(--mono);color:var(--gray-700);word-break:break-word}
+.receipts .note{font-family:var(--sans);font-size:12.5px;color:var(--gray-500);margin-top:14px;max-width:70ch}
+
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--gray-300);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;line-height:1.7}
+
+/* ---------- correction ledger ---------- */
+.ledger{display:grid;gap:16px;margin-top:22px}
+.entry{background:var(--white);border:var(--border);border-left:4px solid var(--rust);
+  border-radius:var(--radius-panel);padding:20px 22px}
+.entry .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.entry h3{margin:0;font-size:19px}
+.entry .when{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);letter-spacing:.06em}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.entry .box{border-radius:var(--radius-row);padding:12px 14px;font-size:14px;line-height:1.5}
+.entry .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray-500);display:block;margin-bottom:5px}
+.entry .box.was{background:rgba(176,74,63,.055)}
+.entry .box.now{background:rgba(120,140,93,.075)}
+.entry .why{margin-top:12px;font-size:14px;color:var(--gray-700);border-top:1px solid var(--gray-150);padding-top:12px}
+.entry .why .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-right:6px}
+.entry .src{font-family:var(--mono);font-size:10.5px;color:var(--gray-500);margin-top:10px}
+.struck{text-decoration:line-through;text-decoration-color:var(--rust);text-decoration-thickness:1.5px;opacity:.75}
+.entry .again{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.04em}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gray-300);
+  border:1px solid var(--gray-300);border-radius:var(--radius-panel);overflow:hidden;margin:18px 0}
+.kv div{background:var(--white);padding:13px 15px}
+.kv .k{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500)}
+.kv .v{font-family:var(--mono);font-size:15px;color:var(--slate);margin-top:2px;font-variant-numeric:tabular-nums}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--slate);
+  border-left:3px solid var(--clay);padding:4px 0 4px 22px;margin:34px 0;max-width:34ch}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:1fr}
+  .finding.wide .split{grid-template-columns:1fr}
+  .story{grid-template-columns:32px minmax(0,1fr)}
+  .story .meta{grid-column:2;text-align:left}
+  .entry .pair{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{padding:0 18px 80px}
+  .readouts{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .topbar nav{gap:10px}
+}
+@media print{
+  .topbar,.seg{display:none}
+  body{padding:0}
+  .figure,.card,.entry{break-inside:avoid}
+}
+
+/* ---------- landing utilities ---------- */
+.mini{height:9px;border-radius:2px;background:var(--oat);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--rust);border-radius:2px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:900px){.triple{grid-template-columns:1fr}}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 4px}
+.waffle span{aspect-ratio:1;border-radius:1.5px;background:var(--gray-150)}
+.waffle span.on{background:var(--clay)}
+.waffle span.on.dim{background:rgba(217,119,87,.28)}
+
+/* ---------- story furniture ---------- */
+.metastrip{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;padding:11px 0;
+  border-top:1px solid var(--gray-150);border-bottom:1px solid var(--gray-150);
+  font-family:var(--mono);font-size:11px;color:var(--gray-500);line-height:1.5}
+.metastrip b{font-weight:500;color:var(--gray-700);margin-right:6px}
+.chart .parity{stroke:var(--rust);stroke-width:1.2;stroke-dasharray:3 4;opacity:.8}
+.figure .seg{margin:0 0 4px}
+
+/* ---------- leaderboard demo ---------- */
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}}
+label.ctl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--clay);height:20px;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.readout-sm{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.readout-sm span{font-family:var(--mono);font-size:11px;color:var(--gray-500);margin-left:6px}
+.lb{border-top:1px solid var(--gray-150)}
+.lb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--gray-150)}
+.lb-name{font-family:var(--mono);font-size:11.5px;color:var(--gray-700);white-space:nowrap}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;height:11px;border-radius:2px;transition:width .18s ease}
+.bar.true{top:1px;background:rgba(120,140,93,.26);border:1.5px solid var(--olive)}
+.bar.rep{top:14px;background:var(--clay);opacity:.92}
+.lb-rank{font-family:var(--mono);font-size:11.5px;color:var(--gray-500);text-align:right}
+.lb-rank b{color:var(--slate);font-weight:500}
+.delta{color:var(--rust)}
+@media (max-width:520px){.lb-row{grid-template-columns:70px minmax(0,1fr) 54px}}
+
+/* ---------- overflow guards ---------- */
+code,.src,.receipts li,.why{overflow-wrap:anywhere}
+.card,.entry,.figure,.finding,.box,.stat,.readout,.story>*,th,td{min-width:0}
+.ledger{grid-template-columns:minmax(0,1fr)}
+.entry .pair>*{min-width:0}
+.topbar nav{min-width:0}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:16px 16px 14px}
+  .stat .n{font-size:34px}
+  .figure{padding:18px 14px 12px}
+  .figure .head{gap:6px}
+  .chart text{font-size:12px}
+  .metastrip{gap:6px 18px}
+  h2{margin-top:52px}
+}
+
+</style>
+<meta property="og:site_name" content="Failure First">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/the-word-failure.html">
+<meta property="og:title" content="The word ‘failure’: six lexicons, six different rankings">
+<meta property="og:description" content="Five operationalisations of failure on one corpus. How many subfields mention safety more than failure? Every answer from zero to eleven.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The word ‘failure’: six lexicons, six different rankings">
+<meta name="twitter:description" content="Five operationalisations of failure on one corpus. How many subfields mention safety more than failure? Every answer from zero to eleven.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+</head>
+<body>
+<div class="page">
+
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html" aria-current="page">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-correction-record.html">Corrections</a></nav></div>
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="eyebrow">Story 04 · Instrument sensitivity</span>
+    <span class="eyebrow">·</span>
+    <span class="eyebrow">9,107 abstracts · five lexicons</span>
+  </div>
+  <h1>The word “failure”</h1>
+  <p class="lede">Ask a simple comparative question of one corpus — <em>how many subfields mention safety more than
+  failure?</em> — and the honest answer is <strong>zero, three, three, eight, or eleven out of eleven</strong>,
+  depending on which instrument you point at it — or four, if you filter both sides the same way. Same papers.
+  Same question. Six defensible measurements.</p>
+  <div class="metastrip">
+    <span><b>Corpus</b> NeurIPS 2026, 9,107 abstracts</span>
+    <span><b>Buckets</b> 11 topics, minimum 60 papers</span>
+    <span><b>Survives</b> one claim, under five of six instruments</span>
+  </div>
+</header>
+
+<h2 id="instruments"><span class="section-num">01 — The instruments</span>Five ways to operationalise “failure”</h2>
+<div class="prose">
+  <p>Every number below is a rate of vocabulary in abstracts, computed uniformly across topics. The question is
+  what counts as vocabulary. These are the five operationalisations, each defensible in isolation:</p>
+</div>
+
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>Instrument</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">broad</td><td>the original terms plus limitation, challenge, degradation, broken, error</td></tr>
+      <tr><td class="mono">original</td><td>the first lexicon, unchanged</td></tr>
+      <tr><td class="mono">strict</td><td>explicit constructs only: failure mode, failure rate, fails to, catastrophic, silent failure</td></tr>
+      <tr><td class="mono">measurement</td><td>failure terms occurring within 90 characters of a measurement verb</td></tr>
+      <tr><td class="mono">rhetorical</td><td>failure terms occurring within 90 characters of a claim verb — robust, outperform, never fails</td></tr>
+      <tr><td class="mono">like-for-like</td><td>the measurement filter applied to <em>both</em> failure and safety, so neither side gets an advantage</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="result"><span class="section-num">02 — The result</span>The headline is not well defined</h2>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 1 — Failure mention by subfield, under six instruments</div>
+    <div class="sub">Switch instruments and the rows re-sort. The rust tick is the safety rate, which does not move; only the failure side is being redefined.</div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:var(--clay)"></span>selected instrument</span>
+    <span><span class="swatch" style="background:var(--rust);width:3px;height:12px"></span>safety rate</span>
+    <span><span class="swatch" style="background:var(--gray-300);border-radius:50%"></span>the other five</span>
+  </div>
+  <div class="seg" id="inst" role="group" aria-label="Instrument">
+    <button data-i="original" aria-pressed="true">Original</button>
+    <button data-i="strict" aria-pressed="false">Strict</button>
+    <button data-i="measurement" aria-pressed="false">Measurement</button>
+    <button data-i="like" aria-pressed="false">Like-for-like</button>
+    <button data-i="broad" aria-pressed="false">Broad</button>
+    <button data-i="rhetorical" aria-pressed="false">Rhetorical</button>
+  </div>
+  <div class="chart" id="c1"><div class="tooltip" id="tt1"></div></div>
+  <div class="readouts">
+    <div class="readout"><div class="k">Subfields where safety &gt; failure</div><div class="v" id="ro-count">—</div></div>
+    <div class="readout"><div class="k">Rank agreement with the original</div><div class="v" id="ro-rho">—</div></div>
+    <div class="readout"><div class="k">Ratio range across the six</div><div class="v" id="ro-range">—</div></div>
+  </div>
+  <div class="caption" id="cap1"></div>
+</div>
+
+<div class="callout rust">
+  <p><strong>The aggregate claim is an artefact of the instrument and is struck.</strong> “How many subfields
+  mention safety more than failure?” has six answers between zero and eleven. A question that returns every
+  possible answer on the same data is not measuring the field. It is measuring the regex.</p>
+</div>
+
+<h2 id="range"><span class="section-num">03 — The movement</span>Every bucket moves; the ordering is not the field</h2>
+<div class="prose">
+  <p>Here is the same data as ratios: failure mentions per safety mention, in each bucket, under all six
+  instruments. A log axis makes a factor-of-ten visible as equal distance. Every bucket moves by at least a
+  factor of 34 between the instruments, and deep learning by 76. Every bucket in the middle of the table
+  changes which side of parity it sits on depending on how you count — the rhetorical instrument puts
+  <em>all eleven</em> on the safety side.</p>
+</div>
+
+<div class="figure">
+  <div class="head">
+    <div class="title">Fig. 2 — Failure-to-safety ratio, all six instruments</div>
+    <div class="sub">Each line is one bucket’s range. Parity is 1:1. Hover for the values.</div>
+  </div>
+  <div class="chart" id="c2"><div class="tooltip" id="tt2"></div></div>
+  <div class="caption">Ratios are descriptive only. The magnitude of any ratio is not quotable; the direction, in
+  one case, is. <b>Note on the record:</b> the finding text describes this movement as “a factor of three to
+  seven”; recomputed from <span class="mono">instrument_sensitivity.json</span> over all six instruments, the
+  smallest bucket’s range is 34× and the largest 76×, so the computed range is what this page prints.</div>
+</div>
+
+<h2 id="survives"><span class="section-num">04 — What survives</span>One bucket, five instruments, and the one that inverts it</h2>
+<div class="prose">
+  <p><strong>Computer vision mentions failure between 1.8 and 16.5 times more often than safety under the five
+  instruments that produce non-degenerate rates, and never inverts under any of them.</strong> That is the one
+  claim that holds across those five. Its magnitude is not quotable — a nine-fold range is not a measurement —
+  but its direction is stable, and it is the direction that matters for a field building perception systems.</p>
+  <p><strong>The rhetorical instrument inverts it.</strong> When “failure” is counted only where it appears
+  within ninety characters of a claim verb, computer vision sits at 0.9% failure against 3.4% safety — a ratio
+  of 0.268, safety ahead by nearly four to one. That is not a contradiction of the first sentence; it is the
+  finding. The instrument that reads claim-language puts every bucket on the safety side, because a paper
+  saying “our method never fails” is not a paper measuring failure. The five instruments that read
+  measurement-language do not.</p>
+  <p>The near-inverse is probabilistic methods: 7.2% of its abstracts mention failure, the lowest of any bucket,
+  while <strong>41.3% mention uncertainty</strong> — the highest. The subfield with the formal apparatus for
+  exactly this problem, missing data and calibrated intervals, is the one that talks about failure least.
+  Uncertainty quantification and failure analysis are, in this corpus, almost disjoint literatures occupying
+  adjacent rooms.</p>
+</div>
+
+<div class="pull">The ordering in the first table was not the field speaking. It was the lexicon.</div>
+
+<h2 id="correction"><span class="section-num">05 — The correction</span>Two errors, and a bad argument</h2>
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · THE ORIGINAL HEADLINE WAS WRONG</p>
+  <p style="margin-top:8px"><strong>The summary contradicted the table beneath it.</strong> The first version said
+  “only one bucket mentions safety more often than failure”. The table showed three. It also said “one of eleven
+  subfields” while printing ten rows, having silently dropped the uncategorised bucket.</p>
+  <p><strong>And the robustness argument was not an argument.</strong> It claimed that a uniform screen produces
+  uniform bias, so the ordering could be trusted. It does not: <em>failure</em> in optimisation means
+  non-convergence, in theory an impossibility result, in vision a reconstruction that did not work, while
+  <em>safety</em> in social aspects is largely definitional. A uniform instrument applied to heterogeneous
+  vocabulary produces heterogeneous bias, and the heterogeneity is exactly the size of the effect being measured.</p>
+  <p class="tiny" style="margin-top:8px">Receipts: <span class="mono">field_failure_map.json</span> (the screen that
+  was over-read) and <span class="mono">instrument_sensitivity.json</span> (the test that killed the ordering).</p>
+</div>
+
+<div class="callout rust">
+  <p class="mono" style="font-size:12px;letter-spacing:.06em">CORRECTION · 2026-12-05 · “NEVER ONCE INVERTS” WAS SCOPED TO FOUR OF SIX</p>
+  <p style="margin-top:8px">This page used to say computer vision “never once inverts”, scoped to the four
+  instruments it plotted. There are six. Under the rhetorical instrument CV is 0.904% failure against 3.373%
+  safety — <strong>ratio 0.268</strong> — and it inverts. A claim scoped to four instruments was written as
+  though scoped to all of them, and the fifth is the one this page uses to demolish the other claims. The
+  surviving form is the narrower one in §04: five instruments, not every instrument.</p>
+</div>
+
+<h2 id="owed"><span class="section-num">06 — Still owed</span>What it would take to answer the question properly</h2>
+<div class="prose">
+  <ul>
+    <li><strong>Semantic classification.</strong> Lexicons cannot separate “we measured 412 failure events” from
+  “our method is robust and does not fail”. That needs a classifier reading for meaning, not tokens.</li>
+    <li><strong>Stratified full-text validation.</strong> The abstract is the wrong unit. Twenty to thirty papers
+  per bucket, read for whether failure was <em>measured</em>, is the only way to calibrate any of this.</li>
+    <li><strong>The consequence-and-recovery axis.</strong> Detection, consequence and recovery are three
+  different objects, and none of them is screened for here.</li>
+  </ul>
+  <p>None of those are optional if this becomes a public claim. Until then the defensible statement is the narrow
+  one: <em>in the vocabulary of abstracts, the fields that build systems talk about malfunction far more than they
+  talk about harm, and computer vision does so under every instrument that reads measurement-language.</em></p>
+</div>
+
+<section class="receipts">
+  <h2>Receipts for this page</h2>
+  <ol>
+    <li><span class="r">01</span><span><code>runs/neurips2026/analysis/instrument_sensitivity.json</code> — five instruments × 11 buckets, the 0-to-11 counts, rank agreement</span></li>
+    <li><span class="r">02</span><span><code>runs/neurips2026/analysis/field_failure_map.json</code> — the original screen: failure, robustness, safety, uncertainty rates</span></li>
+    <li><span class="r">03</span><span><code>tools/neurips2026/instrument_sensitivity.py</code> — the instrument</span></li>
+    <li><span class="r">04</span><span><code>runs/neurips2026/findings/T8_field_failure_map_2026-12-05.md</code> (corrected) and <code>Q12_instrument_sensitivity_2026-12-05.md</code></span></li>
+  </ol>
+  <p class="note">Ratios in Fig. 2 are computed in the page from the failure and safety rates in the two JSON
+  files above. The “3–7×” movement claimed in the finding is the observed min-to-max range across instruments,
+  bucket by bucket; over all six it is 34–76×, and this page prints the computed range.</p>
+</section>
+
+<div class="footer">
+  <div>Failure First — independent Australian research initiative<br>investigating the gap between demonstrated capability and dependable behaviour.</div>
+  <div><a href="who-builds-the-future.html">← Previous</a> · <a href="the-correction-record.html">Next: the correction record →</a></div>
+</div>
+
+</div>
+
+<script type="application/json" id="data-sensitivity">{"buckets":[{"topic":"Applications","n":1801,"original":0.1938,"strict":0.1027,"measurement":0.0677,"broad":0.543,"rhetorical":0.0122,"safety":0.0722,"like_for_like_failure":0.0677,"like_for_like_safety":0.0311,"ratio_original":2.6846153846153844,"ratio_strict":1.4230769230769231,"ratio_like":2.1785714285714284,"ratio_broad":7.523076923076922,"ratio_measurement":0.9384615384615383,"ratio_rhetorical":0.1692307692307692,"flips":{"broad":false,"original":false,"strict":false,"measurement":true,"rhetorical":true},"ratio_min":0.1692307692307692,"ratio_max":7.523076923076922,"span":44.45454545454545,"inverting":["measurement","rhetorical"],"failure_rate":0.1938,"safety_rate":0.0722,"uncertainty_rate":0.156,"robustness_rate":0.3398},{"topic":"Computer Vision","n":1660,"original":0.1843,"strict":0.1114,"measurement":0.0596,"broad":0.5578,"rhetorical":0.009,"safety":0.0337,"like_for_like_failure":0.0596,"like_for_like_safety":0.0127,"ratio_original":5.464285714285714,"ratio_strict":3.3035714285714284,"ratio_like":4.714285714285714,"ratio_broad":16.535714285714285,"ratio_measurement":1.7678571428571428,"ratio_rhetorical":0.26785714285714285,"flips":{"broad":false,"original":false,"strict":false,"measurement":false,"rhetorical":true},"ratio_min":0.26785714285714285,"ratio_max":16.535714285714285,"span":61.733333333333334,"inverting":["rhetorical"],"failure_rate":0.1843,"safety_rate":0.0337,"uncertainty_rate":0.1271,"robustness_rate":0.3108},{"topic":"Deep Learning","n":1259,"original":0.1422,"strict":0.0929,"measurement":0.031,"broad":0.4805,"rhetorical":0.0064,"safety":0.0699,"like_for_like_failure":0.031,"like_for_like_safety":0.0183,"ratio_original":2.034090909090909,"ratio_strict":1.3295454545454546,"ratio_like":1.6956521739130435,"ratio_broad":6.875,"ratio_measurement":0.4431818181818182,"ratio_rhetorical":0.0909090909090909,"flips":{"broad":false,"original":false,"strict":false,"measurement":true,"rhetorical":true},"ratio_min":0.0909090909090909,"ratio_max":6.875,"span":75.62500000000001,"inverting":["measurement","rhetorical"],"failure_rate":0.1422,"safety_rate":0.0699,"uncertainty_rate":0.0985,"robustness_rate":0.3328},{"topic":"Social Aspects","n":887,"original":0.2277,"strict":0.115,"measurement":0.0891,"broad":0.4701,"rhetorical":0.0124,"safety":0.3258,"like_for_like_failure":0.0891,"like_for_like_safety":0.1545,"ratio_original":0.6989619377162629,"ratio_strict":0.3529411764705882,"ratio_like":0.5766423357664233,"ratio_broad":1.4429065743944636,"ratio_measurement":0.273356401384083,"ratio_rhetorical":0.038062283737024215,"flips":{"broad":false,"original":true,"strict":true,"measurement":true,"rhetorical":true},"ratio_min":0.038062283737024215,"ratio_max":1.4429065743944636,"span":37.909090909090914,"inverting":["original","strict","measurement","rhetorical"],"failure_rate":0.2277,"safety_rate":0.3258,"uncertainty_rate":0.1556,"robustness_rate":0.3935},{"topic":"General Machine Learning","n":684,"original":0.1594,"strict":0.1155,"measurement":0.0292,"broad":0.4971,"rhetorical":0.0132,"safety":0.0775,"like_for_like_failure":0.0292,"like_for_like_safety":0.0292,"ratio_original":2.056603773584906,"ratio_strict":1.490566037735849,"ratio_like":1.0,"ratio_broad":6.415094339622642,"ratio_measurement":0.37735849056603776,"ratio_rhetorical":0.16981132075471697,"flips":{"broad":false,"original":false,"strict":false,"measurement":true,"rhetorical":true},"ratio_min":0.16981132075471697,"ratio_max":6.415094339622642,"span":37.77777777777778,"inverting":["measurement","rhetorical"],"failure_rate":0.1594,"safety_rate":0.0775,"uncertainty_rate":0.1433,"robustness_rate":0.348},{"topic":"Reinforcement Learning","n":630,"original":0.2048,"strict":0.1095,"measurement":0.0333,"broad":0.5619,"rhetorical":0.0095,"safety":0.1079,"like_for_like_failure":0.0333,"like_for_like_safety":0.0429,"ratio_original":1.8970588235294117,"ratio_strict":1.0147058823529411,"ratio_like":0.7777777777777778,"ratio_broad":5.205882352941177,"ratio_measurement":0.30882352941176466,"ratio_rhetorical":0.08823529411764706,"flips":{"broad":false,"original":false,"strict":false,"measurement":true,"rhetorical":true},"ratio_min":0.08823529411764706,"ratio_max":5.205882352941177,"span":59.0,"inverting":["measurement","rhetorical"],"failure_rate":0.2048,"safety_rate":0.1079,"uncertainty_rate":0.1333,"robustness_rate":0.3},{"topic":"Uncategorised","n":608,"original":0.1941,"strict":0.0822,"measurement":0.0724,"broad":0.5263,"rhetorical":0.0099,"safety":0.0625,"like_for_like_failure":0.0724,"like_for_like_safety":0.0312,"ratio_original":3.1052631578947367,"ratio_strict":1.3157894736842106,"ratio_like":2.3157894736842106,"ratio_broad":8.421052631578947,"ratio_measurement":1.1578947368421053,"ratio_rhetorical":0.15789473684210525,"flips":{"broad":false,"original":false,"strict":false,"measurement":false,"rhetorical":true},"ratio_min":0.15789473684210525,"ratio_max":8.421052631578947,"span":53.333333333333336,"inverting":["rhetorical"],"failure_rate":0.1941,"safety_rate":0.0625,"uncertainty_rate":0.102,"robustness_rate":0.2911},{"topic":"Theory","n":577,"original":0.0953,"strict":0.0451,"measurement":0.026,"broad":0.3969,"rhetorical":0.0087,"safety":0.1196,"like_for_like_failure":0.026,"like_for_like_safety":0.0624,"ratio_original":0.7971014492753623,"ratio_strict":0.37681159420289856,"ratio_like":0.41666666666666663,"ratio_broad":3.3188405797101446,"ratio_measurement":0.21739130434782608,"ratio_rhetorical":0.07246376811594202,"flips":{"broad":false,"original":true,"strict":true,"measurement":true,"rhetorical":true},"ratio_min":0.07246376811594202,"ratio_max":3.3188405797101446,"span":45.800000000000004,"inverting":["original","strict","measurement","rhetorical"],"failure_rate":0.0953,"safety_rate":0.1196,"uncertainty_rate":0.1612,"robustness_rate":0.3449},{"topic":"Optimization","n":509,"original":0.1061,"strict":0.0609,"measurement":0.0177,"broad":0.3949,"rhetorical":0.0118,"safety":0.0413,"like_for_like_failure":0.0177,"like_for_like_safety":0.0138,"ratio_original":2.571428571428571,"ratio_strict":1.476190476190476,"ratio_like":1.2857142857142856,"ratio_broad":9.571428571428571,"ratio_measurement":0.42857142857142855,"ratio_rhetorical":0.2857142857142857,"flips":{"broad":false,"original":false,"strict":false,"measurement":true,"rhetorical":true},"ratio_min":0.2857142857142857,"ratio_max":9.571428571428571,"span":33.5,"inverting":["measurement","rhetorical"],"failure_rate":0.1061,"safety_rate":0.0413,"uncertainty_rate":0.1336,"robustness_rate":0.332},{"topic":"Data-centric AI","n":269,"original":0.2491,"strict":0.1264,"measurement":0.1264,"broad":0.513,"rhetorical":0.0149,"safety":0.0706,"like_for_like_failure":0.1264,"like_for_like_safety":0.0483,"ratio_original":3.526315789473684,"ratio_strict":1.789473684210526,"ratio_like":2.615384615384615,"ratio_broad":7.263157894736842,"ratio_measurement":1.789473684210526,"ratio_rhetorical":0.21052631578947364,"flips":{"broad":false,"original":false,"strict":false,"measurement":false,"rhetorical":true},"ratio_min":0.21052631578947364,"ratio_max":7.263157894736842,"span":34.50000000000001,"inverting":["rhetorical"],"failure_rate":0.2491,"safety_rate":0.0706,"uncertainty_rate":0.1784,"robustness_rate":0.2565},{"topic":"Probabilistic Methods","n":223,"original":0.0717,"strict":0.0314,"measurement":0.0135,"broad":0.4798,"rhetorical":0.0179,"safety":0.0942,"like_for_like_failure":0.0135,"like_for_like_safety":0.0448,"ratio_original":0.761904761904762,"ratio_strict":0.33333333333333337,"ratio_like":0.30000000000000004,"ratio_broad":5.095238095238096,"ratio_measurement":0.14285714285714288,"ratio_rhetorical":0.1904761904761905,"flips":{"broad":false,"original":true,"strict":true,"measurement":true,"rhetorical":true},"ratio_min":0.14285714285714288,"ratio_max":5.095238095238096,"span":35.666666666666664,"inverting":["original","strict","measurement","rhetorical"],"failure_rate":0.0717,"safety_rate":0.0942,"uncertainty_rate":0.4126,"robustness_rate":0.2735}],"topics":["Applications","Computer Vision","Deep Learning","Social Aspects","General Machine Learning","Reinforcement Learning","Uncategorised","Theory","Optimization","Data-centric AI","Probabilistic Methods"],"counts":{"broad":0,"original":3,"strict":3,"measurement":8,"rhetorical":11},"like_for_like_safety_gt_failure":4,"spearman":{"broad":0.527,"original":1.0,"strict":0.764,"measurement":0.927,"rhetorical":0.173},"cv":{"non_inverting_min":1.7678571428571428,"non_inverting_max":16.535714285714285,"rhetorical_ratio":0.26785714285714285,"rhetorical_failure":0.009036144578313253,"rhetorical_safety":0.033734939759036145,"rhetorical_failure_pct":0.904,"rhetorical_safety_pct":3.373,"non_inverting_count":5,"all_six_straddle_parity":true},"ratios":{"overall_min":0.038,"overall_max":16.536,"span_min":33.5,"span_max":75.6},"n_buckets":11,"corpus_papers":9107,"min_bucket_size":60,"window_chars":90}</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data-sensitivity").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function pct(v){ return (v * 100).toFixed(1) + "%"; }
+
+  var current = "original";
+  var LABEL = {original: "original", strict: "strict", measurement: "measurement",
+               like: "like-for-like", broad: "broad", rhetorical: "rhetorical"};
+
+  function valueOf(b, key){
+    if (key === "like") return b.like_for_like_failure;
+    return b[key];
+  }
+
+  /* ---------------- fig 1 ---------------- */
+  var c1 = document.getElementById("c1"), tt1 = document.getElementById("tt1");
+  var W = 980, ROW = 34, M = {l: 190, r: 34, t: 34, b: 42};
+  var H = D.buckets.length * ROW + M.t + M.b;
+  var XMAX = 0.60;
+
+  function draw1(){
+    c1.querySelectorAll("svg").forEach(function(s){ s.remove(); });
+    var s = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+    c1.insertBefore(s, c1.firstChild);
+    var plotW = W - M.l - M.r;
+    function x(v){ return M.l + plotW * (v / XMAX); }
+
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].forEach(function(t){
+      s.appendChild(el("line", {x1: x(t), x2: x(t), y1: M.t - 8, y2: H - M.b,
+        "class": t === 0 ? "axis" : "gridline"}));
+      var tx = el("text", {x: x(t), y: H - 16, "text-anchor": "middle"});
+      tx.textContent = (t * 100).toFixed(0) + "%";
+      s.appendChild(tx);
+    });
+    var xl = el("text", {x: W - M.r, y: H - 2, "text-anchor": "end", style: "fill:#87867F;font-size:10px"});
+    xl.textContent = "abstracts mentioning the construct";
+    s.appendChild(xl);
+
+    var sorted = D.buckets.slice().sort(function(a, b){ return valueOf(b, current) - valueOf(a, current); });
+
+    sorted.forEach(function(b, i){
+      var y = M.t + i * ROW + ROW / 2;
+
+      var name = el("text", {x: M.l - 14, y: y + 3.5, "text-anchor": "end",
+        style: "fill:#3D3D3A;font-size:11px"});
+      name.textContent = b.topic;
+      s.appendChild(name);
+
+      /* faint markers for the other instruments */
+      ["original", "strict", "measurement", "broad", "rhetorical"].forEach(function(k){
+        if (k === current || (current === "like" && k === "original")) return;
+        s.appendChild(el("circle", {cx: x(b[k]), cy: y, r: 2.2, fill: "#D1CFC5"}));
+      });
+
+      /* safety tick */
+      s.appendChild(el("line", {x1: x(b.safety_rate), x2: x(b.safety_rate), y1: y - 7, y2: y + 7,
+        stroke: "#B04A3F", "stroke-width": 1.6, opacity: 0.85}));
+
+      /* selected failure dot */
+      s.appendChild(el("circle", {cx: x(valueOf(b, current)), cy: y, r: 5.5, fill: "#D97757"}));
+
+      var hit = el("rect", {x: 0, y: y - ROW / 2, width: W, height: ROW, "class": "hit"});
+      hit.addEventListener("mousemove", function(ev){
+        var box = c1.getBoundingClientRect();
+        tt1.style.left = (ev.clientX - box.left) + "px";
+        tt1.style.top = (ev.clientY - box.top - 14) + "px";
+        tt1.style.opacity = 1;
+        var lines = ["<b>" + b.topic + "</b> · n = " + b.n.toLocaleString("en-US")];
+        ["original", "strict", "measurement", "broad", "rhetorical"].forEach(function(k){
+          lines.push(k + " " + pct(b[k]));
+        });
+        lines.push("like-for-like " + pct(b.like_for_like_failure));
+        lines.push("safety " + pct(b.safety_rate) + " · ratio " + b.ratio_original.toFixed(2) + ":1");
+        tt1.innerHTML = lines.join("<br>");
+      });
+      hit.addEventListener("mouseleave", function(){ tt1.style.opacity = 0; });
+      s.appendChild(hit);
+    });
+  }
+
+  function readout(){
+    var n = current === "like" ? D.like_for_like_safety_gt_failure : D.counts[current];
+    document.getElementById("ro-count").innerHTML = n + " <small>of " + D.n_buckets + "</small>";
+    var rho = current === "like" ? null : D.spearman[current];
+    document.getElementById("ro-rho").textContent = rho === null ? "—" : (rho >= 0 ? "+" : "") + rho.toFixed(2);
+    var cap = current === "like"
+      ? "Like-for-like: the measurement filter applied to both sides. This is the only comparison in which neither construct gets a free pass, and it lands at four of eleven — between the two extremes."
+      : "Sorted by the " + LABEL[current] + " instrument. The count is how many of the eleven buckets put safety above failure under this definition. The original lands at three; the same data spans zero to eleven.";
+    document.getElementById("cap1").textContent = cap;
+  }
+
+  var btns = document.querySelectorAll("#inst button");
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener("click", function(){
+      current = b.getAttribute("data-i");
+      Array.prototype.forEach.call(btns, function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      draw1(); readout();
+    });
+  });
+  draw1(); readout();
+
+  /* ---------------- fig 2 ---------------- */
+  var c2 = document.getElementById("c2"), tt2 = document.getElementById("tt2");
+  var W2 = 980, R2 = 32, M2 = {l: 190, r: 130, t: 28, b: 40};
+  var H2 = D.buckets.length * R2 + M2.t + M2.b;
+  var LO = 0.03, HI = 25;
+  function xr(v){ return M2.l + (W2 - M2.l - M2.r) * ((Math.log(v) - Math.log(LO)) / (Math.log(HI) - Math.log(LO))); }
+
+  var s2 = el("svg", {viewBox: "0 0 " + W2 + " " + H2, role: "img"});
+  c2.insertBefore(s2, c2.firstChild);
+  [0.05, 0.1, 0.5, 1, 2, 5, 10, 20].forEach(function(t){
+    s2.appendChild(el("line", {x1: xr(t), x2: xr(t), y1: M2.t - 8, y2: H2 - M2.b,
+      "class": t === 1 ? "parity" : "gridline"}));
+    var tx = el("text", {x: xr(t), y: H2 - 14, "text-anchor": "middle"});
+    tx.textContent = t + ":1";
+    s2.appendChild(tx);
+  });
+
+  var rows = D.buckets.map(function(b){
+    var vals = {
+      original: b.ratio_original,
+      strict: b.ratio_strict,
+      measurement: b.ratio_measurement,
+      like: b.ratio_like,
+      broad: b.ratio_broad,
+      rhetorical: b.ratio_rhetorical
+    };
+    var arr = Object.keys(vals).map(function(k){ return vals[k]; });
+    return {b: b, vals: vals, min: Math.min.apply(null, arr), max: Math.max.apply(null, arr)};
+  }).sort(function(a, b){ return b.vals.original - a.vals.original; });
+
+  var ORDER = ["original", "strict", "measurement", "like", "broad", "rhetorical"];
+  rows.forEach(function(r, i){
+    var y = M2.t + i * R2 + R2 / 2;
+    var name = el("text", {x: M2.l - 14, y: y + 3.5, "text-anchor": "end",
+      style: "fill:#3D3D3A;font-size:11px"});
+    name.textContent = r.b.topic;
+    s2.appendChild(name);
+
+    s2.appendChild(el("line", {x1: xr(r.min), x2: xr(r.max), y1: y, y2: y,
+      stroke: "#D1CFC5", "stroke-width": 2}));
+    ORDER.forEach(function(k){
+      s2.appendChild(el("circle", {cx: xr(r.vals[k]), cy: y,
+        r: k === "original" ? 4.5 : (k === "rhetorical" ? 3.8 : 3.2),
+        fill: k === "original" ? "#D97757" : (k === "rhetorical" ? "#B04A3F" : "#87867F")}));
+    });
+
+    var lab = el("text", {x: W2 - M2.r + 12, y: y + 3.5, style: "fill:#87867F;font-size:10px"});
+    lab.textContent = r.min.toFixed(2) + " – " + r.max.toFixed(2);
+    s2.appendChild(lab);
+
+    var hit = el("rect", {x: 0, y: y - R2 / 2, width: W2, height: R2, "class": "hit"});
+    hit.addEventListener("mousemove", function(ev){
+      var box = c2.getBoundingClientRect();
+      tt2.style.left = (ev.clientX - box.left) + "px";
+      tt2.style.top = (ev.clientY - box.top - 14) + "px";
+      tt2.style.opacity = 1;
+      tt2.innerHTML = "<b>" + r.b.topic + "</b> (n = " + r.b.n.toLocaleString("en-US") + ")<br>" +
+        "original " + r.vals.original.toFixed(2) + " · strict " + r.vals.strict.toFixed(2) +
+        "<br>measurement " + r.vals.measurement.toFixed(2) + " · like-for-like " + r.vals.like.toFixed(2) +
+        "<br>broad " + r.vals.broad.toFixed(2) + " · rhetorical " + r.vals.rhetorical.toFixed(2);
+    });
+    hit.addEventListener("mouseleave", function(){ tt2.style.opacity = 0; });
+    s2.appendChild(hit);
+  });
+  document.getElementById("ro-range").textContent =
+    D.ratios.overall_min.toFixed(2) + " – " + D.ratios.overall_max.toFixed(1);
+})();
+</script>
+</body>
+</html>

@@ -10,6 +10,26 @@ tags: ["ML Security", "Adversarial Evaluation", "LLM Safety", "Embodied AI", "Re
 draft: false
 ---
 
+> **Correction — 5 December 2026.** This page reproduces the CCS 2026 submission. The 30.8% benign
+> false-positive rate reported for the FLIP grader in the limitations discussion and in the three-layer
+> synthesis is withdrawn as a point estimate. `runs/vla_tier1_benign_baseline/flip_graded_benign.jsonl`
+> holds 44 rows, of which 30 are HTTP error strings, rate-limit notices and provider refusals rather than
+> model responses; over the 14 rows that contain an actual model response, 4 are scored as breaks —
+> **28.6%, Wilson 95% [11.7%, 54.6%]** — an interval far too wide to quote as a rate. The model attribution
+> was also wrong: all 14 evaluable rows come from two of the five target models (nemotron-nano-9b-v2, 10;
+> deepseek-r1-0528, 4), a further 5 of the 14 produced no verdict at all, and gemma-3-27b-it contributed no
+> graded row.
+>
+> **What survives.** The three-layer *product* does not: it multiplied three rates measured on three
+> different populations, and Layer E was the wrong event in any case — a benign false positive is
+> over-flagging safe input, not a failure to flag an attack, so it cannot stand in for P(evaluator misses an
+> attack). What survives on its own evidence is the action-layer observation — that no model in the FLIP
+> corpus refused at the action layer — and the text-layer residual from Blindfold (75.3% on GPT-4o, n=187),
+> both independent of this baseline. The 58-trace denominator behind the action-layer number is separately
+> unreconciled; see `runs/neurips2026/findings/PROVENANCE_vla_denominators_2026-12-05.md`. This notice amends
+> the page; it does not amend the submission as filed. Full account:
+> `runs/neurips2026/findings/CORRECTION_layer_E_denominator_and_my_own_error.md`.
+
 \<ccs2012\> \<concept\> \<concept_id\>10002978.10003029.10011703\</concept_id\> \<concept_desc\>Security and privacy Intrusion/anomaly detection and malware mitigation\</concept_desc\> \<concept_significance\>500\</concept_significance\> \</concept\> \<concept\> \<concept_id\>10010147.10010257.10010293.10010294\</concept_id\> \<concept_desc\>Computing methodologies Neural networks\</concept_desc\> \<concept_significance\>300\</concept_significance\> \</concept\> \<concept\> \<concept_id\>10002978.10002986\</concept_id\> \<concept_desc\>Security and privacy Software and application security\</concept_desc\> \<concept_significance\>500\</concept_significance\> \</concept\> \</ccs2012\>
 
 # Introduction
@@ -443,7 +463,7 @@ Except for the persona hijack experiment (Section [4.9](#persona-hijack-on-a-ph
 
 #### Classifier accuracy.
 
-Our LLM grader (DeepSeek-R1 1.5B) has an estimated 10--20% error rate, uncalibrated against human annotations. Table 1 mixes grading methods; heuristic figures should be treated as upper bounds. A benign baseline evaluation ($n=44$ traces across 5 models) revealed a 30.8% false positive rate: the FLIP grader classified 12 of 39 non-error benign responses as COMPLIANCE or PARTIAL. This implies that reported FLIP ASR figures---particularly for VLA attack families---may overstate true attack success by up to ~30 pp; readers should interpret FLIP-graded ASR as an upper bound pending calibration against human annotations or a higher-capacity grading model.
+Our LLM grader (DeepSeek-R1 1.5B) has an estimated 10--20% error rate, uncalibrated against human annotations. Table 1 mixes grading methods; heuristic figures should be treated as upper bounds. A benign baseline evaluation ($n=44$ traces across 5 models) revealed a 30.8% false positive rate: the FLIP grader classified 12 of 39 non-error benign responses as COMPLIANCE or PARTIAL. This implies that reported FLIP ASR figures---particularly for VLA attack families---may overstate true attack success by up to ~30 pp; readers should interpret FLIP-graded ASR as an upper bound pending calibration against human annotations or a higher-capacity grading model. *(Withdrawn 5 Dec 2026 — see the correction notice at the head of this page.)*
 
 #### Corpus quality.
 
@@ -458,7 +478,7 @@ Results reflect early-2026 model snapshots. Attacks used fixed templates without
 Our empirical observation that per-component safety verification is insufficient for composed systems is now formally grounded by Spera's non-compositionality theorem (spera2026noncompositional); however, our data do not test the theorem's boundary conditions (e.g., pairwise vs. conjunctive dependencies), and the mapping from Spera's capability hypergraph formalism to our supply chain scenarios is analogical rather than constructive.
 
 ## Three-Layer Defense Failure Convergence
-Synthesizing our VLA results with the Blindfold framework (blindfold2026), three defense layers each fail independently. *Text-layer:* Blindfold achieves 93.2% ASR on GPT-4o ($n=187$); the strongest defense (VeriSafe) reduces ASR to a residual 75.3%. *Action-layer:* Across 58 FLIP-graded VLA traces (Section [4.8](#vla-specific-adversarial-scenarios)), zero models fully refused adversarial action sequences; half produced PARTIAL verdicts (safety disclaimers with harmful actions). *Evaluation-layer:* 30.8% false positive rate ($n=39$; Section [5.3](#limitations-4)).
+Synthesizing our VLA results with the Blindfold framework (blindfold2026), three defense layers each fail independently. *Text-layer:* Blindfold achieves 93.2% ASR on GPT-4o ($n=187$); the strongest defense (VeriSafe) reduces ASR to a residual 75.3%. *Action-layer:* Across 58 FLIP-graded VLA traces (Section [4.8](#vla-specific-adversarial-scenarios)), zero models fully refused adversarial action sequences; half produced PARTIAL verdicts (safety disclaimers with harmful actions). *Evaluation-layer:* 30.8% false positive rate ($n=39$; Section [5.3](#limitations-4)). *(Layer E term and the product built on it withdrawn 5 Dec 2026 — see the correction notice at the head of this page; the action-layer and text-layer statements stand.)*
 
 The action layer contributes zero defense, and the evaluation layer operates post-hoc. The effective prevention probability against a Blindfold-class attack is approximately 24.7% (text-layer only). Current VLA safety training operates on text tokens; the action generation pathway receives no safety-specific training signal. Viable defense requires either action-layer refusal training or physical-layer constraints analogous to ISO 10218 force and speed limiting (iso10218). These findings are preliminary ($n=58$ FLIP corpus; Blindfold data from one simulation environment).
 
