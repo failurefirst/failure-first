@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next field over · NeurIPS 2026</title>
+<meta name="description" content="A wheat plot, a wildfire grid cell and a flux tower all yield repeated observations. Change the place, the time, or both, and see what the authors measured and what a joint holdout would still leave open.">
+<link rel="canonical" href="https://failurefirst.org/neurips/field/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://failurefirst.org/neurips/field/">
+<meta property="og:title" content="The next field over — Failure First · NeurIPS 2026">
+<meta property="og:description" content="What happens when the next prediction is somewhere you have never measured? Three NeurIPS 2026 papers, nine evaluation shifts, and the test each one leaves open.">
+<meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The next field over — Failure First · NeurIPS 2026">
+<meta name="twitter:description" content="What happens when the next prediction is somewhere you have never measured? Three papers, nine shifts, and the test each one leaves open.">
+<meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
+
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:#1e342c;font:17px/1.52 "Atkinson Hyperlegible Next",system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:40px clamp(18px,5vw,64px)}header{border-top:5px solid #315f4e}h1,h2{font-family:"Instrument Serif",Georgia,serif;line-height:1.06;font-weight:normal}h1{font-size:clamp(48px,8vw,85px);margin:.24em 0}h2{font-size:34px;margin:0 0 14px}p{max-width:70ch}.intro{font-size:20px}.controls,.panel{display:grid;grid-template-columns:1fr 1fr;gap:26px}.controls{padding:18px 0 26px}.panel{border-top:1px solid #85988a;padding-top:24px}label,h3,small{font-weight:650}label{display:block}select{display:block;width:100%;font:inherit;margin-top:6px;padding:10px;color:inherit;background:#fffdf5;border:1px solid #83998c;border-radius:4px}figure{margin:0;padding:20px;background:#e6ebdf;border-radius:4px}figure p{font-size:14px}table{border-spacing:4px;width:100%;table-layout:fixed}td{height:28px;background:#436a56}td.test,.swatch.test{background:repeating-linear-gradient(135deg,#f0c49e 0 5px,#ae5f31 5px 7px)}.swatch{display:inline-block;width:16px;height:13px;background:#436a56}figcaption{font-size:14px;margin-top:12px}h3{font-size:16px;margin:20px 0 4px}article p{margin:0 0 .8em}a{color:#245943;text-underline-offset:3px}.sources{margin:26px 0;border-top:1px solid #85988a;padding-top:12px;font-size:15px}select:focus-visible,a:focus-visible{outline:3px solid #a75029;outline-offset:2px}@media(max-width:680px){.controls,.panel{grid-template-columns:1fr;gap:15px}main{padding-top:22px}}
+</style>
+<main><header><p>NeurIPS 2026 · Field benchmarks</p><h1>The next field over</h1><p class="intro">A wheat plot, a wildfire map cell and a flux tower all yield repeated observations. What happens when the next prediction takes you to a new place or time?</p></header>
+<div class="controls"><label>Choose a prediction unit<select id="unit"><option>Wheat · plot on a date</option><option>Wildfire · grid cell on a day</option><option>Ecosystem flux · tower-hour</option></select></label><label>What changes at evaluation?<select id="shift"><option>Place</option><option>Time</option><option>Place and time together</option></select></label></div>
+<section class="panel" aria-live="polite"><figure><h2 id="figureTitle"></h2><table aria-hidden="true"><tbody id="matrix"></tbody></table><figcaption><span class="swatch"></span> Available for training &nbsp; <span class="swatch test"></span> Held out <span id="unused"></span></figcaption><p id="schematic"></p></figure><article><h2 id="paper"></h2><h3>What the authors report</h3><p id="finding"></p><h3>Test you could run</h3><p id="proposal"></p></article></section>
+<p class="sources" id="sources"></p>
+<p class="sources" style="border-top:none;margin-top:-14px">Claims about each paper are drawn from the authors'
+abstracts and public repositories, captured 5 December 2026. We have not re-run any experiment here, and the
+split diagrams are schematic: they show which observations a given evaluation would score, not the design
+any paper actually used. The value on offer is a question the papers do not answer between them, and a test
+that would.</p><noscript>Enable JavaScript to explore the nine comparisons.</noscript></main>
+<script>
+const studies=[
+ {name:'INVITA-WheatFieldState',rows:'plots',time:'visits',sources:[['Conference abstract','https://neurips.cc/virtual/2026/poster/138959']],cases:[
+ ['A different plot','The benchmark keeps each plot entirely on one side of the split. Timing, metadata and the pattern of missing observations carry predictive signal. Camera and sensor results depend on which targets have coverage.','Hold out a whole trial site. Compare a metadata-only model with a sensor model on identical plot-dates, then report what fraction of all eligible plot-dates the comparison covers.'],
+ ['A later visit','The task estimates crop state on the target date using observations filtered by time and measurement source. A plot-disjoint score alone cannot tell us how well a model predicts a later growth stage before that visit.','Set the prediction cut-off seven days before each visit. Score each crop-state target separately and compare with a date-and-weather baseline on the same visits.'],
+ ['A new growing season at a new site','Leaf area and canopy cover carry provenance labels for product and proxy targets. Changes in the measurement pipeline could therefore change what a season-to-season error measures.','Reserve the latest season at an unseen trial site. Compare its errors with site-only and season-only holdouts, within each target source. Report empty or sparsely observed groups.']]},
+ {name:'FireMPC',rows:'regions',time:'dates',sources:[['Conference abstract','https://neurips.cc/virtual/2026/poster/139341'],['Construction pipeline','https://github.com/SynUW/FireMPC']],cases:[
+ ['A different region','All six spatial-shift scenarios show a relative F1 decline of 25–29%. The shifts span ecology, land cover and geography. These percentages are relative changes in F1.','Hold the forecast horizon fixed. Compare regional precision and recall at a threshold chosen before the holdout, alongside fire prevalence and the number of observed fire days.'],
+ ['A longer forecast horizon','Mean F1 drops from 70.2% for next-day predictions to 54.2% at 30 days, a 16 percentage point gap. The reported comparison changes lead time. A calendar holdout asks a separate question.','Within a held-out later period, issue both horizons from the same dates. Keep the evaluation sampling rule fixed and report F1 separately for each lead time.'],
+ ['A later season in an unseen region','The authors report spatial transfer losses and a separate decline with forecast horizon. Those two figures do not determine the loss under a joint holdout.','At a fixed one-day lead, cross seen and unseen regions with earlier and later evaluation periods. Compare all four cells and report prevalence alongside F1 in each.']]},
+ {name:'FLUXtrapolation',rows:'tower sites',time:'periods',sources:[['Conference abstract','https://neurips.cc/virtual/2026/poster/139401'],['Authors’ preprint','https://arxiv.org/abs/2605.19812']],cases:[
+ ['An unseen tower site','The benchmark predicts ecosystem exchanges at locations without training towers. Sites differ in environmental conditions, and some drivers measured locally are unavailable in global maps.','Report each held-out tower’s error and its distance from the training climate range. Check whether large errors concentrate at distant sites even within one ecosystem type.'],
+ ['A later measurement period','In the pilot, typical hourly root mean squared errors look similar across baselines. Some methods separate when the authors aggregate predictions over time or examine errors in the tail.','Score the same held-out periods twice, first hour by hour and then using weekly totals with matched coverage. Test whether the model ordering changes.'],
+ ['A warmer period at an unseen tower','The benchmark includes spatial, temporal and temperature-based extrapolation. The pilot shows why a single typical hourly score can conceal differences among models.','At unseen towers, define warm conditions from training data alone. Compare typical and worst-decile tower errors for warm and ordinary periods, recording the number of towers in each group.']]}
+];
+const get=id=>document.getElementById(id);
+function render(){
+ const s=studies[get('unit').selectedIndex], k=get('shift').selectedIndex, c=s.cases[k];
+ get('figureTitle').textContent=c[0];get('paper').textContent=s.name;
+ get('finding').textContent=c[1];get('proposal').textContent=c[2];
+ const matrix=get('matrix');matrix.replaceChildren();
+ for(let r=0;r<4;r++){const row=matrix.insertRow();for(let t=0;t<8;t++){const cell=row.insertCell();
+ const newPlace=r===3,later=t>=6;
+ if([newPlace,later,newPlace&&later][k])cell.className='test';
+ else if(k===2&&(newPlace||later))cell.style.background='transparent';}}
+ const how=['All dates from one place are held out.','The latest periods at every place are held out.','Only the later periods at the new place are scored. Blank cells stay out of training and scoring.'][k];
+ get('schematic').textContent='Illustrative split. Rows represent '+s.rows+' and columns represent successive '+s.time+'. '+how;
+ const src=get('sources');src.replaceChildren('Read the sources · ');s.sources.forEach(([label,url],i)=>{if(i)src.append(' / ');const a=document.createElement('a');a.href=url;a.textContent=label;src.append(a);});
+}
+get('unit').addEventListener('change',render);get('shift').addEventListener('change',render);render();
+</script></html>
