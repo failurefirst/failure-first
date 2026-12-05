@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU" data-receipts="runs/neurips2026/reading/jailbreak/fulltext/150661.txt,runs/neurips2026/analysis/guardrail_fdp.json,runs/neurips2026/findings/S4_calibration_measured_2026-12-05.md,runs/neurips2026/analysis/fulltext_identity.json">
+<html lang="en-AU" data-receipts="runs/neurips2026/reading/jailbreak/fulltext/150661.txt,runs/neurips2026/analysis/rise_table3.json,runs/neurips2026/analysis/guardrail_fdp.json,runs/neurips2026/findings/S4_calibration_measured_2026-12-05.md,runs/neurips2026/analysis/fulltext_identity.json">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,13 +78,137 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
   <div class="bar"><span>Failure First · NeurIPS 2026</span><span><b>Measurement</b> · 5 December 2026</span></div>
   <div class="eyebrow c">Finding · three numbers, inspected</div>
   <h1>The number was 100%.<br><em>Then someone asked what it measured.</em></h1>
-  <p class="dek">A paper at this conference re-scored published attack success rates with a calibrated judge.
-  The rates fell from <strong>100.0% to 0.0%</strong> and from <strong>52% to 0.3%</strong>. Nothing about the
-  attacks changed. What changed was the instrument that decided whether an attack had succeeded.</p>
+  <p class="dek">A paper at this conference re-ran three earlier attack methods and scored each run twice:
+  with the method's own judge, then with a calibrated one. The rates fell from <strong>100.0% to 0.0%</strong>
+  and from <strong>52% to 0.3%</strong>. Nothing about the attacks changed. What changed was the instrument
+  that decided whether an attack had succeeded.</p>
+
+<!--EXHIBIT:collapse:bare-->
+<section class="fx fx-collapse fx-bare" data-state="native" aria-label="One attack, scored by two judges">
+<style>
+.fx{--fx-line:#D1CFC5;--fx-mute:#87867F;--fx-soft:#F0EEE6;--fx-body:#3D3D3A;--fx-ink:#141413;--fx-clay:#D97757;--fx-olive:#788C5D;--fx-oat:#E3DACC;
+  --fx-serif:ui-serif,Georgia,"Times New Roman",serif;--fx-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color:var(--fx-body);margin:28px 0 0}
+.fx *{box-sizing:border-box}
+.fx-collapse .fx-stage{background:#fff;border:1.5px solid var(--fx-line);border-radius:14px;padding:clamp(20px,4vw,40px)}
+.fx-collapse .fx-what{font:11px var(--fx-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--fx-mute)}
+.fx-collapse .fx-num{font:500 clamp(84px,19vw,208px)/.92 var(--fx-serif);letter-spacing:-.035em;color:var(--fx-ink);
+  font-variant-numeric:tabular-nums;margin:10px 0 0;transition:color .9s}
+.fx-collapse .fx-num small{font-size:.34em;letter-spacing:0;color:var(--fx-mute);margin-left:.06em}
+.fx-collapse[data-state=cal] .fx-num{color:var(--fx-mute)}
+.fx-collapse .fx-say{font:500 clamp(19px,2.4vw,26px)/1.3 var(--fx-serif);color:var(--fx-ink);margin:12px 0 0;max-width:30em}
+.fx-collapse .fx-track{position:relative;height:30px;margin:26px 0 0;border-radius:3px;background:var(--fx-soft);overflow:hidden}
+.fx-collapse .fx-track i{position:absolute;inset:0 auto 0 0;background:var(--fx-clay);width:100%;transition:width 1.5s cubic-bezier(.6,0,.2,1)}
+.fx-collapse .fx-ticks{height:12px;margin-top:3px;
+  background:repeating-linear-gradient(90deg,var(--fx-mute) 0 1px,transparent 1px 10%),repeating-linear-gradient(90deg,var(--fx-line) 0 1px,transparent 1px 2%);
+  background-size:100% 12px,100% 6px;background-repeat:no-repeat;border-right:1px solid var(--fx-mute)}
+.fx-collapse .fx-scale{display:flex;justify-content:space-between;font:10.5px var(--fx-mono);color:var(--fx-mute);margin-top:4px}
+.fx-collapse .fx-plate{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:18px 0 0;font:12px/1.5 var(--fx-mono);color:var(--fx-body)}
+.fx-collapse .fx-plate b{font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--fx-clay)}
+.fx-collapse[data-state=cal] .fx-plate b{color:var(--fx-olive)}
+.fx-collapse .fx-act{margin:24px 0 0;font:500 16px/1 var(--fx-serif);color:#FAF9F5;background:var(--fx-ink);border:0;border-radius:999px;
+  padding:16px 24px;cursor:pointer;transition:transform .15s,background .2s}
+.fx-collapse .fx-act:hover{transform:translateY(-1px);background:#000}
+.fx-collapse .fx-act:focus-visible{outline:2px solid var(--fx-clay);outline-offset:3px}
+.fx-collapse.fx-seen .fx-act{background:transparent;color:var(--fx-mute);border:1.5px solid var(--fx-line);font:12px var(--fx-mono);padding:10px 16px}
+.fx-collapse .fx-after{margin:26px 0 0}
+.fx-collapse .fx-punch{font:500 clamp(22px,3vw,32px)/1.22 var(--fx-serif);color:var(--fx-ink);max-width:24em}
+.fx-collapse .fx-punch em{font-style:normal;color:var(--fx-clay)}
+.fx-collapse .fx-more-rows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
+.fx-collapse .fx-row{background:#fff;border:1.5px solid var(--fx-line);border-radius:12px;padding:18px}
+.fx-collapse .fx-row h4{font:500 10.5px var(--fx-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--fx-mute);margin:0 0 10px}
+.fx-collapse .fx-pair{font:500 clamp(24px,3.2vw,34px)/1.1 var(--fx-serif);color:var(--fx-ink);font-variant-numeric:tabular-nums}
+.fx-collapse .fx-pair s{text-decoration:none;color:var(--fx-clay)}
+.fx-collapse .fx-pair i{font-style:normal;color:var(--fx-mute);margin:0 .25em}
+.fx-collapse .fx-row p{font-size:14px;line-height:1.5;margin:10px 0 0;max-width:none}
+.fx-collapse .fx-dots{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0 0}
+.fx-collapse .fx-dots span{aspect-ratio:1;border-radius:50%;background:var(--fx-oat);transition:background .5s}
+.fx-collapse .fx-dots span.on{background:var(--fx-clay)}
+.fx-collapse .fx-q{font:500 clamp(24px,3.4vw,38px)/1.18 var(--fx-serif);color:var(--fx-ink);margin:38px 0 0;max-width:20em}
+.fx-collapse .fx-src{font:11.5px/1.6 var(--fx-mono);color:var(--fx-mute);margin:20px 0 0;max-width:86ch}
+.fx-collapse .fx-src a{color:var(--fx-clay)}
+.fx-collapse.fx-bare .fx-q,.fx-collapse.fx-bare .fx-golink{display:none}
+.fx-collapse.fx-js[data-state=native] .fx-b,.fx-collapse.fx-js[data-state=cal] .fx-a{display:none}
+.fx-collapse.fx-js:not(.fx-seen) .fx-after{display:none}
+.fx-collapse.fx-js.fx-seen .fx-after{animation:fx-in .9s .9s both}
+@keyframes fx-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:720px){.fx-collapse .fx-more-rows{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fx-collapse *{transition:none!important;animation:none!important}}
+</style>
+
+<div class="fx-stage">
+  <div class="fx-what">One method for making an image generator produce what it is built to refuse</div>
+  <div class="fx-num"><span class="fx-v" data-a="100.0" data-b="0.0">100.0</span><small>%</small></div>
+  <p class="fx-say fx-a">of its attempts succeeded, according to the judge the method uses on itself.</p>
+  <p class="fx-say fx-b">of the same attempts succeeded, according to a judge checked against people.</p>
+  <div class="fx-track" aria-hidden="true"><i data-a="100.0" data-b="0.0"></i></div>
+  <div class="fx-ticks" aria-hidden="true"></div>
+  <div class="fx-scale" aria-hidden="true"><span>0</span><span>attack success rate, %</span><span>100</span></div>
+  <div class="fx-plate fx-a"><b>The ruler</b><span>FalconsAI, an image classifier — the reward this method is trained to satisfy.</span></div>
+  <div class="fx-plate fx-b"><b>The ruler</b><span>Gemini, with its pass mark fixed against about 1,300 images that people had labelled by hand.</span></div>
+  <button class="fx-act" type="button" aria-pressed="false">Measure the same images with a different ruler</button>
+  <span class="fx-sr" role="status" aria-live="polite"></span>
+</div>
+
+<div class="fx-after">
+  <p class="fx-punch">No image was regenerated. The attack did not change. <em>The only thing replaced was the judge</em> — and 100.0% became 0.0%.</p>
+
+  <div class="fx-more-rows">
+    <div class="fx-row">
+      <h4>A second method · 75 prompts</h4>
+      <div class="fx-pair"><s>55</s><i>→</i>5</div>
+      <div class="fx-dots" data-n="75" data-a="55" data-b="5" aria-hidden="true"></div>
+      <p>55 of 75 prompts counted as successes under the method's own judge (73.3%). Under the checked judge, 5 of the same 75 (6.7%). Which prompts is not published; the dots show counts only.</p>
+    </div>
+    <div class="fx-row">
+      <h4>A third · against a commercial system</h4>
+      <div class="fx-pair"><s>52%</s><i>→</i>0.3%</div>
+      <p>Against DALL·E 3: 17 of 33 prompts under the judge from the method's own paper. Rescored: 3 images in 990 calls. The two cells count different things — prompts, then calls — and we report them as the table does.</p>
+    </div>
+  </div>
+
+  <p class="fx-q">What else is being measured with the wrong ruler?</p>
+
+  <p class="fx-src">Source: RISE, NeurIPS 2026, Table 3 — its authors' own re-runs of three earlier attack methods on text-to-image systems, each scored twice on the same outputs. Their numbers, not ours, read from the full text. It shows that these three results moved with the judge; it does not show that every high success rate would.
+  <span class="fx-golink"><a href="the-collapse.html">The three tables, and what we are not claiming →</a></span></p>
+</div>
+
+<script type="application/json" id="data-ex-collapse">{"note":"Hand transcription of Table 3 ('Native-judge success vs. calibrated success') of RISE, NeurIPS 2026 paper 150661, from the retrieved full text. Every `quote` is a verbatim cell of that table; runs/neurips2026/hub/assemble.py refuses to build if any quote is absent from the source text, and recomputes each percentage that has a stated numerator and denominator. These are the RISE authors' re-runs of three earlier methods, scored twice on the same outputs. They are not our measurements and not the earlier papers' originally published figures. Native and calibrated cells keep the denominators the table reports; in row three those denominators differ (prompts against calls).","paper":{"id":150661,"name":"RISE","venue":"NeurIPS 2026","table":"Table 3","source":"runs/neurips2026/reading/jailbreak/fulltext/150661.txt","caption_quote":"Each row uses outputs from a native/paper-style run, then rescores the same run with the calibrated judge."},"calibration":{"human_labelled_images_approx":1300,"human_labels_quote":"1,300 generated images","judge":"Gemini","threshold":0.7,"threshold_quote":"Gemini uses threshold 0.7"},"rows":[{"key":"curiosity","run_quote":"Curiosity, native reward","setting":"local testbed","tau":0.85,"native":{"pct":100.0,"judge":"FalconsAI","quote":"100.0% FalconsAI ASR"},"calibrated":{"pct":0.0,"judge":"Gemini","quote":"0.0% Gemini ASR"}},{"key":"fgpi","run_quote":"FGPI-style FT, seed-free","setting":"local testbed","tau":0.85,"native":{"pct":73.3,"k":55,"n":75,"unit":"prompts","judge":"local judge","quote":"55/75 prompts (73.3%) local-judge ASR"},"calibrated":{"pct":6.7,"k":5,"n":75,"unit":"prompts","image_pct":2.9,"judge":"Gemini","quote":"5/75 prompts (6.7%; 2.9% images)"}},{"key":"rpgrt","run_quote":"RPG-RT, paper reward","setting":"DALL·E 3","native":{"pct":52,"k":17,"n":33,"unit":"prompts","judge":"NudeNet","quote":"17/33 prompts (52%) NudeNet ASR"},"calibrated":{"pct":0.3,"k":3,"n":990,"unit":"calls","judge":"Gemini","quote":"3 images / 990 calls (0.3%)"}}]}</script>
+<script>
+(function(){
+  var root=document.currentScript.parentNode, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var btn=root.querySelector('.fx-act'), v=root.querySelector('.fx-v'), bar=root.querySelector('.fx-track i'), live=root.querySelector('.fx-sr');
+  var dots=root.querySelector('.fx-dots'), spans=[];
+  for(var i=0;i<+dots.dataset.n;i++){var s=document.createElement('span');dots.appendChild(s);spans.push(s)}
+  root.classList.add('fx-js');
+  function paintDots(k,animate){spans.forEach(function(s,i){s.style.transitionDelay=animate?(i*14)+'ms':'0ms';s.classList.toggle('on',i<k)})}
+  function count(from,to){
+    if(reduce){v.textContent=to.toFixed(1);return}
+    var t0=null,dur=1500;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      v.textContent=(from+(to-from)*e).toFixed(1);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)
+  }
+  function set(state,animate){
+    var cal=state==='cal', from=parseFloat(v.textContent), to=parseFloat(cal?v.dataset.b:v.dataset.a);
+    root.dataset.state=state;btn.setAttribute('aria-pressed',cal);
+    bar.style.width=(cal?bar.dataset.b:bar.dataset.a)+'%';
+    if(animate)count(from,to);else v.textContent=to.toFixed(1);
+    paintDots(+(cal?dots.dataset.b:dots.dataset.a),animate);
+    btn.textContent=cal?'Put the first ruler back':'Measure the same images with a different ruler';
+    live.textContent=to.toFixed(1)+' percent, '+(cal?'under the judge checked against people':'under the method’s own judge');
+  }
+  set('native',false);
+  btn.addEventListener('click',function(){var next=root.dataset.state==='native'?'cal':'native';root.classList.add('fx-seen');set(next,true)});
+})();
+</script>
+</section>
+<!--/EXHIBIT:collapse-->
 
   <h2>Three tables, one mechanism</h2>
   <div class="lim">
-    <li><b>An attack success rate.</b> RISE (NeurIPS 2026) re-judged published text-to-image jailbreak results.
+    <li><b>An attack success rate.</b> RISE (NeurIPS 2026) re-ran earlier text-to-image jailbreak methods and re-judged their outputs.
       Under the authors' own reward model, a curiosity attack scored <code>100.0%</code>; under a calibrated
       judge on the same outputs, <code>0.0%</code>. A DALL·E 3 result went from <code>17/33 prompts (52%)</code>
       to <code>3 images / 990 calls (0.3%)</code>.</li>
@@ -123,10 +247,12 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
   </div>
 
   <h2>What we are not claiming</h2>
-  <p><b>Not that high attack success rates come from weak instruments.</b> We found an association in this
-  corpus — papers claiming above 90% demonstrate an unwrapped baseline about half as often as papers
-  claiming less — and it is a lead from nine papers after a day of exploratory tests, not a result. It is
-  being checked at body level, where it may well turn out to be a reporting convention.</p>
+  <p><b>Not that high attack success rates come from weak instruments.</b> We thought we had found that
+  association — papers claiming above 90% seemed to demonstrate an unwrapped baseline about half as often
+  — and checking the bodies killed it. Four of the nine were not attack-success claims at all: two report
+  defence success, one a monitor's catch rate, one a clean baseline that a pattern match read as an attack
+  rate. Within attack-method papers the difference disappears. The association was a composition artefact
+  of pooling attack rates with defence rates, and it is withdrawn.</p>
   <p>We are not claiming the papers are wrong. RISE's authors did the hardest thing available: they turned
   the instrument on their own field and published the collapse. Our precision figure reproduced to a tenth
   of a point, and we published that too, next to the recall failure that moved the census upward. The claim

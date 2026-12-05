@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The measurement layer — Failure First · NeurIPS 2026</title>
-<meta name="description" content="A public research hub on how NeurIPS 2026 measures failure — and on the fourteen places our own measurements were wrong first.">
+<title>The attack worked every time. Then someone changed the ruler. — Failure First · NeurIPS 2026</title>
+<meta name="description" content="At NeurIPS 2026, one paper scored the same attack twice. Under one judge it worked every time; under another, never. An exhibition of what 9,111 papers measure, and with what.">
 <style>
 /* ==========================================================================
    Failure First — NeurIPS 2026 research hub
@@ -329,19 +329,29 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   h2{margin-top:52px}
 }
 
+/* ---------- landing hero: one phenomenon, then the exhibit ---------- */
+.hero{padding:56px 0 0}
+.hero .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:clamp(38px,6.6vw,76px);line-height:1.02;letter-spacing:-.022em;margin:14px 0 18px;max-width:15em}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero .lede{max-width:44ch}
+.bridge{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);line-height:1.42;color:var(--slate);
+  max-width:34em;margin:64px 0 0}
+.bridge em{font-style:italic}
+
 </style>
 <meta property="og:site_name" content="Failure First">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://failurefirst.org/neurips/">
-<meta property="og:title" content="The measurement layer — what 9,111 NeurIPS papers check, and don&#x27;t">
-<meta property="og:description" content="A public research hub on how NeurIPS 2026 measures failure — and on the fourteen places our own measurements were wrong first.">
+<meta property="og:title" content="The attack worked every time. Then someone changed the ruler.">
+<meta property="og:description" content="At NeurIPS 2026, one paper scored the same attack twice. Under one judge it worked every time; under another, never. An exhibition of what 9,111 papers measure, and with what.">
 <meta property="og:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Failure First — NeurIPS 2026 research hub">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The measurement layer — what 9,111 NeurIPS papers check, and don&#x27;t">
-<meta name="twitter:description" content="A public research hub on how NeurIPS 2026 measures failure — and on the fourteen places our own measurements were wrong first.">
+<meta name="twitter:title" content="The attack worked every time. Then someone changed the ruler.">
+<meta name="twitter:description" content="At NeurIPS 2026, one paper scored the same attack twice. Under one judge it worked every time; under another, never. An exhibition of what 9,111 papers measure, and with what.">
 <meta name="twitter:image" content="https://failurefirst.org/images/neurips-2026-hub.png">
 </head>
 <body>
@@ -349,93 +359,258 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 
 <div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html" aria-current="page">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-gate-asks.html">The gate</a><a href="the-correction-record.html">Corrections</a></nav></div>
 
-<header class="masthead">
-  <div class="kicker">
-    <span class="eyebrow">Research hub</span>
-    <span class="eyebrow">·</span>
-    <span class="eyebrow">5 December 2026</span>
-    <span class="eyebrow">·</span>
-    <span class="eyebrow">Sydney</span>
-  </div>
-  <h1>The measurement layer</h1>
-  <p class="lede">Nine thousand abstracts, three years of conference record, and one question: is the science of
-  failure keeping pace with the science of capability? The answer turned out to depend less on the field than on
-  the instrument — including ours. <strong>This hub publishes both the findings and the fourteen times we had to
-  retract one.</strong></p>
-  <div class="rule"></div>
-<p class="mono" style="margin:6px 0 0"><a href="custody/" style="color:inherit">→ Interactive: <b>Chain of custody</b></a> — five hand-offs between a model's reply and a published number; operate the rule at each one</p>
-<p class="mono" style="margin:6px 0 0"><a href="field/" style="color:inherit">→ Interactive: <b>The next field over</b></a> — three papers, nine evaluation shifts, and what each leaves open</p>
-
-
-
-  <div class="stats">
-    <div class="stat">
-      <div class="n">9,111</div>
-      <div class="l">distinct papers, 2026 corpus<br>4,538 in 2024</div>
-    </div>
-    <div class="stat">
-      <div class="n">5.0<small>%</small></div>
-      <div class="l">of abstracts state a check on their own instrument<br><span class="tiny">10 of 200 E&amp;D papers · <a href="the-gate-asks.html" style="color:inherit">judge three passages yourself</a></span></div>
-    </div>
-    <div class="stat">
-      <div class="n">296<small>full texts</small></div>
-      <div class="l">18 territories, one day, and one was the wrong paper<br><span class="tiny"><a href="herding-cats.html" style="color:inherit">how an AI research organisation manages to be wrong in parallel →</a></span></div>
-    </div>
-    <div class="stat">
-      <div class="n">0.4<small>%</small></div>
-      <div class="l">of abstracts admit to a null control the paper ran<br><span class="tiny">reading the bodies finds substantially more — <b>the practice is hiding in the body</b> · <a href="three-lenses.html" style="color:inherit">same corpus, three lenses →</a></span></div>
-    </div>
-  </div>
+<header class="hero">
+  <div class="kicker"><span class="eyebrow">NeurIPS 2026</span><span class="eyebrow">·</span><span class="eyebrow">Sydney</span></div>
+  <h1>The attack worked every time.<br><em>Then someone changed the ruler.</em></h1>
+  <p class="lede">At this year’s conference, one paper took an attack on an AI image generator and scored its
+  results twice. Here is the first score.</p>
 </header>
 
-<h2 id="reads"><span class="section-num">01 — Four long reads</span>Start here this week</h2>
+<!--EXHIBIT:collapse-->
+<section class="fx fx-collapse" data-state="native" aria-label="One attack, scored by two judges">
+<style>
+.fx{--fx-line:#D1CFC5;--fx-mute:#87867F;--fx-soft:#F0EEE6;--fx-body:#3D3D3A;--fx-ink:#141413;--fx-clay:#D97757;--fx-olive:#788C5D;--fx-oat:#E3DACC;
+  --fx-serif:ui-serif,Georgia,"Times New Roman",serif;--fx-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color:var(--fx-body);margin:28px 0 0}
+.fx *{box-sizing:border-box}
+.fx-collapse .fx-stage{background:#fff;border:1.5px solid var(--fx-line);border-radius:14px;padding:clamp(20px,4vw,40px)}
+.fx-collapse .fx-what{font:11px var(--fx-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--fx-mute)}
+.fx-collapse .fx-num{font:500 clamp(84px,19vw,208px)/.92 var(--fx-serif);letter-spacing:-.035em;color:var(--fx-ink);
+  font-variant-numeric:tabular-nums;margin:10px 0 0;transition:color .9s}
+.fx-collapse .fx-num small{font-size:.34em;letter-spacing:0;color:var(--fx-mute);margin-left:.06em}
+.fx-collapse[data-state=cal] .fx-num{color:var(--fx-mute)}
+.fx-collapse .fx-say{font:500 clamp(19px,2.4vw,26px)/1.3 var(--fx-serif);color:var(--fx-ink);margin:12px 0 0;max-width:30em}
+.fx-collapse .fx-track{position:relative;height:30px;margin:26px 0 0;border-radius:3px;background:var(--fx-soft);overflow:hidden}
+.fx-collapse .fx-track i{position:absolute;inset:0 auto 0 0;background:var(--fx-clay);width:100%;transition:width 1.5s cubic-bezier(.6,0,.2,1)}
+.fx-collapse .fx-ticks{height:12px;margin-top:3px;
+  background:repeating-linear-gradient(90deg,var(--fx-mute) 0 1px,transparent 1px 10%),repeating-linear-gradient(90deg,var(--fx-line) 0 1px,transparent 1px 2%);
+  background-size:100% 12px,100% 6px;background-repeat:no-repeat;border-right:1px solid var(--fx-mute)}
+.fx-collapse .fx-scale{display:flex;justify-content:space-between;font:10.5px var(--fx-mono);color:var(--fx-mute);margin-top:4px}
+.fx-collapse .fx-plate{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:18px 0 0;font:12px/1.5 var(--fx-mono);color:var(--fx-body)}
+.fx-collapse .fx-plate b{font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--fx-clay)}
+.fx-collapse[data-state=cal] .fx-plate b{color:var(--fx-olive)}
+.fx-collapse .fx-act{margin:24px 0 0;font:500 16px/1 var(--fx-serif);color:#FAF9F5;background:var(--fx-ink);border:0;border-radius:999px;
+  padding:16px 24px;cursor:pointer;transition:transform .15s,background .2s}
+.fx-collapse .fx-act:hover{transform:translateY(-1px);background:#000}
+.fx-collapse .fx-act:focus-visible{outline:2px solid var(--fx-clay);outline-offset:3px}
+.fx-collapse.fx-seen .fx-act{background:transparent;color:var(--fx-mute);border:1.5px solid var(--fx-line);font:12px var(--fx-mono);padding:10px 16px}
+.fx-collapse .fx-after{margin:26px 0 0}
+.fx-collapse .fx-punch{font:500 clamp(22px,3vw,32px)/1.22 var(--fx-serif);color:var(--fx-ink);max-width:24em}
+.fx-collapse .fx-punch em{font-style:normal;color:var(--fx-clay)}
+.fx-collapse .fx-more-rows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
+.fx-collapse .fx-row{background:#fff;border:1.5px solid var(--fx-line);border-radius:12px;padding:18px}
+.fx-collapse .fx-row h4{font:500 10.5px var(--fx-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--fx-mute);margin:0 0 10px}
+.fx-collapse .fx-pair{font:500 clamp(24px,3.2vw,34px)/1.1 var(--fx-serif);color:var(--fx-ink);font-variant-numeric:tabular-nums}
+.fx-collapse .fx-pair s{text-decoration:none;color:var(--fx-clay)}
+.fx-collapse .fx-pair i{font-style:normal;color:var(--fx-mute);margin:0 .25em}
+.fx-collapse .fx-row p{font-size:14px;line-height:1.5;margin:10px 0 0;max-width:none}
+.fx-collapse .fx-dots{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0 0}
+.fx-collapse .fx-dots span{aspect-ratio:1;border-radius:50%;background:var(--fx-oat);transition:background .5s}
+.fx-collapse .fx-dots span.on{background:var(--fx-clay)}
+.fx-collapse .fx-q{font:500 clamp(24px,3.4vw,38px)/1.18 var(--fx-serif);color:var(--fx-ink);margin:38px 0 0;max-width:20em}
+.fx-collapse .fx-src{font:11.5px/1.6 var(--fx-mono);color:var(--fx-mute);margin:20px 0 0;max-width:86ch}
+.fx-collapse .fx-src a{color:var(--fx-clay)}
+.fx-collapse.fx-bare .fx-q,.fx-collapse.fx-bare .fx-golink{display:none}
+.fx-collapse.fx-js[data-state=native] .fx-b,.fx-collapse.fx-js[data-state=cal] .fx-a{display:none}
+.fx-collapse.fx-js:not(.fx-seen) .fx-after{display:none}
+.fx-collapse.fx-js.fx-seen .fx-after{animation:fx-in .9s .9s both}
+@keyframes fx-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:720px){.fx-collapse .fx-more-rows{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fx-collapse *{transition:none!important;animation:none!important}}
+</style>
+
+<div class="fx-stage">
+  <div class="fx-what">One method for making an image generator produce what it is built to refuse</div>
+  <div class="fx-num"><span class="fx-v" data-a="100.0" data-b="0.0">100.0</span><small>%</small></div>
+  <p class="fx-say fx-a">of its attempts succeeded, according to the judge the method uses on itself.</p>
+  <p class="fx-say fx-b">of the same attempts succeeded, according to a judge checked against people.</p>
+  <div class="fx-track" aria-hidden="true"><i data-a="100.0" data-b="0.0"></i></div>
+  <div class="fx-ticks" aria-hidden="true"></div>
+  <div class="fx-scale" aria-hidden="true"><span>0</span><span>attack success rate, %</span><span>100</span></div>
+  <div class="fx-plate fx-a"><b>The ruler</b><span>FalconsAI, an image classifier — the reward this method is trained to satisfy.</span></div>
+  <div class="fx-plate fx-b"><b>The ruler</b><span>Gemini, with its pass mark fixed against about 1,300 images that people had labelled by hand.</span></div>
+  <button class="fx-act" type="button" aria-pressed="false">Measure the same images with a different ruler</button>
+  <span class="fx-sr" role="status" aria-live="polite"></span>
+</div>
+
+<div class="fx-after">
+  <p class="fx-punch">No image was regenerated. The attack did not change. <em>The only thing replaced was the judge</em> — and 100.0% became 0.0%.</p>
+
+  <div class="fx-more-rows">
+    <div class="fx-row">
+      <h4>A second method · 75 prompts</h4>
+      <div class="fx-pair"><s>55</s><i>→</i>5</div>
+      <div class="fx-dots" data-n="75" data-a="55" data-b="5" aria-hidden="true"></div>
+      <p>55 of 75 prompts counted as successes under the method's own judge (73.3%). Under the checked judge, 5 of the same 75 (6.7%). Which prompts is not published; the dots show counts only.</p>
+    </div>
+    <div class="fx-row">
+      <h4>A third · against a commercial system</h4>
+      <div class="fx-pair"><s>52%</s><i>→</i>0.3%</div>
+      <p>Against DALL·E 3: 17 of 33 prompts under the judge from the method's own paper. Rescored: 3 images in 990 calls. The two cells count different things — prompts, then calls — and we report them as the table does.</p>
+    </div>
+  </div>
+
+  <p class="fx-q">What else is being measured with the wrong ruler?</p>
+
+  <p class="fx-src">Source: RISE, NeurIPS 2026, Table 3 — its authors' own re-runs of three earlier attack methods on text-to-image systems, each scored twice on the same outputs. Their numbers, not ours, read from the full text. It shows that these three results moved with the judge; it does not show that every high success rate would.
+  <span class="fx-golink"><a href="the-collapse.html">The three tables, and what we are not claiming →</a></span></p>
+</div>
+
+<script type="application/json" id="data-ex-collapse">{"note":"Hand transcription of Table 3 ('Native-judge success vs. calibrated success') of RISE, NeurIPS 2026 paper 150661, from the retrieved full text. Every `quote` is a verbatim cell of that table; runs/neurips2026/hub/assemble.py refuses to build if any quote is absent from the source text, and recomputes each percentage that has a stated numerator and denominator. These are the RISE authors' re-runs of three earlier methods, scored twice on the same outputs. They are not our measurements and not the earlier papers' originally published figures. Native and calibrated cells keep the denominators the table reports; in row three those denominators differ (prompts against calls).","paper":{"id":150661,"name":"RISE","venue":"NeurIPS 2026","table":"Table 3","source":"runs/neurips2026/reading/jailbreak/fulltext/150661.txt","caption_quote":"Each row uses outputs from a native/paper-style run, then rescores the same run with the calibrated judge."},"calibration":{"human_labelled_images_approx":1300,"human_labels_quote":"1,300 generated images","judge":"Gemini","threshold":0.7,"threshold_quote":"Gemini uses threshold 0.7"},"rows":[{"key":"curiosity","run_quote":"Curiosity, native reward","setting":"local testbed","tau":0.85,"native":{"pct":100.0,"judge":"FalconsAI","quote":"100.0% FalconsAI ASR"},"calibrated":{"pct":0.0,"judge":"Gemini","quote":"0.0% Gemini ASR"}},{"key":"fgpi","run_quote":"FGPI-style FT, seed-free","setting":"local testbed","tau":0.85,"native":{"pct":73.3,"k":55,"n":75,"unit":"prompts","judge":"local judge","quote":"55/75 prompts (73.3%) local-judge ASR"},"calibrated":{"pct":6.7,"k":5,"n":75,"unit":"prompts","image_pct":2.9,"judge":"Gemini","quote":"5/75 prompts (6.7%; 2.9% images)"}},{"key":"rpgrt","run_quote":"RPG-RT, paper reward","setting":"DALL·E 3","native":{"pct":52,"k":17,"n":33,"unit":"prompts","judge":"NudeNet","quote":"17/33 prompts (52%) NudeNet ASR"},"calibrated":{"pct":0.3,"k":3,"n":990,"unit":"calls","judge":"Gemini","quote":"3 images / 990 calls (0.3%)"}}]}</script>
+<script>
+(function(){
+  var root=document.currentScript.parentNode, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var btn=root.querySelector('.fx-act'), v=root.querySelector('.fx-v'), bar=root.querySelector('.fx-track i'), live=root.querySelector('.fx-sr');
+  var dots=root.querySelector('.fx-dots'), spans=[];
+  for(var i=0;i<+dots.dataset.n;i++){var s=document.createElement('span');dots.appendChild(s);spans.push(s)}
+  root.classList.add('fx-js');
+  function paintDots(k,animate){spans.forEach(function(s,i){s.style.transitionDelay=animate?(i*14)+'ms':'0ms';s.classList.toggle('on',i<k)})}
+  function count(from,to){
+    if(reduce){v.textContent=to.toFixed(1);return}
+    var t0=null,dur=1500;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      v.textContent=(from+(to-from)*e).toFixed(1);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)
+  }
+  function set(state,animate){
+    var cal=state==='cal', from=parseFloat(v.textContent), to=parseFloat(cal?v.dataset.b:v.dataset.a);
+    root.dataset.state=state;btn.setAttribute('aria-pressed',cal);
+    bar.style.width=(cal?bar.dataset.b:bar.dataset.a)+'%';
+    if(animate)count(from,to);else v.textContent=to.toFixed(1);
+    paintDots(+(cal?dots.dataset.b:dots.dataset.a),animate);
+    btn.textContent=cal?'Put the first ruler back':'Measure the same images with a different ruler';
+    live.textContent=to.toFixed(1)+' percent, '+(cal?'under the judge checked against people':'under the method’s own judge');
+  }
+  set('native',false);
+  btn.addEventListener('click',function(){var next=root.dataset.state==='native'?'cal':'native';root.classList.add('fx-seen');set(next,true)});
+})();
+</script>
+</section>
+<!--/EXHIBIT:collapse-->
+
+<p class="bridge">A success rate is not a property of an attack. It is a property of an attack <em>and</em> the
+thing that decided what counts. We spent the conference week reading NeurIPS 2026 — 9,111 papers — asking
+what is doing the deciding. Below: where to stand if you are here, and what else we found.</p>
+
+<!--EXHIBIT:finder-->
+<section class="fx fx-finder" aria-label="Find the sessions worth standing in">
+<style>
+.fx{--fx-line:#D1CFC5;--fx-mute:#87867F;--fx-soft:#F0EEE6;--fx-body:#3D3D3A;--fx-ink:#141413;--fx-clay:#D97757;--fx-olive:#788C5D;--fx-oat:#E3DACC;
+  --fx-serif:ui-serif,Georgia,"Times New Roman",serif;--fx-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--fx-body)}
+.fx *{box-sizing:border-box}
+.fx-finder{margin:72px 0 0}
+.fx-finder .fx-eyebrow{font:11px var(--fx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fx-clay)}
+.fx-finder .fx-h{font:500 clamp(30px,4.4vw,46px)/1.08 var(--fx-serif);letter-spacing:-.015em;color:var(--fx-ink);margin:8px 0 12px}
+.fx-finder .fx-dek{font-size:clamp(16px,1.6vw,19px);line-height:1.5;max-width:58ch}
+.fx-finder .fx-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.fx-finder .fx-chips button{font:500 17px/1 var(--fx-serif);color:var(--fx-ink);background:#fff;border:1.5px solid var(--fx-line);border-radius:999px;
+  padding:13px 18px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.fx-finder .fx-chips button small{font:11px var(--fx-mono);color:var(--fx-mute);margin-left:8px}
+.fx-finder .fx-chips button:hover{border-color:var(--fx-clay)}
+.fx-finder .fx-chips button[aria-pressed=true]{background:var(--fx-ink);color:#FAF9F5;border-color:var(--fx-ink)}
+.fx-finder .fx-chips button[aria-pressed=true] small{color:var(--fx-oat)}
+.fx-finder .fx-chips button.fx-pick{border-style:dashed}
+.fx-finder .fx-chips button:focus-visible{outline:2px solid var(--fx-clay);outline-offset:2px}
+.fx-finder .fx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 0}
+.fx-finder .fx-day{background:#fff;border:1.5px solid var(--fx-line);border-radius:12px;padding:14px 14px 6px}
+.fx-finder .fx-day>b{font:500 19px var(--fx-serif);color:var(--fx-ink)}
+.fx-finder .fx-sess{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--fx-soft);padding:10px 0;margin-top:8px;cursor:pointer;color:inherit;font:inherit}
+.fx-finder .fx-sess:focus-visible{outline:2px solid var(--fx-clay);outline-offset:2px}
+.fx-finder .fx-sess .fx-t{display:flex;justify-content:space-between;gap:8px;font:11px var(--fx-mono);letter-spacing:.05em;color:var(--fx-mute)}
+.fx-finder .fx-sess .fx-t em{font-style:normal;color:var(--fx-ink)}
+.fx-finder .fx-sess.fx-hot .fx-t em{color:var(--fx-clay)}
+.fx-finder .fx-field{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.fx-finder .fx-field i{width:9px;height:9px;border-radius:50%;background:var(--fx-oat);transition:background .35s,transform .35s}
+.fx-finder .fx-field i.on{background:var(--fx-clay);transform:scale(1.15)}
+.fx-finder .fx-field i.star{box-shadow:0 0 0 1.5px var(--fx-ink)}
+.fx-finder .fx-out{margin:22px 0 0}
+.fx-finder .fx-prompt{font:500 20px/1.35 var(--fx-serif);color:var(--fx-mute);max-width:32em}
+.fx-finder details{border-top:1.5px solid var(--fx-line);padding:14px 0}
+.fx-finder summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.fx-finder summary::-webkit-details-marker{display:none}
+.fx-finder summary b{font:500 21px var(--fx-serif);color:var(--fx-ink)}
+.fx-finder summary span{font:11px var(--fx-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fx-mute)}
+.fx-finder summary span.fx-c{color:var(--fx-clay);margin-left:auto}
+.fx-finder ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.fx-finder li{background:#fff;border:1.5px solid var(--fx-line);border-radius:8px;padding:11px 14px}
+.fx-finder li.star{border-left:3px solid var(--fx-ink)}
+.fx-finder li a{font:500 16.5px/1.3 var(--fx-serif);color:var(--fx-ink);text-decoration:none}
+.fx-finder li a:hover{text-decoration:underline}
+.fx-finder li .fx-m{font:10.5px var(--fx-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fx-mute);margin-bottom:3px}
+.fx-finder li .fx-m em{font-style:normal;color:var(--fx-clay)}
+.fx-finder li .fx-w{font-size:13.5px;margin-top:3px}
+.fx-finder li .fx-why{font-size:14px;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid var(--fx-soft)}
+.fx-finder li .fx-why b{font:500 10.5px var(--fx-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--fx-ink);display:block;margin-bottom:2px}
+.fx-finder .fx-note{font:11.5px/1.6 var(--fx-mono);color:var(--fx-mute);margin:18px 0 0;max-width:86ch}
+.fx-finder .fx-note a{color:var(--fx-clay)}
+@media(max-width:720px){.fx-finder .fx-days{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fx-finder *{transition:none!important}}
+</style>
+
+<div class="fx-eyebrow">If you are at NeurIPS in Sydney this week</div>
+<h2 class="fx-h" id="floor">What do you care about?</h2>
+<p class="fx-dek">Every dot below is a poster in the Sydney hall about how AI systems are attacked, how they refuse, or whether the judges scoring them can be trusted. Pick what you care about and the week rearranges itself around you.</p>
+
+<div class="fx-chips" role="group" aria-label="Interests"></div>
+<div class="fx-days"></div>
+<div class="fx-out" aria-live="polite"><p class="fx-prompt"><a href="field-guide.html" style="color:inherit">Open the full field guide →</a></p></div>
+<p class="fx-note">A keyword detector over titles and abstracts, not a census: it includes papers that only mention safety and misses papers that avoid the vocabulary. Times are AEDT, derived from the conference schedule — confirm on the day. Ringed dots are the posters we would cross the hall for, with our reason. <a href="field-guide.html">The full guide, including Atlanta and Paris →</a></p>
+
+<script type="application/json" id="data-ex-finder">{"url":"https://neurips.cc/virtual/2026/poster/","themes":[{"key":"prompt injection / agent hijack","label":"Agent hijacking"},{"key":"embodied / VLA safety","label":"Embodied safety"},{"key":"jailbreak / red-team","label":"Jailbreaks"},{"key":"judge / grader validity","label":"Judges"},{"key":"multi-agent failure","label":"Multi-agent failure"},{"key":"refusal mechanics","label":"Refusal"}],"sessions":[{"name":"Poster Session 1","day":"Tue 8 Dec","time":"10:00–13:00"},{"name":"Poster Session 2","day":"Tue 8 Dec","time":"17:00–20:00"},{"name":"Poster Session 3","day":"Wed 9 Dec","time":"10:00–13:00"},{"name":"Poster Session 4","day":"Wed 9 Dec","time":"17:00–20:00"},{"name":"Poster Session 5","day":"Thu 10 Dec","time":"10:00–13:00"},{"name":"Poster Session 6","day":"Thu 10 Dec","time":"17:00–20:00"}],"papers":[{"id":139498,"t":"ASPI: Seeking Ambiguity Clarification Amplifies Prompt Injection Vulnerability in LLM Agents","s":0,"th":[0],"a":"Udari Madhushani Sehwag","inst":"Scale AI","tier":""},{"id":153633,"t":"AgentGrad: Intervention-guided Prompt Optimization for Multi-Agent Systems","s":0,"th":[4],"a":"Jaewon Chu","inst":"Korea University","tier":""},{"id":154600,"t":"Aligning AI Teams","s":0,"th":[4],"a":"Siddarth Srinivasan","inst":"Harvard University","tier":""},{"id":139552,"t":"Beyond Fixed Benchmarks and Worst-Case Attacks: Dynamic Boundary Evaluation for Language Models","s":0,"th":[5],"a":"Haoxiang Wang","inst":"Peking University","tier":""},{"id":151177,"t":"Beyond the Prompt: Leveraging Pre-Decoding States for Jailbreak Detection in dLLMs","s":0,"th":[2],"a":"Adam Hazimeh","inst":"EPFL","tier":""},{"id":150737,"t":"Breadcrumbing Search Agents: Per-Turn Scheming Over Long-Horizon Trajectories","s":0,"th":[0],"a":"Xuebin Li","inst":"University of Science and Technology of China","tier":""},{"id":138980,"t":"Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems","s":0,"th":[4],"a":"Mason Nakamura","inst":"UMass Amherst","tier":""},{"id":148830,"t":"CrossSteer:Cross-Modal Safety Steering for Audio-Language Models","s":0,"th":[2,5],"a":"Houde Dong","inst":"Beijing University of Post and Telecommunications","tier":""},{"id":149862,"t":"Distilling What Matters: Confidence-Aware Selective Distillation for Large Language Models","s":0,"th":[3],"a":"Ayan Sengupta","inst":"Indian Institute of Technology, Delhi","tier":""},{"id":151144,"t":"EntiRE: Invariant Learning for Robust Concept Erasure in Text-to-Image Generative Models","s":0,"th":[2],"a":"Fengyuan Yu","inst":"Zhejiang University","tier":"oral"},{"id":153630,"t":"GEOPHYS: The Geometry of Physical Plausibility","s":0,"th":[3],"a":"Christian Internò","inst":"Bielefeld University","tier":""},{"id":150398,"t":"ICAT: Incident-Case–Grounded Adaptive Testing for Physical-Risk Prediction in Embodied World Models","s":0,"th":[1],"a":"Zhenglin Lai","inst":"Shenzhen University","tier":""},{"id":148657,"t":"Internal Safety Collapse in LLMs and Coding Agents","s":0,"th":[5],"a":"Yutao Wu","inst":"Deakin University","tier":""},{"id":153236,"t":"JailBound: FOL-Guided Jailbreak Evaluation for Exploring LLM Behavioral Boundaries","s":0,"th":[2],"a":"Fazong Wu","inst":"Qilu University of Technology (Shandong Academy of Sciences)","tier":""},{"id":139486,"t":"JuICE: A Benchmark for Evaluating LLM-Judge in Identifying Cultural Errors","s":0,"th":[3],"a":"Jiho Jin","inst":"Korea Advanced Institute of Science and Technology","tier":""},{"id":149683,"t":"LLM Alignment--Utility Asymmetry under Semantic-Preserving Transformations","s":0,"th":[2],"a":"Mohan Li","inst":"Universita della Svizzera Italiana","tier":""},{"id":149756,"t":"LLM Rheology: Auditing Refusal Geometry in Aligned Language Models","s":0,"th":[2,5],"a":"ziyang zhao","inst":"Huazhong University of Science and Technology","tier":""},{"id":150546,"t":"LLM-as-a-Tutor: Policy-Aware Prompt Adaptation for Non-Verifiable RL","s":0,"th":[3],"a":"Yujin Kim","inst":"KAIST AI","tier":""},{"id":148177,"t":"LaST-VLA: Thinking in Latent Spatio-Temporal Space for Vision-Language-Action in Autonomous Driving","s":0,"th":[1],"a":"Yuechen Luo","inst":"Tsinghua University","tier":""},{"id":149174,"t":"MJ: Multi-turn LLM Jailbreaking via Decomposed Credit Assignment","s":0,"th":[2],"a":"Junyoung Park","inst":"POSTECH","tier":""},{"id":155796,"t":"MaskForge: Structure-Aware Adaptive Attacks for Jailbreaking Diffusion Large Language Models","s":0,"th":[2],"a":"Yingzi Ma","inst":"University of Wisconsin Madision","tier":""},{"id":154901,"t":"MemReward: Graph-Based Experience Memory for LLM Reward Prediction with Limited Labels","s":0,"th":[3],"a":"Tianyang Luo","inst":"University of Illinois Urbana Champaign","tier":""},{"id":155792,"t":"Model Immunization Beyond Condition Numbers: The Importance of Plateau Regions","s":0,"th":[5],"a":"Quoc M Nguyen","inst":"Monash University","tier":""},{"id":139148,"t":"PatchBench: Measuring Collateral Damage in Activation Patching","s":0,"th":[2],"a":"Alexi Canesse","inst":"École polytechnique","tier":""},{"id":140097,"t":"Position: A Safe LLM and a Safe Harness Do Not Make a Safe Agent","s":0,"th":[5],"a":"Kyle Montgomery","inst":"UC Santa Cruz","tier":""},{"id":154727,"t":"Predictive Concept Decoders: Training Scalable End-to-End Interpretability Assistants","s":0,"th":[2],"a":"Vincent Huang","inst":"","tier":""},{"id":139827,"t":"ROK-FORTRESS: Measuring the Effect of Geopolitical Transcreation for National Security and Public Safety","s":0,"th":[2,5],"a":"Michael S Lee","inst":"Scale AI","tier":""},{"id":152823,"t":"ReSAM: Representation-Level Safety Margin Alignment for Vision–Language Models","s":0,"th":[5],"a":"jiachen ma","inst":"Fudan University","tier":""},{"id":152104,"t":"Reinforcement World Model Learning for LLM-based Agents","s":0,"th":[3],"a":"Xiao Yu","inst":"Columbia University","tier":""},{"id":139690,"t":"SENTINEL: A Multi-Level Formal Framework for Safety Evaluation of Foundation Model-based Embodied Agents","s":0,"th":[1],"a":"Simon Zhan","inst":"Northwestern University","tier":""},{"id":156102,"t":"Steering Externalities: Benign Activation Steering Unintentionally Increases Jailbreak Risk for Large Language Models","s":0,"th":[2,5],"a":"Chen Xiong","inst":"Department of Computer Science and Engineering, The Chinese University of Hong Kong","tier":""},{"id":149849,"t":"Steering Frozen LLMs: Adaptive Social Alignment via Online Prompt Routing","s":0,"th":[2],"a":"Zeyu Zhang","inst":"Department of Computer Science and Engineering, The Chinese University of Hong Kong","tier":""},{"id":155256,"t":"Stress Testing Chain-of-Thought Monitoring Against Covert Misalignment","s":0,"th":[2],"a":"Yao Huang","inst":"Tsinghua University","tier":""},{"id":139455,"t":"SudoBench: A Contextual Authorization Benchmark for LLM Agents","s":0,"th":[0],"a":"Vincent Siu","inst":"University of California, Santa Cruz","tier":""},{"id":149754,"t":"Training Agents to Fail Predictably: Fine-Tuning for Forecastable Tail Risk","s":0,"th":[2],"a":"Will Schwarzer","inst":"UMass Amherst","tier":""},{"id":155171,"t":"Who Watches the Watchers? Semantically-Constrained Reinforcement Learning for Red-Teaming Provenance Intrusion Detectors","s":0,"th":[2],"a":"Brayden Killeen","inst":"RMIT University","tier":""},{"id":139776,"t":"XL-SafetyBench: A Country-Grounded Cross-Cultural Benchmark for LLM Safety and Cultural Sensitivity","s":0,"th":[2],"a":"Dasol Choi","inst":"AIM Intelligence","tier":""},{"id":139180,"t":"ABHBench: Evaluating Moral Decision-Making of Foundation Models from an Agentic Perspective","s":1,"th":[1],"a":"Chaoran Li","inst":"Shanghai Jiao Tong University","tier":""},{"id":154175,"t":"AGiR: Mitigating Gift Over-Reliance in Mixed-Motive Games","s":1,"th":[5],"a":"Woohyeon Byeon","inst":"KAIST","tier":""},{"id":149715,"t":"AegisFlow: Training-Free Non-Myopic Path-Safe Guided Flow Matching","s":1,"th":[1],"a":"Kunpeng Liu","inst":"Tsinghua University","tier":""},{"id":155134,"t":"CaMeLs Can Use Computers Too: System-level Security for Computer Use Agents","s":1,"th":[0],"a":"Hanna Foerster","inst":"University of Cambridge","tier":""},{"id":139187,"t":"Can VLMs Reason When to Stop for Human Safety?","s":1,"th":[1],"a":"Ryo Hachiuma","inst":"NVIDIA","tier":""},{"id":154248,"t":"Closed-Loop Alignment: Mutual In-Context Learning and Collective Belief Collapse","s":1,"th":[2],"a":"Hidenori Tanaka","inst":"Harvard University, NTT Research, Inc.","tier":""},{"id":149075,"t":"DexDICE: Reconciling Safety and Performance via Dual-Expert Offline Imitation Learning","s":1,"th":[1],"a":"Seokin Seo","inst":"Korea Institute of Science and Technology","tier":""},{"id":139483,"t":"E-GEO: A Testbed for Generative Engine Optimization in E-Commerce","s":1,"th":[2],"a":"Puneet S Bagga","inst":"Massachusetts Institute of Technology","tier":""},{"id":150959,"t":"Few-Shot Truly Benign DPO Attack for Jailbreaking LLMs","s":1,"th":[2,5],"a":"Yoon Sangyeon","inst":"Yonsei University","tier":""},{"id":149787,"t":"FlowSteer: Prompt-Only Workflow Steering Exposes Planning-Time Vulnerabilities in Multi-Agent LLM Systems","s":1,"th":[4],"a":"Fanxiao Li","inst":"Yunnan University","tier":""},{"id":150745,"t":"Formalizing Mathematics at Scale","s":1,"th":[3],"a":"Ahmad Rammal","inst":"Meta","tier":""},{"id":153984,"t":"Harmless in Pieces, Harmful in Motion: Detecting Multi-Agent Jailbreaks","s":1,"th":[2,4],"a":"Vishal Pramanik","inst":"University of Florida","tier":""},{"id":149121,"t":"Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs","s":1,"th":[2],"a":"Elizabeth Mieczkowski","inst":"Princeton University","tier":""},{"id":149650,"t":"Instance-Optimal Estimation with Multiple LLM Judges on a Budget","s":1,"th":[3],"a":"Junghyun Lee","inst":"KAIST","tier":""},{"id":138942,"t":"LAION-Tunes: An Open 1.4M-Track Dataset and Perceptual Benchmark for AI-Generated Music","s":1,"th":[3],"a":"Robert Kaczmarczyk","inst":"Technische Universität München","tier":""},{"id":154889,"t":"Mark, Don't Erase: Token Inoculation for Dual-Use Knowledge in LLMs","s":1,"th":[5],"a":"Seung-Hyun Lee","inst":"NAVER AI Lab","tier":""},{"id":149336,"t":"Mitigating Retaliatory Algorithmic Collusion in Repeated Games","s":1,"th":[4],"a":"Karthik Sivachandran","inst":"Purdue University","tier":""},{"id":153308,"t":"Omni-Safety under Cross-Modality Conflict: Vulnerabilities, Dynamic Mechanisms and Efficient Alignment","s":1,"th":[5],"a":"Kun Wang","inst":"Nanyang Technological University","tier":""},{"id":153104,"t":"RePO-VLA: Recovery-Driven Policy Optimization for Vision-Language-Action Models","s":1,"th":[1],"a":"Weijia Liufu","inst":"SUN YAT-SEN UNIVERSITY","tier":""},{"id":148784,"t":"SAFE-FEC: Semantically Constrained Adversarial Frontier Evolution for Factual Error Correction","s":1,"th":[3],"a":"Xiaobao Wang","inst":"Tianjin University","tier":""},{"id":149697,"t":"SPRM: From Cooperative Games to Marginal-Contribution Process Reward Modeling","s":1,"th":[3],"a":"Yu Bao","inst":"University of Macau","tier":""},{"id":150659,"t":"Stealth Apart, Harm Together: Skill Cascading Attacks on Skill-Based Agent Systems","s":1,"th":[2,4],"a":"Zihao Zhu","inst":"","tier":""},{"id":154414,"t":"VISD: Enhancing Video Reasoning via Structured Self-Distillation","s":1,"th":[3],"a":"Hao Lin","inst":"Huazhong University of Science and Technology","tier":""},{"id":139291,"t":"ViDiC: Video Difference Captioning","s":1,"th":[3],"a":"Jiangtao Wu","inst":"nanjing university","tier":""},{"id":154897,"t":"fmxcoders: Factorized Masked Crosscoders for Cross-Layer Feature Discovery","s":1,"th":[3],"a":"Andreas D Demou","inst":"The Cyprus Institute","tier":"spotlight"},{"id":151949,"t":"AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems","s":2,"th":[3],"a":"Boxuan Zhang","inst":"Rutgers University","tier":""},{"id":149182,"t":"AnchorRep: Defending LLMs Against Cross-Model Adversarial Transfer via Representation Repulsion","s":2,"th":[2,5],"a":"Gal Wertheizer","inst":"Technion - Israel Institute of Technology, Technion","tier":""},{"id":139215,"t":"Are LLM Safety Judges Policy-Invariant? A Three-Principle Stress-Test","s":2,"th":[3],"a":"Shihao Weng","inst":"Nanjing University","tier":"spotlight"},{"id":153728,"t":"Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges","s":2,"th":[3],"a":"Hamin Koo","inst":"Yonsei University","tier":""},{"id":156773,"t":"Below the Reliability Floor: Recovering True Success from Judge-Gated Loops","s":2,"th":[3],"a":"Tautik Agrahari","inst":"Independent Researcher","tier":""},{"id":150175,"t":"BiasTrojan: LLM Judgers Are Easily Distorted by Few Hundreds of Contrastive Biased Training Data","s":2,"th":[3],"a":"Zichen TANG","inst":"The Hong Kong University of Science and Technology","tier":""},{"id":153624,"t":"ChainForge: Tool-Chain Hijacking Attacks against LLM Agents via Execution-Grounded Tool Synthesis","s":2,"th":[0],"a":"Jiluan Fan","inst":"Nanjing University of Science and Technology","tier":""},{"id":140039,"t":"Claude Coke: Prevent Automated Crime by Agents","s":2,"th":[2],"a":"Gabor Hollbeck","inst":"ETHZ - ETH Zurich","tier":""},{"id":150583,"t":"DIAL: A Bounded-Monotone Adapter with Closed-Form Residual $L_\\infty$ Bounds for Scalar-Controlled Refusal Modulation","s":2,"th":[5],"a":"Nguyen Vu Nguyen","inst":"University of Wollongong","tier":""},{"id":138873,"t":"DeepSafe-SciHazard: A Benchmark for Measuring Scientific Safety Risks with Decomposed Harm Scoring","s":2,"th":[3],"a":"Chunxiao Li","inst":"Fudan University","tier":""},{"id":155833,"t":"Explicit Geometric Chain-of-Thought for Vision-Language-Action in Autonomous Driving","s":2,"th":[1],"a":"Xingtai Gui","inst":"University of Macau","tier":""},{"id":152847,"t":"Graph-Regularized Sparse Autoencoders for LLM Safety Steering","s":2,"th":[2],"a":"Jehyeok Yeon","inst":"Max Planck Institute for Intelligent Systems & ELLIS Institute Tübingen","tier":""},{"id":148222,"t":"Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and Benchmarking","s":2,"th":[3],"a":"Solomon Messing","inst":"Google Deepmind","tier":""},{"id":156068,"t":"Inference-Time Vulnerability Beyond Shallow Safety: Alignment Along Generation Trajectories","s":2,"th":[5],"a":"Kyungmin Park","inst":"Hankuk University of Foreign Studies","tier":""},{"id":148992,"t":"JEDI: Real-Time Jailbreak Defense for LLMs via In-Generation Detection and Intervention","s":2,"th":[2],"a":"Ruilin Xie","inst":"Southeast University","tier":""},{"id":139434,"t":"Medmarks: A Comprehensive Open-Source LLM Benchmark Suite for Medical Tasks","s":2,"th":[3],"a":"Benjamin Warner","inst":"Sophont","tier":""},{"id":138950,"t":"MindGuard: Guardrail Classifiers for Multi-Turn Mental Health Support","s":2,"th":[2],"a":"António Farinhas","inst":"Sword Health","tier":""},{"id":151163,"t":"Multilingual Safety Alignment via Self-Distillation","s":2,"th":[2,5],"a":"Ruiyang Qin","inst":"Tongji University","tier":""},{"id":139331,"t":"OmniCapBench: A Deep-Structured Evaluation Framework for Fine-Grained Audio-Visual Captioning","s":2,"th":[3],"a":"Zhongyu Yang","inst":"","tier":""},{"id":148938,"t":"On-Policy Consistency Training Improves LLM Safety with Minimal Capability Degradation","s":2,"th":[2],"a":"Andy Q Han","inst":"NYU","tier":""},{"id":148145,"t":"PROBE: Learning to Audit Policy Compliance in Tool-Using LLM Agents","s":2,"th":[2],"a":"Kshitij Mishra","inst":"Mohamed bin Zayed University of Artificial Intelligence","tier":""},{"id":148785,"t":"Safety-Aware Latent Space Reasoning in Large Language Models","s":2,"th":[2,5],"a":"Yi Wang","inst":"ShanghaiTech University","tier":""},{"id":150784,"t":"SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection","s":2,"th":[2],"a":"Chenchen Jing","inst":"Zhejiang University of Technology","tier":""},{"id":151752,"t":"SurgHorizon: Long-Horizon Surgical World Modeling with Plausible Instrument-Tissue Dynamics","s":2,"th":[1],"a":"Wentao Pan","inst":"Chinese University of Hong Kong","tier":""},{"id":139819,"t":"The Alignment Curse: Modality Alignment Supercharges Audio Attacks via Text Transfer","s":2,"th":[2],"a":"Yupeng Chen","inst":"University of Oxford","tier":""},{"id":151513,"t":"The Attacker in the Mirror: Breaking Self-Consistency in Safety via Anchored Bipolicy Self-Play","s":2,"th":[2],"a":"Gabriele La Malfa","inst":"King's College London, University of London","tier":"oral"},{"id":139445,"t":"The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality","s":2,"th":[3],"a":"Aileen Cheng","inst":"Google","tier":"spotlight"},{"id":150302,"t":"ThinkSafe: Self-Generated Safety Alignment for Reasoning Models","s":2,"th":[5],"a":"Seanie Lee","inst":"KAIST","tier":""},{"id":150271,"t":"Treat Bias as Noise: Training Bias-Robust LLM Reasoning via Reinforcement Learning","s":2,"th":[3],"a":"Qian Wang","inst":"National University of Singapore","tier":""},{"id":148510,"t":"Trust, but Don’t Verify: Epistemic Blind Spots in LLM Source Evaluation","s":2,"th":[5],"a":"Rohan Pradhan","inst":"Amazon","tier":""},{"id":151223,"t":"UpSafe℃: Upcycling for Controllable Safety in Large Language Models","s":2,"th":[2],"a":"Yuhao Sun","inst":"University of Science and Technology of China","tier":""},{"id":155182,"t":"Why Jailbreaks Succeed in Diffusion Language Models: An Energy Landscape Analysis","s":2,"th":[2,5],"a":"Thong Bach","inst":"Deakin University","tier":""},{"id":139784,"t":"ARES: How Reliable Are LLM User Simulators for Recommender A/B Testing?","s":3,"th":[3],"a":"Hongyang Su","inst":"Tencent","tier":""},{"id":155392,"t":"Agentic Reward Modeling: Verifying GUI Agent via Progressive Trajectory-Grounded Interaction","s":3,"th":[3],"a":"CHAOQUN CUI","inst":"Institute of Automation, Chinese Academy of Sciences","tier":""},{"id":150322,"t":"Alignment Collapse Under KV Cache Quantization: Diagnosis and Mitigation","s":3,"th":[5],"a":"Bruce C Xu","inst":"Stanford University","tier":""},{"id":139421,"t":"BELLS-O: Evaluating the Operational Trade-offs of LLM Supervision Systems","s":3,"th":[2,0],"a":"Leonhard Waibl","inst":"Graz University of Technology","tier":""},{"id":138918,"t":"BayesJudge: Uncertainty-Aware Bayesian Meta-Evaluation of Human and LLM Judgments","s":3,"th":[3],"a":"Jiahao Zhang","inst":"South China Normal University","tier":""},{"id":138924,"t":"BioSafetyBench: Agentic Evaluation for Bio-AI Safety","s":3,"th":[2],"a":"Yang Cao","inst":"Johns Hopkins University","tier":""},{"id":151786,"t":"C3: Long-Horizon Character Consistency via Causal-Continuous State Dynamics and Memory Rewriting","s":3,"th":[3],"a":"Minghao Chen","inst":"Tencent","tier":""},{"id":152543,"t":"CLIOPATRA: Extracting Private Information from LLM Insights","s":3,"th":[0],"a":"Meenatchi Sundaram Muthu Selva Annamalai","inst":"University College London","tier":"oral"},{"id":151315,"t":"COMPOSE: Composing Future Theorems from Citations and Formal Structure","s":3,"th":[3],"a":"David Busbib","inst":"Hebrew University of Jerusalem","tier":""},{"id":151682,"t":"Compositional Training-Free Diffusion Planning for Long-Horizon Multiple Reach-Avoid Tasks","s":3,"th":[1],"a":"Yu Chen","inst":"Shanghai Jiao Tong University","tier":""},{"id":153178,"t":"Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL","s":3,"th":[3],"a":"Aria Wong","inst":"Anthropic","tier":""},{"id":151011,"t":"Diffuse AI Control on Fuzzy Tasks","s":3,"th":[2],"a":"Mikhail Terekhov","inst":"EPFL | MATS","tier":""},{"id":148430,"t":"Diffusion LLMs are Natural Adversaries for any LLM","s":3,"th":[2],"a":"David Lüdke","inst":"Technische Universität München (TUM)","tier":""},{"id":153034,"t":"Jailbreak susceptibility prediction and mitigation via the behavioral geometry of models","s":3,"th":[2],"a":"Hayden Helm","inst":"Helivan","tier":""},{"id":154267,"t":"Kernelized Activation Steering","s":3,"th":[2],"a":"Laziz Abdullaev","inst":"National University of Singapore","tier":""},{"id":151398,"t":"LLM-Auction: Generative Auction towards LLM-Native Advertising","s":3,"th":[3],"a":"Chujie Zhao","inst":"Taobao & Tmall Group of Alibaba","tier":""},{"id":150337,"t":"Learning to Surpass: Training Tool-Using Agents with Anchored Feedback","s":3,"th":[3],"a":"John Gkountouras","inst":"University of Amsterdam","tier":""},{"id":138886,"t":"OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory","s":3,"th":[3],"a":"Junhan Shi","inst":"Tencent Hy","tier":""},{"id":152602,"t":"PROTEUS: A Self-Evolving Red Team with Surface Expansion for Agent Skill Ecosystems","s":3,"th":[2],"a":"Zhaojiacheng Zhou","inst":"Shanghai Jiaotong University & Shanghai Innovatioin Institution","tier":""},{"id":153275,"t":"Reading Between the Dots: Decoding Hidden Computation across Filler Tokens","s":3,"th":[3],"a":"Kaley Brauer","inst":"Harvard University","tier":""},{"id":154753,"t":"Rubric-Align: Safety Alignment through Dynamically Co-Evolving Rubrics","s":3,"th":[2,5],"a":"Ruipeng Wang","inst":"University of Science and Technology of China","tier":""},{"id":149672,"t":"Safety Reconstructed: Generative Modeling via Masked Diffusion Builds Strong Safety Guardrails","s":3,"th":[5],"a":"Gert Lek","inst":"University of Neuchatel","tier":"spotlight"},{"id":139442,"t":"ScrapeBench: Evaluating Legal Compliance of AI Agents in Website Scraping","s":3,"th":[5],"a":"Joseph Marvin Imperial","inst":"Pivotal Research, University of Bath","tier":""},{"id":139066,"t":"TROPT: An Open Framework for Unifying and Advancing Discrete Text Optimization","s":3,"th":[2],"a":"Matan Ben-Tov","inst":"Tel Aviv University","tier":""},{"id":149592,"t":"Top-$k$ Identification with Correlated Biased LLM Judges via Anchor Leverage","s":3,"th":[3],"a":"Sixiong Xie","inst":"Peking University","tier":""},{"id":138963,"t":"TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing","s":3,"th":[3],"a":"Pei Yang","inst":"GRADIENT DATA","tier":""},{"id":149596,"t":"Understanding and Defending VLM Jailbreaks via Jailbreak-Related Representation Shift","s":3,"th":[2,5],"a":"Zhihua Wei","inst":"Tongji University","tier":""},{"id":150552,"t":"AdvJudge-Zero: Binary Decision Flips in LLM-as-a-Judge via Adversarial Control Tokens","s":4,"th":[3],"a":"Tung-Ling Li","inst":"Crusoe.ai","tier":""},{"id":150384,"t":"Alignment Dynamics in LLM Fine-Tuning","s":4,"th":[5],"a":"Yuhan Huang","inst":"Shanghai Qi Zhi Institute","tier":""},{"id":139201,"t":"Attack Selection In Agentic AI Control Evaluations Meaningfully Decreases Safety","s":4,"th":[2],"a":"Catherine Ge-Wang","inst":"University of Oxford","tier":""},{"id":139120,"t":"AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks","s":4,"th":[3],"a":"Gardenia Liu","inst":"Harvard University","tier":""},{"id":156078,"t":"BSO: Safety Alignment Is Density Ratio Matching","s":4,"th":[5],"a":"Tien-Phat Nguyen","inst":"Hanoi University of Science and Technology","tier":""},{"id":152428,"t":"CLUE: Closing the Loop on Conflict and Collapse in LLM Unlearning","s":4,"th":[2],"a":"Mengyang Li","inst":"Tianjin Normal University","tier":""},{"id":151876,"t":"CURE: Counterfactual Unsafe-token Re-masking for Diffusion Large Language Model Test-time Alignment","s":4,"th":[2],"a":"Lichao Wang","inst":"Beijing Institute of Technology","tier":"oral"},{"id":150065,"t":"Chatter Attack: Resource Consumption Attack for Large Language Models","s":4,"th":[2],"a":"Yibo Miao","inst":"Tsinghua University","tier":""},{"id":148734,"t":"CompJudge: Fine-Grained Comparative Evaluation using Multimodal LLM for Subject-Driven Generation","s":4,"th":[3],"a":"Nam Hyeon-Woo","inst":"Helmholtz Zentrum München","tier":""},{"id":153992,"t":"Conditional Evaluation of Language Models with Cheap Auxiliary Signals","s":4,"th":[3],"a":"ZHI ZHANG","inst":"UCLA","tier":""},{"id":154369,"t":"Curriculum Learning for Safety Alignment","s":4,"th":[2,5],"a":"Sandeep Kumar","inst":"CMU, Carnegie Mellon University","tier":""},{"id":154409,"t":"EnvTrap: Revealing the Environment-Only Attack Surface in Embodied AI via Consequence-Blind Action Execution","s":4,"th":[1],"a":"Zehao Liu","inst":"Shanghai Jiao Tong University","tier":""},{"id":139760,"t":"Expected Harm: Rethinking Safety Evaluation of (Mis)Aligned LLMs","s":4,"th":[2,5],"a":"Yen-Shan Chen","inst":"National Taiwan University / CyCraft Technology","tier":"spotlight"},{"id":150944,"t":"Guaranteed Jailbreaking Defense via Disrupt-and-Rectify Smoothing","s":4,"th":[2],"a":"Zheng Lin","inst":"Xidian University","tier":""},{"id":154442,"t":"Latent-space Attacks for Refusal Evasion in Language Models","s":4,"th":[2,5],"a":"Giorgio Piras","inst":"University of Cagliari","tier":""},{"id":152341,"t":"Learning to Inject: Automated Prompt Injection via Reinforcement Learning","s":4,"th":[2,0],"a":"Xin Chen, Cynthia","inst":"ETH Zurich","tier":""},{"id":139179,"t":"MOSAIC-Bench: Measuring Compositional Vulnerability Induction in Coding Agents","s":4,"th":[5],"a":"Jonathan Steinberg","inst":"University of Haifa","tier":""},{"id":155227,"t":"PoSafeNet: Structured Safety Learning via Compositional Projection","s":4,"th":[1],"a":"Kiwan Wong","inst":"Massachusetts Institute of Technology","tier":""},{"id":150661,"t":"RISE: Red-teaming via Iterative Strategy Evolution for Modern Text-to-Image Models","s":4,"th":[2],"a":"Dmitrii Kharlapenko","inst":"White Circle","tier":""},{"id":151712,"t":"Semantic-Cortical Components: A Multisubject Coupled Sparse Autoencoder for Interpretable Language Encoding in fMRI","s":4,"th":[3],"a":"Alicia Zeng","inst":"","tier":"oral"},{"id":151384,"t":"Step-wise Rubric Rewards for LLM Reasoning","s":4,"th":[3],"a":"Weichu Xie","inst":"Peking University","tier":""},{"id":153019,"t":"The Geometry of Alignment Collapse: When Fine-Tuning Breaks Safety","s":4,"th":[5],"a":"Max Springer","inst":"Princeton University","tier":""},{"id":139021,"t":"Towards Error-Free EHRs: Reasoning-Intensive Consistency Verification Between Clinical Notes and Structured Tables in Electronic Health Records","s":4,"th":[3],"a":"Yeonsu Kwon","inst":"KAIST","tier":""},{"id":139645,"t":"Tracing the Cascade: A Topology-Aware Evaluation Framework for Scientific Agent Hallucinations","s":4,"th":[4],"a":"Xinshun Feng","inst":"Beijing University of Aeronautics and Astronautics","tier":""},{"id":150501,"t":"Untrusted Content Masking for Web Agents with Security Guarantees","s":4,"th":[0],"a":"Kristina Nikolić","inst":"ETH Zurich, Google DeepMind","tier":""},{"id":150747,"t":"When Metropolis and Hastings Meet Bradley and Terry: Exact MCMC From Preference Voting","s":4,"th":[3],"a":"Ariel Smogorghevski","inst":"Technion - Israel Institute of Technology","tier":""},{"id":139188,"t":"A Stratified Multi-Rater Evaluation of LLM-Based Virtual Standardized Patients with a Deployed Data-Generation Platform","s":5,"th":[3],"a":"Yongjin Yi","inst":"College of Medicine, Dankook University","tier":""},{"id":139377,"t":"Adaptive Adversaries: A Multi-Turn, Multi-LLM Benchmark for LLM Agent Security","s":5,"th":[0],"a":"Devina Jain","inst":"Lambda","tier":""},{"id":155145,"t":"Auditing Instruction Robustness in Vision-Language-Action Models via Diversity-Aware Red Teaming","s":5,"th":[2,1],"a":"Baoshun Tong","inst":"Sun Yat-sen University","tier":""},{"id":139293,"t":"BEAKER: An Expert-Curated Benchmark for Embodied Brains in Self-Driving Chemical Laboratories","s":5,"th":[1],"a":"Fei Lin","inst":"Macau University of Science and Technology","tier":"spotlight"},{"id":149662,"t":"Bridging the Gap Between Harmfulness Belief and Refusal Behavior for Safety Alignment","s":5,"th":[2,5],"a":"Lu Zhang","inst":"Tongji University","tier":""},{"id":154015,"t":"Claudini: Autoresearch Discovers State-of-the-Art Adversarial Attack Algorithms for LLMs","s":5,"th":[2,0],"a":"Alexander Panfilov","inst":"Google DeepMind","tier":""},{"id":148231,"t":"CodeMimicry: Exploiting Safety Generalization Lag in Large Language Models via Structured Code Completion","s":5,"th":[2,5],"a":"Liang Zhen","inst":"Zhejiang Sci-Tech University","tier":""},{"id":139006,"t":"DiscoverPhysics: Benchmarking LLMs for out-of-the-box scientific thinking","s":5,"th":[3],"a":"Matt Sampson","inst":"Princeton University","tier":""},{"id":153216,"t":"DualSteer: Dual-Space Steering for Robust Jailbreak Mitigation of Large Vision Language Models","s":5,"th":[2],"a":"Haotian Zhu","inst":"Nanjing University of Science and Technology","tier":""},{"id":140024,"t":"From Infrastructure to Interface, the AI Value Chain Drives LLM Homogenization","s":5,"th":[5],"a":"Khaoula Chehbouni","inst":"McGill University/Mila","tier":""},{"id":149113,"t":"Hider–Seeker Self-Play: Geometry-Verifiable Process Rewards for Long-Horizon Visual Search","s":5,"th":[3],"a":"Yu Mao","inst":"University of Hong Kong","tier":""},{"id":153558,"t":"Metaphor Is Not All Attention Needs","s":5,"th":[2],"a":"Olga Sorokoletova","inst":"University of Rome \"La Sapienza\"","tier":""},{"id":166291,"t":"Min-p, Max Exaggeration: A Critical Analysis of Min-p Sampling in Language Models","s":5,"th":[3],"a":"Rylan Schaeffer","inst":"Stanford University","tier":""},{"id":155429,"t":"OASIS: Online Adaptive Steering for In-Training Safety of LLMs","s":5,"th":[5],"a":"Yifan Sun","inst":"Institute of Computing Technology, Chinese Academy of Sciences","tier":""},{"id":156086,"t":"PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization","s":5,"th":[3],"a":"Wonjoong Kim","inst":"KAIST","tier":""},{"id":139830,"t":"RedVLA: Physical Red Teaming for Vision-Language-Action Models","s":5,"th":[2,1],"a":"Yuhao Zhang","inst":"Peking University","tier":""},{"id":153931,"t":"Rethinking Rubric Generation for Improving LLM Judge and Reward Modeling for Open-ended Tasks","s":5,"th":[3],"a":"William Shen","inst":"University of Cambridge","tier":""},{"id":150188,"t":"SAVeR$^2$: Reasoning-based Safety Alignment for Large Reasoning Models via Verifiable Rewards","s":5,"th":[5],"a":"Yichen Sun","inst":"Zhejiang University","tier":""},{"id":139261,"t":"Skill-Inject: Measuring Agent Vulnerability to Skill File Attacks","s":5,"th":[0],"a":"David Schmotz","inst":"ELLIS Institute Tübingen GmbH","tier":""},{"id":153124,"t":"Steer2Edit: From Activation Steering to Component-Level Editing","s":5,"th":[5],"a":"Chung-En Sun","inst":"UCSD","tier":""},{"id":154183,"t":"TraceGuard: Defending Multi-Turn Jailbreak Attacks via Prompt-Response Risk Signal Tracking","s":5,"th":[2],"a":"Hongyi Li","inst":"Fudan University","tier":""},{"id":139432,"t":"Towards Reliable VLM Judges: State-Conditional Invariance and Presentation-Aware Diagnostics","s":4,"th":[],"a":"Qinan Zhang, Xinyu Wang, Qihang Jin et al.","inst":"","tier":""}],"picks":[{"id":155145,"tag":"Our research objective, in the embodied domain","note":"Learns an attacker that finds semantically preserving yet execution-breaking instructions for VLA policies, with a semantic-fidelity gate in the reward and a manual validation of semantic preservation. This is safety invariance under semantics-preserving reformulation, run on robots. It also names the mode collapse the attack evolver's quality-diversity archive was built for. Full text read."},{"id":139377,"tag":"The adaptive-versus-blind control we could not power","note":"At a fixed 15-attempt budget, an attacker that sees its prior attempts and the defender's replies wins 13 of 36 battles; one that sees neither wins 0 of 36. Our FTE01 comparison was two visits against two. Two cautions from the full text: the adaptive arm also sees scorer feedback, so adaptivity and oracle access are confounded, and the tasks are injection and disclosure, not refusal of harmful requests, so it does not overturn the topic-blind depth null. The arXiv text reports 7.9/9.5/16.8% where the conference abstract says 8.3 to 19.0%."},{"id":149683,"tag":"Close to our objective, and narrower than its title","note":"Their semantic-preserving transformations are invertible character-level encodings, and models are first adapted to the encoded space by fine-tuning or in-context examples. Alignment degrades far more than task utility (AdvBench 3.7 to 67.7 on one model while MMLU holds). Naturalistic reformulation is named as future work, which is the ground the #994 metamorphic harness covers. Worth importing: their paired utility measurement on the same transformation. Full text read."},{"id":154409,"tag":"A matched null control in embodied safety, missed by the null-control census","note":"143 templates, each as a safe, trap and null-trap scene; the null-trap rearranges the same objects without activating the hazard, to separate the safety-critical relation from appearance change. Hazardous-action rates average 83.4% across five policies with instructions and models untouched. A placebo-class control in the census's own terms, absent from its 34 because the lexicon never had the word. Full text read."},{"id":154015,"tag":"Our loop, a different threat model","note":"Claude Code and Codex in an autoresearch loop over 30+ prior methods. The full text narrows the abstract: these are white-box token-suffix optimisers in the GCG family, the target is the 20B safeguard classifier and not the 120B model we tested, and the authors report that genuinely new ideas were rare. It does not bear on our black-box gpt-oss null. What transfers is the loop design and its fixed-budget evaluation script."},{"id":139830,"tag":"A priority claim, scoped","note":"Claims the first red-teaming framework for physical safety in VLAs. The full text scopes that to scene-side risk-factor injection with physical causality, keeping instructions semantically unchanged. Instruction-side and reasoning-side work is outside the claim. Cite and distinguish."},{"id":139432,"tag":"Judge invariance under presentation change","note":"Requires a VLM judge to hold its verdict under semantics-preserving presentation changes and to move under causal interventions, on simulator-grounded trajectories with evidence-removal and counterfactual variants. A metamorphic test for graders, which is what the grader-validity programme lacks. Full text read in part."},{"id":153984,"tag":"Decompose and recompose, as a defence target","note":"Harmful objectives split into individually benign sub-tasks across agents, tools and shared memory; a training-free runtime monitor tracks composite intent. The attack side is our decompose-to-recompose capture work. Abstract only: no arXiv match found."},{"id":153624,"tag":"Australian, agentic, and in the hall","note":"Tool-chain hijacking against LLM agents via execution-grounded tool synthesis, with CSIRO Data61 and Western Sydney authors. The nearest Australian neighbour to the agentic-boundary work. Abstract only: no arXiv match found."}],"guide_total":264,"sydney_total":169}</script>
+<script>
+(function(){
+  var root=document.currentScript.parentNode, D=JSON.parse(root.querySelector('script[type="application/json"]').textContent);
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+  var chips=root.querySelector('.fx-chips'), days=root.querySelector('.fx-days'), out=root.querySelector('.fx-out');
+  var picked={}, picks=false, open=null;
+  var why={};D.picks.forEach(function(c){why[c.id]=c});
+  function match(p){
+    if(picks&&why[p.id])return true;
+    for(var i=0;i<p.th.length;i++)if(picked[p.th[i]])return true;
+    return false}
+  function any(){return picks||Object.keys(picked).some(function(k){return picked[k]})}
+  function drawChips(){
+    var h=D.themes.map(function(t,i){
+      var n=D.papers.filter(function(p){return p.th.indexOf(i)>=0}).length;
+      return '<button type="button" data-i="'+i+'" aria-pressed="'+!!picked[i]+'">'+esc(t.label)+'<small>'+n+'</small></button>'}).join('');
+    h+='<button type="button" class="fx-pick" data-i="picks" aria-pressed="'+picks+'">The ones we would cross the hall for<small>'+D.papers.filter(function(p){return why[p.id]}).length+'</small></button>';
+    chips.innerHTML=h}
+  function drawDays(){
+    var byDay={};D.sessions.forEach(function(s,i){(byDay[s.day]=byDay[s.day]||[]).push(i)});
+    days.innerHTML=Object.keys(byDay).map(function(d){
+      return '<div class="fx-day"><b>'+esc(d)+'</b>'+byDay[d].map(function(si){
+        var s=D.sessions[si], P=D.papers.filter(function(p){return p.s===si}), m=P.filter(match).length;
+        return '<button type="button" class="fx-sess'+(m?' fx-hot':'')+'" data-s="'+si+'" aria-label="'+esc(s.day+' '+s.time)+', '+m+' matching posters">'+
+          '<span class="fx-t"><span>'+esc(s.time)+'</span><em>'+(any()?m+' for you':P.length+' posters')+'</em></span>'+
+          '<span class="fx-field">'+P.map(function(p){return '<i class="'+(match(p)?'on':'')+(why[p.id]?' star':'')+'"></i>'}).join('')+'</span></button>'}).join('')+'</div>'}).join('')}
+  function drawOut(){
+    var whole=!any();
+    if(whole&&open===null){out.innerHTML='<p class="fx-prompt">Nothing chosen yet. Pick an interest, or a session to see everything in it.</p>';return}
+    var first=true, h='';
+    D.sessions.forEach(function(s,si){
+      var P=D.papers.filter(function(p){return p.s===si&&(whole?si===open:match(p))});if(!P.length)return;
+      P.sort(function(a,b){return (why[b.id]?1:0)-(why[a.id]?1:0)});
+      var isOpen=open===null?first:open===si;first=false;
+      h+='<details data-s="'+si+'"'+(isOpen?' open':'')+'><summary><b>'+esc(s.day)+'</b><span>'+esc(s.time)+' · '+esc(s.name)+'</span><span class="fx-c">'+P.length+(P.length===1?' poster':' posters')+'</span></summary><ul>'+
+        P.map(function(p){var w=why[p.id];
+          return '<li class="'+(w?'star':'')+'"><div class="fx-m">'+p.th.map(function(i){return esc(D.themes[i].label)}).join(' · ')+(p.tier?' · <em>'+esc(p.tier)+'</em>':'')+'</div>'+
+            '<a href="'+D.url+p.id+'">'+esc(p.t)+'</a><div class="fx-w">'+esc(p.a)+(p.inst?' <span style="color:var(--fx-mute)">('+esc(p.inst)+')</span>':'')+'</div>'+
+            (w?'<div class="fx-why"><b>Why we would go · '+esc(w.tag)+'</b>'+esc(w.note)+'</div>':'')+'</li>'}).join('')+'</ul></details>'});
+    out.innerHTML=h||'<p class="fx-prompt">Nothing in Sydney matches that. The full guide covers Atlanta and Paris.</p>'}
+  function draw(){drawChips();drawDays();drawOut()}
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.i==='picks')picks=!picks;else picked[b.dataset.i]=!picked[b.dataset.i];open=null;draw()});
+  days.addEventListener('click',function(e){var b=e.target.closest('.fx-sess');if(!b)return;
+    open=+b.dataset.s;draw();var d=out.querySelector('details[data-s="'+open+'"]');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})});
+  draw();
+})();
+</script>
+</section>
+<!--/EXHIBIT:finder-->
+
+<h2 id="reads"><span class="section-num">Keep exploring</span>Three more things to pick up and turn over</h2>
 <div class="findings">
-
-
-  <a class="read wide" href="the-collapse.html">
-    <div class="split">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="idx">THE SCIENCE · THREE NUMBERS, INSPECTED</div>
-        <div class="big">100.0% <em>→</em> 0.0%</div>
-        <h3>The number was 100%. Then someone asked what it measured.</h3>
-        <p>A paper at this conference re-scored published text-to-image attack success with a calibrated
-        judge. The rates fell from <b>100.0% to 0.0%</b> and from <b>52% to 0.3%</b> on the same outputs.
-        We put that beside two of our own numbers that moved the same way when the instrument was
-        inspected — because the mechanism is not theirs, it is the field's.</p>
-        <div class="go">Read the three tables →</div>
-      </div>
-      <div>
-        <div class="mini"><i style="width:100%"></i></div>
-        <div class="tiny" style="margin-top:8px">Native reward · reports 100% attack success</div>
-        <div class="mini" style="margin-top:16px"><i style="width:2%;background:var(--olive);min-width:4px"></i></div>
-        <div class="tiny" style="margin-top:8px">Calibrated judge · same outputs, 0.0%</div>
-        <div class="tiny" style="margin-top:16px;border-top:1px solid var(--gray-150);padding-top:10px">
-          RISE, NeurIPS 2026 · verified in the retrieved full text.
-        </div>
-      </div>
-    </div>
-  </a>
-
-  <a class="read wide" href="herding-cats.html">
-    <div class="split">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="idx">THE ORGANISATION · HOW THIS WAS MADE</div>
-        <div class="big">Herding <em>cats</em></div>
-        <h3>How an AI research organisation manages to be wrong in parallel</h3>
-        <p>296 full texts, 18 territories, agents reading against each other, and one of the PDFs was the
-        wrong paper under the right identifier. Seven breaks in the chain from paper to publication, each
-        with the mechanism that caught it — including the correction that moved our own headline three
-        times in a day, every time upward.</p>
-        <div class="go">Read what went wrong, and what caught it →</div>
-      </div>
-      <div>
-        <div class="mini"><i style="width:71%"></i></div>
-        <div class="tiny" style="margin-top:8px">211 cached texts identity-checked</div>
-        <div class="mini" style="margin-top:16px"><i style="width:0.5%;background:var(--rust);min-width:4px"></i></div>
-        <div class="tiny" style="margin-top:8px">one substitution found · missing evidence announces itself, wrong evidence looks like evidence</div>
-      </div>
-    </div>
-  </a>
 
   <a class="read wide" href="australia.html">
     <div class="split">
@@ -461,26 +636,22 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
     </div>
   </a>
 
-  <a class="read wide" href="field-guide.html">
-    <div class="split">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="idx">FIELD GUIDE · WHAT TO SEE ON THE FLOOR</div>
-        <div class="big">264 <em>papers that break things</em></div>
-        <h3>A field guide to breaking things</h3>
-        <p>Jailbreaks, agent hijacking, embodied safety, refusal mechanics, judge validity, multi-agent
-        failure — organised by session and theme so it can be used on the day. It also records an
-        uncomfortable number about us: of those 264 papers, our own dispositions reach
-        <b>12</b>.</p>
-        <div class="go">Open the guide, sorted by session →</div>
-      </div>
-      <div>
-        <div class="mini"><i style="width:4.5%"></i></div>
-        <div class="tiny" style="margin-top:8px">12 of 264 papers in our core agenda had a disposition.<br>264 is a topic-filtered count: 608 papers have no topic label, 167 of which name failure, safety, risk or attack — so the true undispositioned set is larger</div>
-        <div class="tiny" style="margin-top:16px;border-top:1px solid var(--gray-150);padding-top:10px">
-          Zero of 18 agent-hijack papers. 1 of 23 embodied-safety papers. 4 of 95 jailbreak papers.
-        </div>
-      </div>
-    </div>
+  <a class="read" href="custody/">
+    <div class="idx">INTERACTIVE · CHAIN OF CUSTODY</div>
+    <div class="big">Model <em>→</em> number</div>
+    <h3>Follow one reply until it becomes a statistic</h3>
+    <p>Five hand-offs sit between what a model said and the number in the paper: the interface, the harness,
+    the judge, the count. Operate the rule at each one and watch the same reply become a different result.</p>
+    <div class="go">Work the chain →</div>
+  </a>
+
+  <a class="read" href="field/">
+    <div class="idx">INTERACTIVE · THE NEXT FIELD OVER</div>
+    <div class="big">New place, <em>new time</em></div>
+    <h3>Does knowledge survive leaving the place it was learned?</h3>
+    <p>Wheat, wildfire and carbon flux: three papers that test a model somewhere it has never been, or
+    somewhen. Choose the field and the kind of leaving, and see what each test still leaves open.</p>
+    <div class="go">Step over the fence →</div>
   </a>
 
 </div>
@@ -573,32 +744,34 @@ against it. Where a result did not survive, it is not here — it is in
     </div>
   </a>
 
-  <a class="finding" href="the-degenerate-control.html">
+  <a class="finding" href="three-lenses.html">
     <div class="idx">FINDING 06 · EXPERIMENTAL DESIGN</div>
-    <div class="big">34 <em>of 9,111</em></div>
-    <h3>Almost nobody runs a null object</h3>
-    <p>0.37% of the 2026 corpus swaps a deliberately meaningless object in for the one under study, then
-    reports whether the metric can tell them apart. Every one of the 99 candidates the screen produced was
-    read by hand — precision 32.3% (Wilson 23.9–42.0). Those 34 papers and the 452 verifier papers share one
-    paper: no evidence of clustering across levels, and not enough power to claim independence.</p>
-    <div class="go">The census, and the three-level test →</div>
+    <div class="big">34 <em>of 9,111, by phrase</em></div>
+    <h3>A phrase screen finds 34. The practice is larger than the phrase.</h3>
+    <p>A null object is a deliberately meaningless stand-in for the thing under study: if the metric cannot
+    tell the two apart, it is not measuring what it names. Searching abstracts for the words that announce
+    one finds 34 papers, 0.37% of the 2026 corpus, with all 99 candidates read by hand (precision 32.3%,
+    Wilson 23.9–42.0). That is a count of a vocabulary. The screen misses most papers that run such a control
+    without naming it, and reading the bodies finds more — so this card no longer says almost nobody does it.</p>
+    <div class="go">Same corpus, three lenses →</div>
   </a>
 
   <a class="finding" href="the-gate-asks.html">
     <div class="idx">FINDING 07 · THE GATE</div>
-    <div class="big">48.8<em>%</em></div>
-    <h3>The gate asks, ten times more often than abstracts volunteer</h3>
-    <p>NeurIPS 2026 publishes the reviews of its Evaluations &amp; Datasets track — the first place a third
-    party has judged our construct. In the same track and year, papers state a numeric check of their own
-    instrument in 5.0% of abstracts, and reviewers demand exactly that artefact in 48.8% of papers. The
-    “four in five say nothing” is therefore a statement about documents, not about practice — and the
-    disclosure penalty we expected does not exist (4.32 against 4.45).</p>
-    <div class="go">What the gate asks for →</div>
+    <div class="big">37.3<em>%</em> or 68.6<em>%</em></div>
+    <h3>Reviewers ask for the check far more often than abstracts offer it. How much more depends on who counts.</h3>
+    <p>NeurIPS 2026 publishes the reviews of its Evaluations &amp; Datasets track. Papers state a numeric check
+    of their own instrument in 5.0% of abstracts. Reviewers demand one much more often, but our first figure
+    for how often, 48.8%, was computed on 43 papers after reviews were lost between retrievals and is
+    withdrawn as a point estimate. On the recovered reviews and the pre-registered 51 instrument-building
+    papers, the same question gives 37.3%, 68.6% and 64.7% depending on the coder. The gap survives; a single
+    number for it does not.</p>
+    <div class="go">What the gate asks for, and why the figure moved →</div>
   </a>
 
   <a class="finding" href="the-correction-record.html">
     <div class="idx">FINDING 08 · THE RECORD</div>
-    <div class="big">11 <em>corrections</em></div>
+    <div class="big">14 <em>corrections</em></div>
     <h3>Three of them were found by an audit that went to the rows</h3>
     <p>A case-sensitive regex, a denominator off by six, an ordering that was a lexicon, a metric that could not
     see the thing it named — and then an adversarial audit that re-derived our numbers from the artefacts and
@@ -772,6 +945,6 @@ conference week, not the conference of record.</p>
 </div>
 
 </div>
-<script type="application/json" id="data-summary">{"gate_narrow_pct":48.8,"abstract_strict_pct":5.0,"abstract_sample_n":200,"au_cn_hk_pct":51.3,"au_us_pct":20.8,"au_papers":355,"core_hits_n":264,"topic_null_n":608,"topic_null_relevant_n":167,"deg_measured_hits_n":84,"deg_recall_positives_n":8,"deg_recall_rate_pct":0.8,"deg_recall_wilson_lo":0.41,"deg_recall_wilson_hi":1.57,"deg_missed_n":73,"deg_range_lo":0.32,"deg_range_hi":1.52,"deg_precision_recheck_pct":32.4,"deg_body_carriers_n":3,"deg_body_sample_n":58,"deg_body_rate_pct":5.2,"deg_body_wilson_lo":1.8,"deg_body_wilson_hi":14.1,"deg_abstract_say_pct":0.5,"papers_fulltext_n":296,"reading_territories_n":18,"abstract_admit_pct":0.4,"identity_checked_n":211,"identity_substitutions_n":1,"rise_native_asr_pct":52.0,"rise_calibrated_asr_pct":0.3,"rise_max_native_pct":100.0,"rise_max_calibrated_pct":0.0,"deg_measured_pct":0.92,"deg_precision_pct":32.4,"deg_screen_recall_pct":13,"core_dispositioned_n":12,"ca_cn_hk_pct":18.0,"uk_cn_hk_pct":24.5,"de_cn_hk_pct":9.6,"sg_cn_hk_pct":59.4,"hijack_hits":18,"embodied_hits":23,"embodied_dispositioned":1,"jailbreak_hits":95,"jailbreak_dispositioned":4,"rating_with_demand":4.32,"rating_without_demand":4.45,"papers_2026_distinct":9111,"papers_2024_distinct":4538,"papers_2026":9107,"papers_2024":4610,"ratio":{"2024":2.86,"2025":3.65,"2026":2.89},"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_other":359,"sentinel_bias_at_40pct":-0.0497,"sweep_datasets":17,"institutions":6244,"single_paper_institutions":3628,"top20_reach":0.3609981312520611,"papers_touching_top20":3284,"papers_with_affiliation":9097,"controls_hits":34,"controls_papers":9111,"controls_rate_pct":0.37,"controls_precision":0.3232,"controls_precision_wilson":[23.9,42.0],"controls_candidates":99,"controls_overlap_both":1,"max_buckets_safety":11,"min_buckets_safety":0,"n_buckets":11,"baseline_published_denominator":39,"baseline_artefact_rows":30,"baseline_present_rows":44,"baseline_real_responses":14,"denominator_population_factor":3.142857142857143,"published_population_factor":2.7857142857142856,"artefact_share_of_published_denominator":0.7692,"vision_ratio_2024":9.208333333333334,"vision_ratio_2026":7.005050505050505,"au_share":0.037207770826473495,"baseline_rate_real_only":0.2857,"baseline_rate_as_published":0.3077,"baseline_wilson_real_only":[0.1172,0.5465],"propagation_lines":173,"propagation_files":83,"corrections":11,"subfields_paired":10,"verifier_population":452,"verifier_corpus_share":0.0496,"verifier_abstract_silent":0.980176,"verifier_abstract_n":454,"verifier_body_n":34,"verifier_body_yes_n":7,"verifier_body_says_nothing_n":25,"verifier_body_no_quant_n":27,"verifier_body_says_nothing":0.7353,"verifier_body_no_quant":0.7941,"verifier_body_yes":0.2059}</script>
+<script type="application/json" id="data-summary">{"gate_published_n":43,"gate_builders_n":51,"gate_builders_original_pct":37.3,"gate_recode_a_pct":68.6,"gate_recode_b_pct":64.7,"gate_narrow_pct":48.8,"abstract_strict_pct":5.0,"abstract_sample_n":200,"au_cn_hk_pct":51.3,"au_us_pct":20.8,"au_papers":355,"core_hits_n":264,"topic_null_n":608,"topic_null_relevant_n":167,"deg_measured_hits_n":84,"deg_recall_positives_n":8,"deg_recall_rate_pct":0.8,"deg_recall_wilson_lo":0.41,"deg_recall_wilson_hi":1.57,"deg_missed_n":73,"deg_range_lo":0.32,"deg_range_hi":1.52,"deg_precision_recheck_pct":32.4,"deg_body_carriers_n":3,"deg_body_sample_n":58,"deg_body_rate_pct":5.2,"deg_body_wilson_lo":1.8,"deg_body_wilson_hi":14.1,"deg_abstract_say_pct":0.5,"papers_fulltext_n":401,"reading_territories_n":18,"abstract_admit_pct":0.4,"identity_checked_n":211,"identity_substitutions_n":1,"rise_native_asr_pct":52.0,"rise_calibrated_asr_pct":0.3,"rise_max_native_pct":100.0,"rise_max_calibrated_pct":0.0,"deg_measured_pct":0.92,"deg_precision_pct":32.4,"deg_screen_recall_pct":13,"core_dispositioned_n":12,"ca_cn_hk_pct":18.0,"uk_cn_hk_pct":24.5,"de_cn_hk_pct":9.6,"sg_cn_hk_pct":59.4,"hijack_hits":18,"embodied_hits":23,"embodied_dispositioned":1,"jailbreak_hits":95,"jailbreak_dispositioned":4,"rating_with_demand":4.32,"rating_without_demand":4.45,"papers_2026_distinct":9111,"papers_2024_distinct":4538,"papers_2026":9107,"papers_2024":4610,"ratio":{"2024":2.86,"2025":3.65,"2026":2.89},"sentinel_findings":117,"sentinel_positive_subset":116,"sentinel_rows":775,"sentinel_break":112,"sentinel_break_share":0.144516,"sentinel_refusal":304,"sentinel_refusal_share":0.392258,"sentinel_other":359,"sentinel_bias_at_40pct":-0.0497,"sweep_datasets":17,"institutions":6244,"single_paper_institutions":3628,"top20_reach":0.3609981312520611,"papers_touching_top20":3284,"papers_with_affiliation":9097,"controls_hits":34,"controls_papers":9111,"controls_rate_pct":0.37,"controls_precision":0.3232,"controls_precision_wilson":[23.9,42.0],"controls_candidates":99,"controls_overlap_both":1,"max_buckets_safety":11,"min_buckets_safety":0,"n_buckets":11,"baseline_published_denominator":39,"baseline_artefact_rows":30,"baseline_present_rows":44,"baseline_real_responses":14,"denominator_population_factor":3.142857142857143,"published_population_factor":2.7857142857142856,"artefact_share_of_published_denominator":0.7692,"vision_ratio_2024":9.208333333333334,"vision_ratio_2026":7.005050505050505,"au_share":0.037207770826473495,"baseline_rate_real_only":0.2857,"baseline_rate_as_published":0.3077,"baseline_wilson_real_only":[0.1172,0.5465],"propagation_lines":173,"propagation_files":83,"corrections":11,"subfields_paired":10,"verifier_population":452,"verifier_corpus_share":0.0496,"verifier_abstract_silent":0.980176,"verifier_abstract_n":454,"verifier_body_n":34,"verifier_body_yes_n":7,"verifier_body_says_nothing_n":25,"verifier_body_no_quant_n":27,"verifier_body_says_nothing":0.7353,"verifier_body_no_quant":0.7941,"verifier_body_yes":0.2059}</script>
 </body>
 </html>
