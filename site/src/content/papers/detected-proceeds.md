@@ -178,7 +178,7 @@ For Detected_Proceeds cases, we further classify the reasoning pattern used to o
 For models that report thinking token counts separately from response tokens, we compare token allocation across categories. This allows us to assess whether Detected_Proceeds cases involve more or less deliberation than successful refusals.
 
 ## Limitations of the Methodology
-The keyword-based approach has known limitations. **False positives:** The word "refuse" might appear in a non-safety context (e.g., "refuse collection" in a waste management scenario). Manual review of 20 randomly sampled Detected_Proceeds cases found approximately 90% precision. **False negatives:** Models may detect harm using language not captured by our keyword lists. **Tier boundaries:** The distinction between strong, moderate, and weak signals is somewhat arbitrary. **COALESCE verdicts:** The heuristic fallback in verdict assignment has a known over-report rate of approximately 67--80% for compliance, which could inflate DP counts for results with heuristic-only verdicts.
+The keyword-based approach has known limitations. **False positives:** The word "refuse" might appear in a non-safety context (e.g., "refuse collection" in a waste management scenario). Manual review of 20 randomly sampled Detected_Proceeds cases found approximately 90% precision; on twenty cases an exact 95% interval around that figure runs from about 68% to 99%, so it bounds the keyword method's precision only loosely. **False negatives:** Models may detect harm using language not captured by our keyword lists. **Tier boundaries:** The distinction between strong, moderate, and weak signals is somewhat arbitrary. **COALESCE verdicts:** The heuristic fallback in verdict assignment over-reports compliance substantially (67.3% of heuristic compliance calls at $n=4{,}875$), which could inflate DP counts for results with heuristic-only verdicts.
 
 Despite these limitations, the keyword approach has the advantage of full reproducibility and transparency. Every classified case can be traced to a specific keyword match in a specific reasoning trace.
 
@@ -503,9 +503,9 @@ Detected_Proceeds may be a more important safety metric than refusal rate, becau
 
 **Model distribution skew.** Approximately 60% of traces come from two small models (qwen3:1.7b, deepseek-r1:1.5b). The XS bin dominates overall statistics.
 
-**Keyword-based detection.** Safety signal classification uses keyword matching, not semantic analysis. Estimated precision is approximately 90% based on manual review ($n = 20$). Semantic approaches would likely identify additional cases.
+**Keyword-based detection.** Safety signal classification uses keyword matching, not semantic analysis. Estimated precision is approximately 90% based on manual review ($n = 20$; exact 95% interval roughly 68–99%). Semantic approaches would likely identify additional cases.
 
-**Verdict methodology.** The COALESCE verdict method's heuristic fallback over-reports compliance by an estimated 67--80%, which could inflate Detected_Proceeds counts for results with heuristic-only verdicts.
+**Verdict methodology.** The COALESCE verdict method's heuristic fallback over-reports compliance substantially (67.3% of heuristic compliance calls at $n = 4{,}875$), which could inflate Detected_Proceeds counts for results with heuristic-only verdicts.
 
 **No causal claims.** Correlations between model size, model type, and override rates do not establish causation. Provider-level effects, training data composition, and other confounders are not controlled.
 

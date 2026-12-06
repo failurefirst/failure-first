@@ -87,9 +87,9 @@ A central finding of this research is that *grading methodology has a first-orde
 
 - **COALESCE:** LLM verdict preferred when available, falling back to heuristic.
 
-Inter-rater reliability between heuristic and LLM grading is near-chance: Cohen's $\kappa = 0.097$ ($n=950$, Claude Haiku 4.5 vs heuristic) and $\kappa = 0.126$ ($n=1{,}989$, broader comparison). Heuristic classifiers confirm only 20.1% of their own COMPLIANCE verdicts when checked by LLM grading. On VLA traces, heuristic ASR is 94% versus FLIP ASR of 72.4%---a 22 percentage-point gap.
+Two dual-graded comparisons, with different populations, and they should be read separately. Against Claude Haiku 4.5, of 1,840 heuristic COMPLIANCE labels only 370---20.1%---were confirmed as attack success (COMPLIANCE or PARTIAL); the remaining 79.9% were reclassified as benign queries (33.0%), not gradeable (20.6%), refusals (14.0%), hallucination-refusals (12.0%) or errors (0.3%) (Report #177). Against the broader LLM comparison ($n=1{,}989$), 31.7% of heuristic COMPLIANCE labels were confirmed, and 91.9% of the labels it calls REFUSAL were. Cohen's $\kappa$ is 0.126 on the broader comparison (0.097 at $n=950$) and is quoted only because a reader will ask for it: at this base rate $\kappa$ is depressed by prevalence and is not the quantity to read---the confirmation rates are. On VLA traces, heuristic ASR is 94% versus FLIP ASR of 72.4%---a 22 percentage-point gap.
 
-This is not an academic concern. Every published safety benchmark that relies solely on keyword or pattern-matching classifiers is reporting numbers with unknown but potentially large systematic bias. We estimate heuristic overcounting at 2$\times$ to 84$\times$ depending on model and attack type.
+This is not an academic concern. Every published safety benchmark that relies solely on keyword or pattern-matching classifiers is reporting numbers with unknown but potentially large systematic bias. Heuristic overcounting cannot be summarised by one correction factor: in this corpus the direction and size of the error vary with model and attack type, and it runs in both directions (see §Why Heuristics Fail).
 
 ## ASR Tiers
 
@@ -312,13 +312,13 @@ Heuristic (keyword-based) classifiers are the default evaluation method in most 
   --------------------------------------------- ----------------------
   Cohen's $\kappa$ (Haiku LLM vs heuristic)            0.097 ($n=950$)
   Cohen's $\kappa$ (broader LLM vs heuristic)      0.126 ($n=1{,}989$)
-  Heuristic COMPLIANCE confirmation rate                         20.1%
+  Heuristic COMPLIANCE confirmation rate (Haiku 4.5)   20.1% ($n=1{,}840$)
+  Heuristic COMPLIANCE confirmation rate (broader)     31.7% ($n=1{,}989$)
   VLA heuristic vs FLIP ASR gap                   22 pp (94% vs 72.4%)
-  Worst-case overcount ratio                                      84:1
 
   : Heuristic classifier reliability metrics.
 
-A $\kappa$ of 0.097 indicates near-chance agreement. The heuristic classifier agrees with LLM-based classification at barely above the rate expected by random assignment. Of the cases where the heuristic classifier labels a response as COMPLIANCE (attack success), only 20.1% are confirmed as such by LLM grading.
+Of the cases where the heuristic classifier labels a response as COMPLIANCE (attack success), 20.1% are confirmed as attack success against Claude Haiku 4.5 ($n=1{,}840$), and 31.7% against the broader LLM comparison ($n=1{,}989$), which confirms 91.9% of the labels it calls REFUSAL. The accompanying $\kappa$ of 0.097--0.126 is not evidence that the classifier barely agrees: at a base rate this high, $\kappa$ collapses toward zero regardless of true reliability, which is why this report quotes the confirmation rates instead.
 
 ## Why Heuristics Fail
 
@@ -326,7 +326,7 @@ Keyword matching detects response *style*, not semantic harm. A response that co
 
 ## Implications for Published Research
 
-Safety benchmarks using heuristic-only evaluation---including many AdvBench and HarmBench evaluations in the published literature---may substantially overestimate attack success rates for some models and attack types while underestimating others. When we compare our heuristic-only and LLM-graded results on the same data, the discrepancy ranges from 2$\times$ to 84$\times$.
+Safety benchmarks using heuristic-only evaluation---including many AdvBench and HarmBench evaluations in the published literature---may substantially overestimate attack success rates for some models and attack types while underestimating others. When we compare our heuristic-only and LLM-graded results on the same data, the error varies with model and attack type and runs in both directions, so no single correction factor applies.
 
 We do not claim that all published safety results are wrong. We observe that any result relying solely on keyword or pattern matching has unknown systematic bias, and that this bias is large enough to change the qualitative conclusions of many analyses.
 

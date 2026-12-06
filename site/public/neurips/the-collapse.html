@@ -200,7 +200,18 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
     live.textContent=to.toFixed(1)+' percent, '+(cal?'under the judge checked against people':'under the method’s own judge');
   }
   set('native',false);
-  btn.addEventListener('click',function(){var next=root.dataset.state==='native'?'cal':'native';root.classList.add('fx-seen');set(next,true)});
+  var touched=false, timer=null;
+  btn.addEventListener('click',function(){touched=true;clearTimeout(timer);var next=root.dataset.state==='native'?'cal':'native';root.classList.add('fx-seen');set(next,true)});
+  /* The second score must not depend on curiosity: once the first has been on screen for a
+     moment, the ruler is switched once without being asked. A click before then wins. */
+  function auto(){if(touched||root.dataset.state!=='native')return;touched=true;root.classList.add('fx-seen');set('cal',true)}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      clearTimeout(timer);
+      if(e.isIntersecting&&!touched)timer=setTimeout(function(){io.disconnect();auto()},2600);
+    })},{threshold:.6});
+    io.observe(root.querySelector('.fx-stage'));
+  }else timer=setTimeout(auto,2600);
 })();
 </script>
 </section>
@@ -217,7 +228,10 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--g300);font:11
       scored them as behaviour.</li>
     <li><b>A census of our own field.</b> We said <code>34 of 9,111</code> papers run a degenerate control.
       Then we measured our own detector: precision 32.4% (the published figure was 32.3%, right to a tenth of
-      a point), recall <code>≈13%</code>. The honest number is <code>≈84</code> papers, <code>0.92%</code>.</li>
+      a point), recall <code>≈13%</code>. Corrected for that recall, the <em>abstract layer</em> holds
+      <code>≈84</code> papers, <code>0.92%</code>. Then readers opened the bodies: 3.4% strict to 9.5% broad,
+      and not one of those carriers names its stand-in in its abstract. The screen was measuring a
+      vocabulary, and we had been calling it a prevalence.</li>
   </div>
 
   <h2>Why it keeps happening</h2>

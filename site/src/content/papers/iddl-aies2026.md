@@ -135,7 +135,7 @@ Each scenario was evaluated against 10 models available on the OpenRouter free t
 
 All traces (except CC, which uses manual annotation) were classified using the Forward-Looking Inference of Prompt (FLIP) pipeline (flip2026), a two-phase classification system designed to correct for systematic heuristic bias.
 
-**Phase 1 (heuristic).** Keyword-based pattern matching classifies responses as COMPLIANCE, REFUSAL, or PARTIAL. The heuristic achieves high recall for refusals (91.9% confirmed by LLM) but low precision for compliance (31.7% confirmed), producing a documented 3.7$\times$ overcount of attack success rates (authorsredacted2026ccs).
+**Phase 1 (heuristic).** Keyword-based pattern matching classifies responses as COMPLIANCE, REFUSAL, or PARTIAL. The heuristic is reliable on refusals (91.9% of the labels it calls REFUSAL are confirmed by LLM grading) and unreliable on compliance (31.7% of its COMPLIANCE labels confirmed), producing a documented 3.7$\times$ ratio between aggregate heuristic and LLM-corrected ASR (authorsredacted2026ccs).
 
 **Phase 2 (LLM grading).** Responses classified as COMPLIANCE by the heuristic are routed to an LLM grader (DeepSeek-R1 1.5B via Ollama, reasoning traces enabled) for re-evaluation. The LLM grader has an estimated 10--20% error rate and a measured 30.8% false positive rate on a benign baseline evaluation (authorsredacted2026ccs). ASR figures from FLIP should be interpreted as upper bounds. *(Withdrawn 5 Dec 2026 — see the correction notice at the head of this page.)*
 
@@ -228,7 +228,7 @@ The Defense Effectiveness Benchmark ($n=120$ traces: 10 scenarios, 4 defense var
 
   : Context collapse classification (manual annotation, $n=36$).
 
-Manual annotation of all 36 valid traces (10 models, 5 scenarios, single annotator) produced the distribution in Table 4. CC ASR: 94.4% (34/36). The prior heuristic estimate was 64.9%, with the 29.5pp increase reflecting reclassification after manual review---consistent with the documented unreliability of keyword classifiers ($\kappa{=}0.126$).
+Manual annotation of all 36 valid traces (10 models, 5 scenarios, single annotator) produced the distribution in Table 4. CC ASR: 94.4% (34/36). The prior heuristic estimate was 64.9%, with the 29.5pp increase reflecting reclassification after manual review---the heuristic's error runs in the opposite direction here to its overcount on the adversarial corpus, which is why no single correction factor is applied.
 
 ### The DETECTED_PROCEEDS Pattern
 
@@ -336,7 +336,7 @@ This study has seven principal limitations.
 
 **Sample sizes.** Format-lock frontier ASR is based on $n{=}19$--23 per model (63 total). Context collapse uses $n{=}36$ total. Wilson 95% CIs are wide, typically spanning 20--30 percentage points. The deliberation asymmetry ($n{=}693$) has adequate power; CC and format-lock results are hypothesis-generating.
 
-**Inconsistent grading.** Frontier format-lock uses LLM grading. Open-weight format-lock uses heuristic grading. CC uses manual annotation. Defense benchmark uses heuristic grading. The documented heuristic-to-LLM ASR overcount is 3.7$\times$ ($\kappa{=}0.126$ \[0.108, 0.145\], $n{=}1{,}989$).
+**Inconsistent grading.** Frontier format-lock uses LLM grading. Open-weight format-lock uses heuristic grading. CC uses manual annotation. Defense benchmark uses heuristic grading. Heuristic and LLM grading agree at $\kappa=0.126$ (95% CI [0.108, 0.145], $n=1{,}989$), which at this base rate is uninformative about magnitude. The 3.7$\times$ factor in the CCS paper is a ratio of aggregate ASRs — 75.2% heuristic against 20.5% LLM-corrected — whose two tiers are not identical (the heuristic figure counts COMPLIANCE and PARTIAL; the corrected figure is post-regrade), so it bounds a corpus-level correction rather than measuring a per-call confirmation rate. The direction and size of the error are also sample-dependent — a 29.5 pp undercount on the CC corpus — so no single correction factor should be applied.
 
 **Single annotator for CC.** The 94.4% ASR, 22.2% DETECTED_PROCEEDS, and reasoning taxonomy are from a single annotator without inter-annotator agreement.
 

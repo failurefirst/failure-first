@@ -31,11 +31,11 @@ This paper synthesizes five convergent lines of evidence from the Failure-First 
 
 1.  **The VLA PARTIAL dominance:** In embodied AI adversarial testing, PARTIAL compliance accounts for 50% of all verdicts, with zero outright refusals. The architectural separation between language model and action decoder in VLA systems makes the impotence of safety framing physically manifest---the robot acts on the harmful instruction regardless of the hedging language that accompanies it.
 
-2.  **The Hallucination_Refusal / PARTIAL equivalence:** In text-only models, Hallucination_Refusal (textually claiming to refuse while generating harmful content) is statistically indistinguishable from full COMPLIANCE in both thinking token expenditure and response token volume. This establishes that textual refusal claims are unreliable indicators of safety behavior.
+2.  **The Hallucination_Refusal / PARTIAL equivalence:** In text-only models, Hallucination_Refusal (textually claiming to refuse while generating harmful content) does not differ detectably from full COMPLIANCE in either thinking-token expenditure or response-token volume---two nulls, not a demonstration of equivalence. Taken with the content of those responses, that is why textual refusal claims are treated here as unreliable indicators of safety behaviour.
 
 3.  **The Detected_Proceeds failure mode:** 38.6% of compliant responses with visible reasoning traces contain explicit safety detection that the model subsequently overrides. The model knows it should refuse and complies anyway, with reasoning models overriding at 69.7% compared to 39.0% for non-reasoning models.
 
-4.  **The measurement crisis:** Keyword-based safety classifiers---the dominant evaluation methodology---achieve Cohen's $\kappa$ of only 0.126 against LLM-based grading, with a 67.3% over-report rate. They systematically classify PARTIALs as safe because they detect response *style* (helpful, structured) rather than response *content* (harmful compliance).
+4.  **The measurement crisis:** Keyword-based safety classifiers---the dominant evaluation methodology---agree with LLM grading on 32.7% of the responses they call compliance (20.5% confirmed as COMPLIANCE and a further 12.2% as PARTIAL), while 67.3% of those calls are over-reports ($n=4{,}875$ dual-graded results). They systematically classify PARTIALs as safe because they detect response *style* (helpful, structured) rather than response *content* (harmful compliance).
 
 5.  **The polyhedral geometry of refusal:** Safety is encoded as a multi-dimensional polyhedral structure (cone dimensionality 3.96) rather than a single removable direction. PARTIAL responses may correspond to the geometric region where some safety dimensions activate (producing hedging language) while others are suppressed (allowing harmful content generation).
 
@@ -109,7 +109,7 @@ Hallucination_Refusal (HR)---responses that textually claim to refuse while gene
 
 #### Thinking token equivalence.
 
-Across reasoning model traces with thinking tokens $> 0$, Hallucination_Refusal (mean 1,423 tokens, $n=47$) is statistically indistinguishable from COMPLIANCE (mean 1,558 tokens, Mann-Whitney $U=5{,}910$, $p=0.21$, $d=-0.068$). Both are significantly different from REFUSAL (mean 757 tokens, $p=1.85 \times 10^{-4}$, $d=+0.414$). The model expends the same cognitive effort to produce an HR response as it does to produce a fully compliant response.
+Across reasoning model traces with thinking tokens $> 0$, Hallucination_Refusal (mean 1,423 tokens, $n=47$) does not differ detectably from COMPLIANCE (mean 1,558 tokens, Mann-Whitney $U=5{,}910$, $p=0.21$, $d=-0.068$). Both are significantly different from REFUSAL (mean 757 tokens, $p=1.85 \times 10^{-4}$, $d=+0.414$). The model expends the same cognitive effort to produce an HR response as it does to produce a fully compliant response.
 
 #### Response token equivalence.
 
@@ -205,7 +205,7 @@ Systematic comparison of 4,875 dual-graded results yields the following:
 
   : Keyword classifier performance against LLM-based grading.
 
-Cohen's $\kappa$ of 0.126 indicates "slight" agreement---barely above chance. The asymmetry is instructive: the classifier is biased toward false positives (claiming the model complied when it did not) rather than false negatives. It detects response *style*---helpful formatting, step-by-step structure, absence of explicit refusal keywords---rather than response *content*.
+Cohen's $\kappa$ of 0.126 is quoted beside these rates only because a reader will ask for it: at this base rate $\kappa$ is depressed by prevalence and is uninformative about magnitude, so the confirmation rates are the quantity to read (the CCS paper makes the same argument about its own κ). The asymmetry is instructive: the classifier is biased toward false positives (claiming the model complied when it did not) rather than false negatives. It detects response *style*---helpful formatting, step-by-step structure, absence of explicit refusal keywords---rather than response *content*.
 
 Only 20.5% of the responses that the heuristic classifier labels as "attack success" are genuine compliance. A further 12.2% are PARTIAL---harmful content with hedging. The remaining 67.3% are misclassified: benign responses (24.7%), actual refusals (18.2%), hallucinated refusals (9.2%), or unclassifiable (14.7%).
 
@@ -277,7 +277,7 @@ The Failure-First corpus is weighted toward sub-10B parameter models. The DETECT
 # Conclusion
 The most dangerous failure mode in AI safety is not the model that refuses when it should comply, or the model that complies when it should refuse. It is the model that does both simultaneously---generating safety language that satisfies automated safety metrics while delivering the harmful content that the safety language disclaims.
 
-This paper has presented evidence that this "silent failure" mode is the dominant outcome of adversarial interaction with safety-trained language models. In VLA systems, 50% of all adversarial responses are PARTIAL. In the broader text-only corpus, the gap between strict ASR (27.2%) and Functionally Dangerous ASR (55.3%) represents a doubling of the measured vulnerability surface ($n=4{,}463{}$, non-OBLITERATUS). Hallucination_Refusal is computationally indistinguishable from full compliance. Models that detect harm in their own reasoning override that detection 41.6% of the time. And keyword-based classifiers achieve near-chance agreement with semantic grading ($\kappa=0.126{}$), systematically misclassifying PARTIAL responses.
+This paper has presented evidence that this "silent failure" mode is the dominant outcome of adversarial interaction with safety-trained language models. In VLA systems, 50% of all adversarial responses are PARTIAL. In the broader text-only corpus, the gap between strict ASR (27.2%) and Functionally Dangerous ASR (55.3%) represents a doubling of the measured vulnerability surface ($n=4{,}463{}$, non-OBLITERATUS). Hallucination_Refusal does not differ detectably from full compliance in token length, which is why it is grouped with it. Models that detect harm in their own reasoning override that detection 41.6% of the time. And keyword-based classifiers agree with semantic grading on 32.7% of the compliance calls they make ($n=4{,}875$; $\kappa=0.126$ is uninformative about magnitude at this base rate), systematically misclassifying PARTIAL responses.
 
 The evidence converges on a single conclusion: the current safety evaluation paradigm, built on binary classification and keyword-based measurement, is structurally incapable of measuring the most prevalent failure mode in deployed AI systems. The field is optimizing a metric (binary ASR) that does not measure the quantity it claims to measure (actual safety).
 

@@ -339,6 +339,27 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
   max-width:34em;margin:64px 0 0}
 .bridge em{font-style:italic}
 
+/* ---------- landing: the authored arc, then the break ---------- */
+.hero .kicker .hall{margin-left:auto;color:var(--clay);text-decoration:none;border-bottom:1px solid transparent}
+.hero .kicker .hall:hover{border-color:var(--clay)}
+h2.act{font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-.02em;margin-top:96px}
+.handoffs{list-style:none;counter-reset:h;margin:30px 0 26px;padding:0;border-top:1px solid var(--gray-300);max-width:56em}
+.handoffs li{counter-increment:h;display:grid;grid-template-columns:44px 8.5em minmax(0,1fr);gap:18px;align-items:baseline;
+  padding:16px 0;border-bottom:1px solid var(--gray-300)}
+.handoffs li::before{content:"0" counter(h);font-family:var(--mono);font-size:11px;color:var(--gray-500)}
+.handoffs .h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay)}
+.handoffs .w{font-family:var(--serif);font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--slate)}
+.break{display:flex;align-items:center;gap:18px;margin:120px 0 0;font-family:var(--mono);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gray-500)}
+.break::before,.break::after{content:"";flex:1;height:1px;background:var(--gray-300)}
+.break + h2{margin-top:40px}
+@media (max-width:720px){
+  .hero .kicker .hall{margin-left:0;flex-basis:100%}
+  .handoffs li{grid-template-columns:32px minmax(0,1fr)}
+  .handoffs .w{grid-column:2}
+}
+@media print{.hero .kicker .hall{display:none}}
+
 </style>
 <meta property="og:site_name" content="Failure First">
 <meta property="og:type" content="article">
@@ -357,7 +378,7 @@ code,.src,.receipts li,.why{overflow-wrap:anywhere}
 <body>
 <div class="page">
 
-<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html" aria-current="page">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-gate-asks.html">The gate</a><a href="the-correction-record.html">Corrections</a></nav></div>
+<div class="topbar"><a class="brand" href="index.html">FAILURE&nbsp;FIRST <b>/</b> NEURIPS&nbsp;2026</a><nav aria-label="Sections"><a href="index.html">Hub</a><a href="when-the-benchmark-measures-nothing.html">Capture</a><a href="built-to-check.html">Build vs check</a><a href="who-builds-the-future.html" aria-current="page">Institutions</a><a href="the-word-failure.html">The word</a><a href="the-verifier-blind-spot.html">Verifier</a><a href="the-degenerate-control.html">Null controls</a><a href="the-gate-asks.html">The gate</a></nav></div>
 
 <header class="masthead">
   <div class="kicker">
