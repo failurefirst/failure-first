@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Failure-First">
+  <title>Failure-First</title>
+  <rect width="1000" height="1000" rx="180" fill="#050810"/>
+  <g transform="translate(70 606.09) scale(3.13869)">
+    <rect id="lead-in" x="0" y="-15" width="67" height="30" fill="#e8ecf2"/>
+    <polygon id="arm" points="77.61,10.61 56.39,-10.61 155.39,-109.6 176.6,-88.39" fill="#e8ecf2"/>
+    <circle id="pivot" cx="67" cy="0" r="42" fill="#e8ecf2"/>
+    <rect id="lead-out" x="269" y="-15" width="5" height="30" fill="#e8ecf2"/>
+    <rect id="stub" x="207" y="-15" width="62" height="30" fill="#ff4757"/>
+    <circle id="contact" cx="207" cy="0" r="42" fill="#ff4757"/>
+  </g>
+</svg>
