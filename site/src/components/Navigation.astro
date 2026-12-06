@@ -101,8 +101,23 @@ function isActive(href: string, current: string, children?: { href: string }[]):
 <nav class="site-nav" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="/" class="nav-brand">
-      <span class="nav-brand-icon">&#x2B22;</span>
-      <span class="nav-brand-text">Failure-First</span>
+      <img
+        src="/brand/failure-first-lockup-dark.svg"
+        alt=""
+        width="175"
+        height="18"
+        class="nav-brand-lockup"
+        decoding="async"
+      />
+      <img
+        src="/brand/failure-first-mark-dark.svg"
+        alt=""
+        width="50"
+        height="18"
+        class="nav-brand-mark"
+        decoding="async"
+      />
+      <span class="sr-only">Failure-First</span>
     </a>
 
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
@@ -179,22 +194,36 @@ function isActive(href: string, current: string, children?: { href: string }[]):
   .nav-brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: var(--accent-primary);
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-size: 1.1rem;
-    font-weight: 400;
     border-bottom: none;
-    letter-spacing: -0.01em;
+    flex-shrink: 0;
   }
 
   .nav-brand:hover {
     border-bottom: none;
   }
 
-  .nav-brand-icon {
-    font-size: 1.125rem;
-    line-height: 1;
+  .nav-brand-lockup {
+    display: block;
+    height: 18px;
+    width: auto;
+  }
+
+  .nav-brand-mark {
+    display: none;
+    height: 18px;
+    width: auto;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .nav-links {
@@ -354,6 +383,14 @@ function isActive(href: string, current: string, children?: { href: string }[]):
   }
 
   @media (max-width: 900px) {
+    .nav-brand-lockup {
+      display: none;
+    }
+
+    .nav-brand-mark {
+      display: block;
+    }
+
     .nav-toggle {
       display: flex;
     }

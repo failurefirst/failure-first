@@ -36,6 +36,9 @@
 
 type Kind = 'webpage' | 'blog-post' | 'daily-paper' | 'report' | 'paper';
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
 interface Props {
   title: string;
   description: string;
@@ -74,7 +77,7 @@ const {
   kind = 'webpage',
   publishedDate,
   modifiedDate,
-  image = '/images/failurefirst-og-v3.jpg',
+  image: imageProp,
   imageAlt,
   author = "Adrian Wedd",
   keywords,
@@ -208,6 +211,16 @@ const publisherRef = {
   name: siteName,
   url: siteUrl,
 };
+
+const defaultOgImage = '/images/failurefirst-og-v3.jpg';
+const ogSlug = (Astro.url.pathname.replace(/^\/+|\/+$/g, '') || 'home').replace(/[^a-zA-Z0-9._-]+/g, '__');
+const generatedOgRel = `/og/pages/${ogSlug}.png`;
+const hasGeneratedOg = existsSync(join(process.cwd(), 'public', 'og', 'pages', `${ogSlug}.png`));
+const image = imageProp && imageProp !== defaultOgImage
+  ? imageProp
+  : hasGeneratedOg
+    ? generatedOgRel
+    : defaultOgImage;
 
 const imageAbs = new URL(image, Astro.site).href;
 const imageAltText = imageAlt || `${title} - ${siteName}`;
