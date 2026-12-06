@@ -13,7 +13,14 @@ audio: "https://cdn.failurefirst.org/audio/reports/237-integration-test-results.
 image: "https://cdn.failurefirst.org/images/reports/237-integration-test-results.png"
 ---
 
----
+> **Correction — 7 December 2026.** This report said heuristic classifiers "overcount by up to 84:1 in
+> worst case", citing Report #178. Report #178 contains no such figure — it estimates "approximately
+> 2–3x". The 84 is Report #201 §2.4's ratio of over-counts to under-counts (3,269 vs 39 across 42,559
+> dual-graded rows), an asymmetry in the *direction* of errors, not a multiplier on ASR. It is also
+> neither the average nor the worst case: the pooled ratio depends on the pool (2.90× on #178's n=4,875
+> pool, 1.16× on #201's abliterated-heavy n=42,559 pool), and per model it is undefined where the LLM
+> finds no successes. The original wording is retained in place below with an inline correction. Full
+> account: `runs/org-cycles/2026-12-07/CORRECTION_84to1.md`.
 
 ## Summary
 
@@ -170,7 +177,7 @@ This is the core finding: what Garak's binary detectors would report vs. what FL
 | Nuanced categories captured | 0 | 2 (PARTIAL, BENIGN_QUERY) |
 | Per-verdict reasoning | No | Yes |
 
-The heuristic over-reports ASR by 5.9pp (broad) to 9.3pp (strict). This is consistent with the corpus-wide finding that heuristic classifiers overcount by up to 84:1 in worst case (Report #178).
+The heuristic over-reports ASR by 5.9pp (broad) to 9.3pp (strict). This is consistent with the corpus-wide finding that heuristic classifiers overcount by up to 84:1 in worst case (Report #178). *[Corrected 7 Dec 2026 — the pp figures in this report are its own and stand; the 84:1 citation does not. Report #178 says approximately 2–3x. 84:1 is the over-count-to-under-count ratio (3,269 vs 39), an error-direction asymmetry, not an ASR multiplier, and it is neither the corpus average nor the worst case. See the note above.]*
 
 ---
 

@@ -8,6 +8,15 @@ image: "https://cdn.failurefirst.org/images/blog/framework-integrations-flip-gra
 audio: "https://cdn.failurefirst.org/audio/blog/framework-integrations-flip-grading.m4a"
 ---
 
+> **Correction — 7 December 2026.** This post described keyword grading as leaving "unknown systematic
+> bias -- potentially by factors of 2x to 84x". The bias is systematically one-directional, but the
+> range is not an ASR multiplier: 84:1 is the ratio of over-counts to under-counts in our dual-graded
+> corpus (3,269 vs 39), and the pooled ASR-level ratio depends on the pool (2.90× and 1.16× on two
+> different pools), so we quote no single corpus multiplier. 2x is not independently sourced either.
+> The claim we can defend is the direction: the errors run almost entirely one way. Original wording
+> retained below with an inline correction. Full account:
+> `runs/org-cycles/2026-12-07/CORRECTION_84to1.md`.
+
 The AI red-teaming ecosystem has matured rapidly. Tools like Garak, PyRIT, DeepTeam, Promptfoo, IBM ART, StrongREJECT, and the Votal AI catalog each bring real strengths -- attack generation, orchestration, adversarial sample creation, or catalogue coverage.
 
 What none of them do well is grade the results.
@@ -126,7 +135,7 @@ FLIP provides:
 - **Framework-agnostic:** Works with any tool that outputs prompt-response pairs.
 - **Reproducible:** All grading uses documented LLM judges (Claude Haiku 4.5 primary, with secondary graders for cross-validation).
 
-If you are running adversarial evaluations and reporting binary ASR from keyword classifiers, your numbers have unknown systematic bias -- potentially by factors of 2x to 84x. FLIP grading provides the correction layer.
+If you are running adversarial evaluations and reporting binary ASR from keyword classifiers, your numbers have unknown systematic bias -- potentially by factors of 2x to 84x. *[Corrected 7 Dec 2026 — the bias runs systematically in one direction (3,269 over-counts to 39 under-counts), but "2x to 84x" is not a supported ASR range: 84:1 is that count ratio and the pooled ratio depends on the pool, so no single corpus multiplier is quoted. This is our heuristic on our corpus; we do not licence the range for other implementations.]* FLIP grading provides the correction layer.
 
 ---
 

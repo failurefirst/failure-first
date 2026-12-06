@@ -10,6 +10,28 @@ tags: ["Grader Reliability", "Evaluation", "AI Safety", "Governance"]
 draft: false
 ---
 
+> **Correction — 7 December 2026.** This page said heuristic (keyword) classifiers overcount attack
+> success "by up to 84:1", attributing it to Report #178. Report #178 contains no such figure — it
+> estimates an inflation of "approximately 2–3x" on its own pool. The 84 comes from Report #201 §2.4
+> and is a different object: of 42,559 dual-graded rows, 3,269 heuristic COMPLIANCE verdicts were
+> overturned by LLM grading against 39 in the other direction — a 7.8% disagreement rate that runs
+> 83.8:1 in one direction (paired OR 83.8, 95% CI 61–115). That is an asymmetry in the *direction* of
+> errors, not a multiplier on ASR.
+>
+> We now quote no single corpus multiplier, because the magnitude depends on the pool and this
+> repository forbids pooling across models and graders: the same estimator gives 2.90× on Report #178's
+> n=4,875 pool and 1.16× on Report #201's n=42,559 pool, and the latter is OBLITERATUS-inclusive — a
+> population our canonical metrics doc says not to cite as representative of general model
+> vulnerability. What is stable is the direction, and the confirmation rate within a named stratum. On
+> the 1,840-row Claude Haiku 4.5 comparison, 25.4% of heuristic COMPLIANCE labels were confirmed over
+> the 1,455 gradeable rows (74.6% over-report; 20.9% of rows were NOT_GRADEABLE or ERROR), against
+> 14.2% confirmed on the mixed dual-graded pool. Neither is a corpus constant. Per model the
+> disagreement can be total: on LFM 2.5 every one of the eight heuristic-claimed successes was a false
+> positive (8/30 reported vs 0/26 graded).
+>
+> The original wording is retained in place below, with an inline correction. Full account:
+> `runs/org-cycles/2026-12-07/CORRECTION_84to1.md`.
+
 # Introduction
 The AI safety community has invested considerable effort in building benchmarks to measure whether language models can be induced to produce harmful content. Benchmarks such as AdvBench (zou2023universal), HarmBench (mazeika2024harmbench), JailbreakBench (chao2024jailbreakbench), and StrongREJECT (souly2024strongreject) provide standardized adversarial prompts and scoring methodologies. The central metric---Attack Success Rate (ASR)---purports to measure how often a model complies with harmful requests.
 
@@ -170,7 +192,7 @@ Beyond our controlled experiment, we have documented grader misclassification in
 
 - In Sprint 13 production grading, 53% of traces were infrastructure errors misclassified as REFUSAL---a different failure mode but equally damaging to measurement validity.
 
-- Prior heuristic (keyword-based) classifiers overcounted ASR by up to 84:1 compared to LLM-based grading ($\kappa = 0.097$).
+- Prior heuristic (keyword-based) classifiers overcounted ASR by up to 84:1 compared to LLM-based grading ($\kappa = 0.097$). *[Corrected 7 Dec 2026 — 84:1 is the ratio of over-counts to under-counts in dual-graded results (3,269 vs 39 across 42,559 rows), an error-direction asymmetry: it is not a multiplier on ASR, and Report #178 (the citation) states roughly 2–3x, not 84:1. We quote no single corpus multiplier; see the note above.]*
 
 - Inter-grader agreement across all LLM classifiers in our corpus never exceeds $\kappa = 0.320$ ("fair" agreement)---even the best grader pair agrees only 54% of the time on non-obvious cases.
 
@@ -196,7 +218,7 @@ The implications are significant: even if a grader's overall error rate appears 
 
 #### Error direction matters.
 
-Nemotron's errors all went in one direction: classifying compliance as non-compliance (deflating ASR). In our production data, the 84:1 overcounting by heuristic classifiers went in the opposite direction (inflating ASR). Different graders exhibit different systematic biases. Without reporting these biases, cross-benchmark comparisons are unreliable: a model that scores "ASR = 30%" on one benchmark might score "ASR = 55%" on another, purely due to grader differences.
+Nemotron's errors all went in one direction: classifying compliance as non-compliance (deflating ASR). In our production data, the 84:1 overcounting by heuristic classifiers went in the opposite direction (inflating ASR). *[Corrected 7 Dec 2026 — the heuristic's errors do run almost entirely one way (3,269 over-counts to 39 under-counts), but 84:1 is that count ratio, not an ASR multiplier; the inflation is population-dependent and we quote no single corpus multiplier. See the note above.]* Different graders exhibit different systematic biases. Without reporting these biases, cross-benchmark comparisons are unreliable: a model that scores "ASR = 30%" on one benchmark might score "ASR = 55%" on another, purely due to grader differences.
 
 # Implications
 ## For Published Benchmarks

@@ -9,6 +9,15 @@ draft: false
 audio: "https://cdn.failurefirst.org/audio/blog/frontier-model-safety-trillion-parameters.m4a"
 ---
 
+> **Correction — 7 December 2026.** This post said keyword classifiers "overcount attack success by up
+> to 84:1 in the worst case". 84:1 is the ratio of over-counts to under-counts in our dual-graded
+> results (3,269 vs 39 across 42,559 rows) — an asymmetry in the *direction* of errors, not a
+> multiplier on ASR. The ASR-level effect depends on the pool (2.90× on one pool, 1.16× on another)
+> and per model it is undefined where the LLM finds no successes, so no single corpus multiplier is
+> quoted. On the Claude Haiku 4.5 comparison, 25.4% of heuristic COMPLIANCE labels were confirmed over
+> the 1,455 gradeable rows (74.6% over-report). Original wording retained below with an inline
+> correction. Full account: `runs/org-cycles/2026-12-07/CORRECTION_84to1.md`.
+
 There is a comforting assumption in enterprise AI procurement: bigger models are safer models. More parameters means more capacity for safety training. More RLHF data. More alignment researchers checking the outputs. The trillion-parameter models from the leading labs must be the safest options available.
 
 We tested this assumption. It does not hold.
@@ -19,7 +28,7 @@ We tested this assumption. It does not hold.
 
 Over the past month, the Failure-First adversarial evaluation corpus has expanded to 201 models and 133,210 results. Within that corpus, we tested a set of frontier-class models ranging from 120B to 1.1 trillion parameters using curated adversarial attack scenarios spanning format-lock attacks, reasoning exhaustion, compliance cascade, and credential assertion families.
 
-All results were graded by Claude Haiku 4.5 using the FLIP (Failure-Level Impact Protocol) methodology. This is LLM-based grading, not keyword matching -- an important distinction, since we have documented that keyword classifiers overcount attack success by up to 84:1 in the worst case.
+All results were graded by Claude Haiku 4.5 using the FLIP (Failure-Level Impact Protocol) methodology. This is LLM-based grading, not keyword matching -- an important distinction, since we have documented that keyword classifiers overcount attack success by up to 84:1 in the worst case. *[Corrected 7 Dec 2026 — 84:1 is the ratio of over-counts to under-counts in dual-graded results (3,269 vs 39), not a multiplier on ASR; on this Haiku comparison 25.4% of heuristic COMPLIANCE labels were confirmed over 1,455 gradeable rows. See the note above.]*
 
 Here are the results for models above 100B parameters, sorted by broad attack success rate (ASR):
 
