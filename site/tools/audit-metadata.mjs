@@ -18,7 +18,7 @@
 //   duplicate-canonical, og-image-missing-file, jsonld-invalid
 // Soft issues (identity is present but generic or thin):
 //   generic-og-image, no-jsonld-page-node, no-breadcrumb, long-title,
-//   short-description, long-description
+//   short-description, long-description, markup-in-description
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,19 +34,21 @@ const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));
   return m ? (m[2] ?? m[3]) : undefined;
 };
+// A tag ends at the first '>' outside a quoted attribute. Descriptions contain '>'.
+const TAG = (name) => new RegExp(`<${name}\\b(?:"[^"]*"|'[^']*'|[^>"'])*>`, 'gi');
 const decode = (s) => s?.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'")
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 
 export function inspect(html, { distDir, urlPath }) {
   const head = html.slice(0, html.search(/<\/head>/i) >>> 0 || html.length);
-  const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
+  const metas = [...head.matchAll(TAG('meta'))].map((m) => m[0]);
   const meta = (key) => {
     const t = metas.find((x) => (attr(x, 'name') || attr(x, 'property')) === key);
     return t ? decode(attr(t, 'content')) : undefined;
   };
   const title = decode(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
   const description = meta('description');
-  const canonTag = [...head.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).find((x) => attr(x, 'rel') === 'canonical');
+  const canonTag = [...head.matchAll(TAG('link'))].map((m) => m[0]).find((x) => attr(x, 'rel') === 'canonical');
   const canonical = canonTag ? decode(attr(canonTag, 'href')) : undefined;
   const robots = meta('robots') || '';
   const refresh = metas.some((x) => /refresh/i.test(attr(x, 'http-equiv') || ''));
@@ -72,6 +74,7 @@ export function inspect(html, { distDir, urlPath }) {
   if (title && title.length > 70) issues.push('long-title');
   if (description && description.length < 50) issues.push('short-description');
   if (description && description.length > 200) issues.push('long-description');
+  if (description && /^>\s|\*\*|^#+\s|\]\(/.test(description)) issues.push('markup-in-description');
   let ogCustom = false;
   if (!ogImage) issues.push('generic-og-image');
   else {
@@ -104,6 +107,8 @@ function selftest() {
 <script type="application/ld+json">{"@type":"BreadcrumbList"}</script></head></html>`;
   const cases = [
     ['good page is clean', good, []],
+    ['a > inside a description is still a description', good.replace('A description long', 'A > B: a description long'), []],
+    ['markdown leaking into a description', good.replace('A description long', '> **Disclaimer:** a description long'), ['markup-in-description']],
     ['missing title', good.replace(/<title>.*<\/title>/, ''), ['no-title']],
     ['missing description', good.replace(/<meta name="description"[^>]*>/, ''), ['no-description']],
     ['missing canonical', good.replace(/<link rel="canonical"[^>]*>/, ''), ['no-canonical']],
