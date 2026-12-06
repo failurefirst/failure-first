@@ -28,7 +28,7 @@ const GENERIC_OG = /\/images\/failurefirst-og(-v\d+)?\.(jpg|png|webp)$/;
 const HARD = new Set(['no-title', 'no-description', 'no-canonical', 'canonical-off-site',
   'duplicate-canonical', 'og-image-missing-file', 'jsonld-invalid']);
 // JSON-LD types that describe the site or its chrome, not the page itself.
-const SITE_TYPES = new Set(['Organization', 'ResearchOrganization', 'WebSite', 'ResearchProject', 'BreadcrumbList']);
+const SITE_TYPES = new Set(['Organization', 'ResearchOrganization', 'WebSite', 'ResearchProject', 'BreadcrumbList', 'Person']);
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));

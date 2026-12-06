@@ -95,6 +95,16 @@ const legacySiteName = "Failure-First Embodied AI";
 const siteUrl = "https://failurefirst.org";
 const orgId = `${siteUrl}/#organization`;
 const projectId = `${siteUrl}/#project`;
+// The founder's node resolves to the public anchor that already names him and
+// his role on the team page. Nothing here is asserted that the site does not
+// already say in prose; no sameAs profiles are joined until chosen on purpose.
+const founderName = "Adrian Wedd";
+const personId = `${siteUrl}/about/team/#agent-adrian`;
+const isIdentityPage = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/about/');
+// The one stable sentence for who this organisation is and why it exists.
+// Scope and method words live in knowsAbout and on the About pages, not here.
+const orgDescription = "Failure First is an independent Australian AI safety research organisation investigating the gap between demonstrated capability and dependable behaviour. We study how AI systems fail in text, in bodies and between agents, and how the instruments used to measure them can fail too.";
+const orgSlogan = "Independent Australian research into how AI systems fail — and how we know.";
 const isHomePage = Astro.url.pathname === '/';
 
 // JSON-LD: Organization identity — stable @id so other nodes (publisher,
@@ -107,11 +117,27 @@ const isHomePage = Astro.url.pathname === '/';
 // GH issue for the logo-asset gap.
 const jsonLdOrganization = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ResearchOrganization",
   "@id": orgId,
   name: siteName,
   alternateName: [legacySiteName],
   url: siteUrl,
+  description: orgDescription,
+  slogan: orgSlogan,
+  founder: { "@id": personId },
+  location: { "@type": "Country", name: "Australia" },
+  knowsAbout: [
+    "AI safety",
+    "Adversarial AI evaluation",
+    "Embodied AI safety",
+    "Agentic AI systems",
+    "Multi-agent failure",
+    "Jailbreaks and refusal",
+    "Model and grader evaluation",
+    "Benchmark validity",
+    "Measurement validity",
+    "Red teaming",
+  ],
   sameAs: [
     "https://github.com/failurefirst/failure-first"
   ],
@@ -152,8 +178,24 @@ const jsonLdProject = isHomePage ? {
   sponsor: { "@id": orgId },
 } : null;
 
+// Person node — emitted where identity is the subject (home, About). Elsewhere
+// authored work points at it by @id instead of repeating an anonymous string.
+const jsonLdPerson = isIdentityPage ? {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": personId,
+  name: founderName,
+  jobTitle: "Principal Researcher",
+  url: personId,
+  worksFor: { "@id": orgId },
+  affiliation: { "@id": orgId },
+} : null;
+const personRef = (name: string) => name === founderName
+  ? { "@type": "Person", "@id": personId, name }
+  : { "@type": "Person", name };
+
 const publisherRef = {
-  "@type": "Organization",
+  "@type": "ResearchOrganization",
   "@id": orgId,
   name: siteName,
   url: siteUrl,
@@ -179,7 +221,7 @@ const jsonLdPaper = kind === 'paper' ? {
   description,
   url: canonicalURL,
   image: imageAbs,
-  author: authorEntries.map((name) => ({ "@type": "Person", name })),
+  author: authorEntries.map(personRef),
   publisher: publisherRef,
   ...(publishedDate && { datePublished: publishedDate }),
   ...(modifiedDate && { dateModified: modifiedDate }),
@@ -204,7 +246,7 @@ const jsonLdReport = kind === 'report' ? {
   url: canonicalURL,
   image: imageAbs,
   author: reportAuthor
-    ? { "@type": "Person", name: reportAuthor }
+    ? personRef(reportAuthor)
     : publisherRef,
   publisher: publisherRef,
   ...(publishedDate && { datePublished: publishedDate }),
@@ -223,7 +265,7 @@ const jsonLdBlogPost = kind === 'blog-post' ? {
   description,
   url: canonicalURL,
   image: imageAbs,
-  author: { "@type": "Person", name: author },
+  author: personRef(author),
   publisher: publisherRef,
   ...(publishedDate && { datePublished: publishedDate }),
   ...(modifiedDate && { dateModified: modifiedDate }),
@@ -243,7 +285,7 @@ const jsonLdDailyPaper = kind === 'daily-paper' ? {
   description,
   url: canonicalURL,
   image: imageAbs,
-  author: { "@type": "Person", name: author },
+  author: personRef(author),
   publisher: publisherRef,
   ...(publishedDate && { datePublished: publishedDate }),
   ...(modifiedDate && { dateModified: modifiedDate }),
@@ -309,6 +351,7 @@ const scholarAuthors = authorEntries.length > 0 ? authorEntries : (author ? [aut
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json" set:html={JSON.stringify(jsonLdOrganization)} />
+{jsonLdPerson && <script type="application/ld+json" set:html={JSON.stringify(jsonLdPerson)} />}
 {jsonLdWebSite && <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebSite)} />}
 {jsonLdProject && <script type="application/ld+json" set:html={JSON.stringify(jsonLdProject)} />}
 {jsonLdArticle && <script type="application/ld+json" set:html={JSON.stringify(jsonLdArticle)} />}
