@@ -109,12 +109,10 @@ const isHomePage = Astro.url.pathname === '/';
 
 // JSON-LD: Organization identity — stable @id so other nodes (publisher,
 // sponsor) can reference it instead of re-declaring a subtly different org.
-// `logo` is deliberately omitted: no verified canonical Failure-First brand-mark
-// asset exists on the CDN today (the previous value pointed at a non-existent
-// https://failurefirst.org/og-image.png). A missing optional property is
-// correct here; fabricating or repurposing the OG share card or the site
-// favicon as "the logo" would be false structured data. See session notes /
-// GH issue for the logo-asset gap.
+// `logo` is the canonical switch-trip icon (docs/design/LOGO_SPEC.md v3, built by
+// tools/brand/build_brand_assets.py in the private repo). It is a dedicated brand
+// asset, not the OG share card; Google requires >=112px, raster, crawlable.
+const logoId = `${siteUrl}/#logo`;
 const jsonLdOrganization = {
   "@context": "https://schema.org",
   "@type": "ResearchOrganization",
@@ -124,6 +122,16 @@ const jsonLdOrganization = {
   url: siteUrl,
   description: orgDescription,
   slogan: orgSlogan,
+  logo: {
+    "@type": "ImageObject",
+    "@id": logoId,
+    url: `${siteUrl}/brand/failure-first-icon-512.png`,
+    contentUrl: `${siteUrl}/brand/failure-first-icon-512.png`,
+    width: 512,
+    height: 512,
+    caption: "Failure-First",
+  },
+  image: { "@id": logoId },
   founder: { "@id": personId },
   location: { "@type": "Country", name: "Australia" },
   knowsAbout: [
