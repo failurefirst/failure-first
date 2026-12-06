@@ -11,6 +11,7 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   kind?: Kind;
   publishedDate?: string;
@@ -35,6 +36,7 @@ const {
   title,
   description = "Experiments that break AI systems, give failures consequences, and preserve the evidence needed to test every explanation",
   image,
+  imageAlt,
   type,
   kind,
   publishedDate,
@@ -68,6 +70,7 @@ const {
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
       type={type}
       kind={kind}
       publishedDate={publishedDate}

@@ -45,6 +45,9 @@ interface Props {
   publishedDate?: string;
   modifiedDate?: string;
   image?: string;
+  // What the share image shows, for people who cannot see it. Falls back to the
+  // page title; a bespoke card should say what is on it.
+  imageAlt?: string;
   author?: string;
   keywords?: string;
   noindex?: boolean;
@@ -72,6 +75,7 @@ const {
   publishedDate,
   modifiedDate,
   image = '/images/failurefirst-og-v3.jpg',
+  imageAlt,
   author = "Adrian Wedd",
   keywords,
   noindex = false,
@@ -156,6 +160,10 @@ const publisherRef = {
 };
 
 const imageAbs = new URL(image, Astro.site).href;
+const imageAltText = imageAlt || `${title} - ${siteName}`;
+// Every article-shaped node says which page it is the main subject of, so the
+// graph ties the work to its URL rather than leaving two unlinked descriptions.
+const mainEntity = { mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL } };
 
 // kind="paper" — real Failure-First papers under /papers/. PaperLayout is the
 // canonical authority for these fields; derived, never invented.
@@ -166,7 +174,8 @@ const authorEntries = kind === 'paper' && authorsRaw
 const jsonLdPaper = kind === 'paper' ? {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  headline: title,
+  headline: paperTitle || title,
+  ...mainEntity,
   description,
   url: canonicalURL,
   image: imageAbs,
@@ -190,6 +199,7 @@ const jsonLdReport = kind === 'report' ? {
   "@context": "https://schema.org",
   "@type": "Report",
   headline: title,
+  ...mainEntity,
   description,
   url: canonicalURL,
   image: imageAbs,
@@ -209,6 +219,7 @@ const jsonLdBlogPost = kind === 'blog-post' ? {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
+  ...mainEntity,
   description,
   url: canonicalURL,
   image: imageAbs,
@@ -228,6 +239,7 @@ const jsonLdDailyPaper = kind === 'daily-paper' ? {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
+  ...mainEntity,
   description,
   url: canonicalURL,
   image: imageAbs,
@@ -264,7 +276,7 @@ const scholarAuthors = authorEntries.length > 0 ? authorEntries : (author ? [aut
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content="en_AU" />
 <meta property="og:image" content={imageAbs} />
-<meta property="og:image:alt" content={`${title} - ${siteName}`} />
+<meta property="og:image:alt" content={imageAltText} />
 <meta property="og:image:type" content={image.endsWith('.jpg') || image.endsWith('.jpeg') ? 'image/jpeg' : image.endsWith('.webp') ? 'image/webp' : 'image/png'} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -276,7 +288,7 @@ const scholarAuthors = authorEntries.length > 0 ? authorEntries : (author ? [aut
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageAbs} />
-<meta name="twitter:image:alt" content={`${title} - ${siteName}`} />
+<meta name="twitter:image:alt" content={imageAltText} />
 
 {publishedDate && <meta property="article:published_time" content={publishedDate} />}
 {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
