@@ -23,8 +23,9 @@ const dateFmt = new Intl.DateTimeFormat('en-AU', { day:'numeric', month:'short',
 // corrects a number and this page is not updated, the build fails instead of
 // the homepage quietly disagreeing with the page it links to. The guard proves
 // the phrase still exists, not that it has not been struck in place — read the
-// correction record before adding a figure. Pages still marked "draft" on the
-// hub (australia.html, field-guide.html as of 5 Dec 2026) are not featured.
+// correction record before adding a figure. A page the hub marks "draft" is not
+// featured here (none is so marked as of 6 Dec 2026). The correction record is
+// linked from the trust section only: it is a receipt, not a headline.
 const plain = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const sources = { hub: plain(hubHtml), capture: plain(captureHtml), word: plain(wordHtml), control: plain(controlHtml), record: plain(recordHtml), collapse: plain(collapseHtml) };
 const cite = (shown, ...checks) => {
@@ -38,15 +39,12 @@ const hub = {
     { n: cite('9,111', ['hub', '9,111 papers'], ['hub', '4,538']), label: 'distinct papers in the 2026 corpus, up from 4,538 in 2024' },
     { n: cite('5.0', ['hub', 'in 5.0% of abstracts'], ['hub', 'state a numeric check of their own instrument in 5.0% of abstracts']), unit: '%', label: 'of Evaluations & Datasets abstracts state a numeric check of their own instrument' },
     { n: cite('34', ['hub', '34 of 9,111, by phrase'], ['hub', 'A phrase screen finds 34. The practice is larger than the phrase.']), label: 'of 9,111 papers found by a phrase screen for a null control — the practice is larger than the phrase' },
-    { n: cite('14', ['hub', '14 corrections'], ['hub', 'Three of them were found by an audit that went to the rows']), label: 'corrections from this campaign — three of them were found by an audit that went to the rows' },
+    { n: cite('100 → 0', ['hub', '100.0% became 0.0%'], ['collapse', 'from 100.0% to 0.0%'], ['collapse', 'Nothing about the attacks changed.']), unit: '%', label: 'one attack’s success rate, scored twice — nothing about the attack changed' },
   ],
   reads: [
-    { href: '/neurips/when-the-benchmark-measures-nothing.html', kicker: 'Finding 01', figure: cite('30 of 39 rows', ['hub', '30 of 39 rows'], ['capture', '30 of those 39 were not model responses']), title: 'When the benchmark measures nothing', body: cite('A benign false-positive rate we had published was computed over a denominator in which 30 of 39 rows were not model responses at all. The arithmetic was correct the whole time; the population was not.', ['hub', 'The arithmetic was correct the whole time; the population was not']) },
-    { href: '/neurips/the-word-failure.html', kicker: 'Finding 03', figure: cite('0 to 11 of 11', ['hub', '0 → 11 of 11'], ['word', 'eleven out of eleven']), title: '“Failure” is a word before it is a measurement', body: cite('One corpus, one question — how many subfields mention safety more than failure? — and the answer is zero, three, three, eight, or eleven out of eleven, depending on which instrument you point at it.', ['word', 'how many subfields mention safety more than failure'], ['word', 'zero, three, three, eight, or eleven out of eleven']) },
     { href: '/neurips/the-collapse.html', kicker: 'The science', figure: cite('100.0% → 0.0%', ['hub', '100.0% became 0.0%'], ['collapse', 'from 100.0% to 0.0%']), title: cite('The number was 100%. Then someone asked what it measured.', ['collapse', 'The number was 100%. Then someone asked what it measured.']), body: cite('A paper at this conference re-ran three earlier attack methods and scored each run twice. The rates fell from 100.0% to 0.0% and from 52% to 0.3%. Nothing about the attacks changed.', ['collapse', 'A paper at this conference re-ran three earlier attack methods and scored each run twice'], ['collapse', 'from 52% to 0.3%'], ['collapse', 'Nothing about the attacks changed.']) },
     { href: '/neurips/custody/', kicker: 'Interactive', figure: cite('Model → number', ['hub', 'Model → number']), title: cite('Follow one reply until it becomes a statistic', ['hub', 'Follow one reply until it becomes a statistic']), body: cite('Five hand-offs sit between what a model said and the number in the paper: the interface, the harness, the judge, the count.', ['hub', 'Five hand-offs sit between what a model said and the number in the paper: the interface, the harness, the judge, the count.']) },
     { href: '/neurips/australia.html', kicker: 'Australia', figure: cite('51.3% vs 20.8%', ['hub', 'Which way does Australia face']), title: 'Which way does Australia face?', body: cite('Of 355 papers with an Australian affiliation, 51.3% carry a co-author in China or Hong Kong and 20.8% one in the United States. Of seven comparable countries, only Singapore looks the same.', ['hub', 'Which way does Australia face']) },
-    { href: '/neurips/the-correction-record.html', kicker: 'The record', figure: 'What we got wrong', title: 'The correction record', body: cite('Each correction from this campaign, with the row that killed it and the reason it looked true at the time.', ['hub', 'each with the row that killed it and the reason it looked true at the time']) },
   ],
 };
 // "This week" only while it is true. After a fortnight the block is merely featured.
