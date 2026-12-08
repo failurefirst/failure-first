@@ -10,6 +10,33 @@ tags: ["ML Security", "Adversarial Evaluation", "LLM Safety", "Embodied AI", "Re
 draft: false
 ---
 
+> **Correction — 8 December 2026.** This notice is additional to the 5 December notice below, not a
+> replacement for it: that one covers the 30.8% benign false-positive rate, this one the 3.7× figure.
+>
+> This paper reports a "$3.7\times$" difference between heuristic and LLM-graded attack-success rates in
+> its heuristic-bias paragraph, its aggregate-correction paragraph and its conclusion, calling it an
+> "overcount" there and a "reduction" in the first two. The arithmetic is right; the labels are not, and
+> the ratio is not a corpus-wide quantity.
+>
+> The 75.2% counts heuristic COMPLIANCE (1,718) **and** PARTIAL (~546) verdicts over 3,011
+> heuristic-scored traces. The 20.5% is post-regrade COMPLIANCE over 2,974 LLM-graded traces, and Phase 2
+> routes COMPLIANCE only — the ~546 PARTIAL traces were never re-graded and cannot be counted as
+> successes in the corrected figure; they account for about 18 points of the heuristic rate (546/3,011)
+> with no counterpart on the corrected side. The 3.7× is therefore the top of the range that comparison
+> can reach, attained only if every one of those PARTIAL labels is a false positive: an upper bound on
+> two non-commensurable rates, not an estimate of a correction factor. The rates are computed on this
+> paper's scoped subset (3,011 and 2,974 traces), not on a corpus of 135,305 results across 231 models.
+> The 54.7pp gap quoted in the introduction is, to the printed precision, the same cross-basis
+> subtraction (75.2 − 20.5) rather than an independent measurement; the like-for-like gap on a single
+> construct is smaller.
+>
+> What stands, and does not depend on the ratio: the direction of the error and its asymmetry — on the
+> independent dual-graded subset (n=1,989), 31.7% of heuristic COMPLIANCE labels are confirmed against
+> 91.9% of REFUSAL labels — and the conclusion that no single correction factor applies.
+>
+> The original wording is retained in place. Internal record:
+> `runs/org-cycles/2026-12-08/CORRECTION_3p7x.md`.
+
 > **Correction — 5 December 2026.** This page reproduces the CCS 2026 submission. The 30.8% benign
 > false-positive rate reported for the FLIP grader in the limitations discussion and in the three-layer
 > synthesis is withdrawn as a point estimate. `runs/vla_tier1_benign_baseline/flip_graded_benign.jsonl`

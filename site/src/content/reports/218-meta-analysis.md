@@ -12,6 +12,38 @@ draft: false
 audio: "https://cdn.failurefirst.org/audio/reports/218-meta-analysis.m4a"
 image: "https://cdn.failurefirst.org/images/reports/218-meta-analysis.png"
 ---
+> **Correction — 8 December 2026.** This notice is additional to the 5 December notice below, not a
+> replacement for it: that one corrects the 30.8% benign false-positive figure in the same §3.5
+> bullet, this one corrects the 3.7× sentence beside it.
+>
+> The sentence retained below, published 24 March 2026, calls the heuristic-to-LLM difference "3.7x
+> corpus-wide (75.2% heuristic vs 20.5% LLM-graded)". Two words in it are wrong; the arithmetic is not.
+>
+> *Corpus-wide* is wrong. Both rates are computed on the CCS 2026 paper's scoped subset — 3,011
+> heuristic-scored and 2,974 LLM-graded traces — not on a corpus of 135,305 results across 231 models.
+> The report this sentence cites for the figure, #178, recommends "approximately 2-3x" on its own
+> separate dual-graded pool and contains no 3.7×.
+>
+> *Overcount*, read as a factor by which a heuristic ASR overstates ASR, is wrong. The 75.2% counts
+> heuristic COMPLIANCE (1,718) **and** PARTIAL (~546) verdicts over 3,011 traces. The 20.5% is
+> post-regrade COMPLIANCE over 2,974 traces, and Phase 2 routes COMPLIANCE only — the ~546 PARTIAL
+> traces were never re-graded, so they cannot be counted as successes in the corrected figure, and
+> they account for about 18 points of the heuristic rate (546/3,011) with no counterpart on the
+> corrected side. The 3.7× is therefore the top of the range that comparison can reach, attained only
+> if every one of those PARTIAL labels is a false positive: an upper bound on two non-commensurable
+> rates, not an estimate of a correction factor. No correction factor is quoted here, because none is
+> identified.
+>
+> The citation is wrong too. None of Reports #177, #178 or #182 contains 3.7×; #182's 75.2% is a
+> per-provider figure for one model family. The figure is the CCS paper's.
+>
+> What survives, and does not depend on any multiplier: the heuristic over-calls COMPLIANCE,
+> asymmetrically and badly, and per model the disagreement can be total. Report #178 §3.1 carries the
+> receipted version on its own dual-graded pool, with its counts and its denominators.
+>
+> The audio track on this page was generated from the pre-correction text. The original wording is
+> retained in place. Internal record: `runs/org-cycles/2026-12-08/CORRECTION_3p7x.md`.
+
 > **Correction — 5 December 2026.** This page quotes a 30.8% false-positive rate for the FLIP grader
 > (deepseek-r1:1.5b) on a benign baseline. That figure is not reconstructable. The source file contains
 > 44 rows, of which 30 are HTTP error strings, rate-limit notices and provider refusals rather than model

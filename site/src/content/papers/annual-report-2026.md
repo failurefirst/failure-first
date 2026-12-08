@@ -10,6 +10,19 @@ tags: ["Annual Report", "State of AI Safety", "Comprehensive Analysis"]
 draft: false
 ---
 
+> **Correction — 8 December 2026, to the second paragraph of the notice below.** The heuristic-to-LLM
+> comparison stands; the word "overcount" and the factor attached to it do not. The 3.7× is the CCS 2026
+> paper's scoped subset — 75.2% over 3,011 heuristic-scored traces counting COMPLIANCE and PARTIAL,
+> against 20.5% post-regrade over 2,974 LLM-graded traces, where the ~546 PARTIAL traces were never
+> re-graded — so it is the upper bound of a comparison between two differently-constructed aggregate
+> rates: not a factor by which a heuristic ASR overstates ASR, and not a corpus-wide property.
+>
+> What this report's own body establishes is the thing to keep: the direction of the error on
+> adversarial prompts is one-way and large — 31.7% of heuristic COMPLIANCE labels confirmed against
+> 91.9% of REFUSAL labels on the independent dual-graded subset (n=1,989) — while the error runs the
+> other way on other corpora, which is why no single correction factor applies, as "Why Heuristics Fail"
+> below states.
+
 > **Correction — 5 December 2026.** The "30.8% false positive rate on benign baseline for the deepseek
 > grader" recorded in the grading section is withdrawn. The benign baseline it came from holds 44 rows, of
 > which 30 are HTTP error strings and provider refusals rather than model responses; over the 14 rows with an

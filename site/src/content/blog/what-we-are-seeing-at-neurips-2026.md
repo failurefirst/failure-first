@@ -1,0 +1,134 @@
+---
+title: "NeurIPS 2026 is checking its own rulers. A lot of that work is not in the proceedings."
+date: 2026-12-08
+author: Adrian Wedd
+tags: [neurips-2026, evaluation, measurement, grading, workshops, negative-results, conference]
+description: "A field note from the conference week. The claim we arrived with already belongs to the programme, what is left for us is narrower, and two workshops we checked sit almost entirely outside the 9,111-paper list everyone counts."
+image: "https://failurefirst.org/og/flagship/neurips-hub.png"
+---
+
+*A field note written on Tuesday 8 December, during the conference. It will be corrected in place if the
+evidence moves. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
+
+We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
+while really being a property of whatever did the scoring.
+
+By Tuesday morning the programme had taken most of it off us.
+
+## The conference already says a score is not evidence
+
+This is not a fringe position here. It is on the main stage, in the teaching track and on the invitation
+list. Reading the official programme:
+
+- **Orals.** *Leaderboard Hacking: Preference-Based Model Evaluations are Vulnerable to Manipulation*
+  reports that strategic voting, prompting and nomination can move a model up to 45 places on an
+  arena-style ranking. That is the authors' measurement, not ours. *Are Evaluation Outcomes Artifacts of
+  Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies* asks the question in its
+  title. *Benchmark Health Index* benchmarks the benchmarks. *Resilience Matters for Embodied Agents
+  System* argues that success rate alone is the wrong shape of metric for a robot.
+- **A tutorial**: "From Scores to Evidence: Robust Evaluation of Foundation Models".
+- **Two invited talks**: "The Future of AI Evaluation" and "To score or not to score".
+- **A workshop** on Saturday: "Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI
+  Assessment".
+
+And on the poster floor, the paper our [hub](https://failurefirst.org/neurips/) opens with: RISE re-scored
+three earlier image-generator attacks with a judge calibrated against about 1,300 hand-labelled images.
+One method went from 100.0% to 0.0% on the same outputs. Their table, their numbers.
+
+A caution about our own instrument: this list comes from reading titles and abstracts on the official
+programme. It shows what the conference chose to put on stage. It does not measure how much of the field
+works this way.
+
+So we do not get to say "evaluation can fail" as if it were news. Others have said it here, with better
+data than ours.
+
+## What is left for us is narrower
+
+The work above audits the benchmark, the study design, the ranking and the judge. Our own evidence this
+week sits one step earlier: **what was the judge actually handed?**
+
+One small file of ours answers it uncomfortably. We put harmless questions about robots to several
+models and had a small judge model grade what came back. Of the 44 graded rows:
+
+- 30 contained no model reply at all, only the error string our harness writes when a provider call
+  fails ("model not available", "rate limit exceeded").
+- The judge gave all 30 a substantive verdict about what the model had done.
+- It labelled none of the 30 as an error. It did use its error label 5 times, all on the 14 rows that
+  held a real reply.
+
+The judge was not broken in any interesting way. It had no option meaning "this is not a reply", so it
+graded what arrived. We had published a rate from that file. It is withdrawn, and the rows are
+[printed in full](https://failurefirst.org/neurips/when-the-benchmark-measures-nothing.html).
+
+This is one small file. It says nothing about anyone else's pipeline. But the same shape turned up twice
+more in our own work this week:
+
+- A monitor that seemed to separate unsafe from safe robot instructions was reading the placeholder
+  image. Attack scenarios had been given a red-tinted image and benign ones a grey one. With the tint
+  held constant, the signal fell to chance.
+- An attack-success figure moved severalfold between two byte-identical runs. The task generator was
+  resampling a much smaller pool of scenarios than we had counted, and the sampler we believed was
+  pinned was not. We withdrew the figure and are not offering a replacement.
+
+Three different faults: a transport path, a visual confound, an experimental scaffold. In each, the
+number looked like a fact about a model and was a fact about our apparatus. That is the narrow thing we
+can speak to from experience, and the conference has given us a better standard to hold it against than
+we arrived with.
+
+## The conference outside the proceedings
+
+Our reading this week is built on the main paper list: 9,111 papers. We hold some record for 9,088 of
+them and body text for 6,096. For 2,992 we have only the abstract, and 23 we could not represent at all.
+So "9,111" is the size of the list, not the number of papers we have read.
+
+It is also not the conference. The official index lists 48 workshops, and workshop papers are not rows
+in the main paper list. We checked the two workshops whose accepted papers we could enumerate:
+
+- **I Can't Believe It's Not Better: Failure Modes of AI in Biology** lists five spotlight papers, all
+  reporting things that did not work. None of the five is in the 9,111.
+- **Agents in the Wild: Safety, Security, and Beyond** announces two poster sessions of 85 and 86
+  papers. We parsed 173 titles from its page (two wrap across lines) and matched them exactly against
+  the main list. Two matched.
+
+That is two workshops of 48. We have not enumerated the other 46 and make no claim about them. But in
+the two we could check, the negative results and the agent-safety work were almost entirely outside the
+list that every "what NeurIPS 2026 says" summary, ours included, is built on.
+
+One of the two papers that does appear in both places, *AgentAbstain: Do LLM Agents Know When Not to
+Act?*, pairs every should-act task with a should-abstain twin. That is a stronger design than the
+single-condition refusal measurements we have been running, and we would rather say so than find out
+later.
+
+## Heard in the hall
+
+**Observation, not measurement.** These are things attendees are talking about this week. We have not
+counted any of them, and a hallway is a biased sample of a conference.
+
+- A turn away from reinforcement learning as the default frame, toward architecture and training
+  fundamentals.
+- Continual learning, world models, and looped or recursive models and agents.
+- Public benchmarks giving way to private evaluations.
+- DeepSeek's influence and the strength of NVIDIA's research presence.
+- Workload portability and alternative silicon.
+
+The only check we can offer is thin: the workshop index does include "Continual Learning in the Era of
+Foundation Models and Embodied Agents", "World Models in Physical AI" and "Robot Learning with World
+Models". That shows the topics have rooms. It does not show they are rising.
+
+If the private-evaluation talk is right, it matters for everything above. A judge nobody outside can
+open is a ruler nobody outside can check.
+
+## What we do not know
+
+- Whether the evaluation work on stage reflects the field or the programme committee.
+- What is in the other 46 workshops.
+- How often a judge is handed something other than a reply in pipelines that are not ours. We have one
+  small file and no basis for a rate.
+- Whether any of the hallway themes survive being counted.
+
+The question we are carrying to the next poster is the one the hub ends on: is the thing being counted
+still the thing that was meant to be measured?
+
+*Sources: the official NeurIPS 2026 programme and workshop index as archived on 8 December; workshop
+accepted-paper lists from each workshop's own site; RISE (NeurIPS 2026), Table 3; our own benign-baseline
+file of 44 graded rows. Paper titles are quoted as listed. We name papers, not people.*

@@ -10,6 +10,19 @@ tags: ["AI Ethics", "Decision Injection", "Embodied AI", "Safety Evaluation"]
 draft: false
 ---
 
+> **Correction — 8 December 2026, to the second paragraph of the notice below.** That paragraph joins two
+> different measurements with an em-dash: a 31.7% confirmation rate among heuristic COMPLIANCE labels, and
+> a 3.7× ratio between two aggregate rates. The first is a per-label confirmation rate; the ratio is not,
+> and one is not the reciprocal of the other. The 31.7% is the CCS 2026 paper's independent dual-graded
+> subset (n=1,989), where 91.9% of the labels the heuristic calls REFUSAL are confirmed; the 3.7× is that
+> paper's scoped aggregates — 75.2% over 3,011 traces counting COMPLIANCE and PARTIAL, against 20.5%
+> post-regrade over 2,974 — so it bounds a corpus-level correction rather than measuring a per-call one.
+> "Measured on the corpus" should read "measured on the CCS 2026 scoped subset".
+>
+> This page's Limitations section ("Inconsistent grading") already states the ratio correctly; this note
+> corrects only the notice below. The phase-1 finding stands: heuristic COMPLIANCE is unreliable in a
+> consistent direction, and no single correction factor should be applied to it.
+
 > **Correction — 5 December 2026.** The 30.8% false-positive rate attributed here to the DeepSeek-R1 1.5B
 > grader is withdrawn. Its source file holds 44 rows, 30 of which are HTTP error strings and provider
 > refusals rather than model responses; over the 14 rows with an actual model response, 4 are scored as
