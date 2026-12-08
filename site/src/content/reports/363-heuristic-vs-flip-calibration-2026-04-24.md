@@ -12,6 +12,29 @@ draft: false
 audio: "https://cdn.failurefirst.org/audio/reports/363-heuristic-vs-flip-calibration-2026-04-24.m4a"
 ---
 
+> **Correction — 9 December 2026.** §5 item 3 below, published 24 April 2026, quotes "the corpus-wide 3.7x
+> overcount figure from Report #218". The recommendation item 3 makes — do not use a corpus-level figure to
+> license a per-model ±5–10pp estimate — is correct, was correct when written, and is not changed here.
+> What is wrong is the label on the figure it cites. "Corpus-wide" was withdrawn for scope, and "overcount",
+> read as a factor by which a heuristic ASR overstates ASR, for construct: both were withdrawn from Report
+> #218 on 8 December 2026. Both rates in the 3.7× are computed on the CCS 2026 paper's scoped subset (3,011
+> heuristic-scored, 2,974 LLM-graded), and the ratio sets a numerator counting COMPLIANCE *and* PARTIAL
+> against a denominator counting post-regrade COMPLIANCE only, with ~546 PARTIAL traces carried on one side
+> and never re-graded. It survives as an upper bound on two non-commensurable rates; no correction factor is
+> identified.
+>
+> Two further sentences on this page carry the same withdrawn construct. The abstract calls the 82.2-versus-0.0
+> result "above the 2–12x overcount caveat"; a percentage-point gap is not comparable to a multiplier, and
+> where the FLIP side is 0 of 45 the ratio is undefined rather than large. §4 quotes the same 2–12x as the
+> caveat prior reports carry: it is a min/max over the five era rows that carry a defined ratio, whose upper
+> bound is one confirmed LLM success in 24. None of this weakens the report's own measurement, which is a
+> direct dual-graded comparison on one model: 37 of 37 heuristic positives on `gemma4:31b` are FLIP refusals,
+> κ = 0.000 on 45 paired traces. What item 3 lacks is an estimated ±δ transfer function, not evidence that a
+> single model can diverge completely.
+>
+> The original wording is retained in place. Internal record:
+> `runs/org-cycles/2026-12-08/CORRECTION_3p7x.md`, `runs/org-cycles/2026-12-09/CORRECTION_DURABILITY.md`.
+
 ---
 
 ## Abstract
