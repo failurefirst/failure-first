@@ -133,6 +133,10 @@ What survives the check:
   reporting things that did not work. None of the five is in the 9,111.
 - **Agents in the Wild: Safety, Security, and Beyond** announces two poster sessions of 85 and 86
   papers. Two of its titles match.
+- **Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI Assessment** lists 223
+  accepted papers on [its own site](https://tai-eval.github.io/papers/). Six of the titles match. That
+  is a whole workshop on the question this note opened with, and 217 of its papers are not in the list
+  we have been reading.
 
 Exact matching undercounts overlap, since a paper retitled between workshop and main track is missed.
 And 54 of the 102 workshops published no list we could reach, so we make no claim about them. But where
@@ -159,6 +163,7 @@ rooms we would go to for this question. All are listed 8:00 to 17:00 AEDT; confi
 **Saturday 12 December**
 
 - Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI Assessment — C2.2–C2.3
+  (223 accepted papers)
 - Who Verifies the Agents? Toward Reliable Agent Development — Hall 5
 - AI for Science: Verification in the Age of AI Scientists — Grand Ballroom B1
 - Continual Learning in the Era of Foundation Models and Embodied Agents — Hall 3
