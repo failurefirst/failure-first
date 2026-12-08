@@ -28,7 +28,8 @@ list. Reading the official programme:
   Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies* asks the question in its
   title. *Benchmark Health Index* benchmarks the benchmarks. *Resilience Matters for Embodied Agents
   System* argues that success rate alone is the wrong shape of metric for a robot.
-- **A tutorial**: "From Scores to Evidence: Robust Evaluation of Foundation Models".
+- **Three tutorials**: "From Scores to Evidence: Robust Evaluation of Foundation Models", "Empirical
+  Design in Reinforcement Learning for Physical AI" and "Formal Guarantees for Frontier AI Systems".
 - **Two invited talks**: "The Future of AI Evaluation" and "To score or not to score".
 - **A workshop** on Saturday: "Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI
   Assessment".
