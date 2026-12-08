@@ -11,8 +11,9 @@ image: "https://failurefirst.org/og/flagship/neurips-hub.png"
 evidence moves. **Corrected the same day:** the first version said the official index lists 48 workshops
 and that we had checked two. Forty-eight is the Sydney site alone; there are 102. The workshop section
 now uses lists from 48 workshops, after checking how many extracted lines were real titles. **Added
-Tuesday afternoon:** six posters that test the automated judge itself, and a public collection of
-reproduction records that appears on no programme page. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
+Tuesday afternoon:** six posters that test the automated judge itself, and a public Hugging Face
+collection named for NeurIPS 2026 reproductions (reworded the same afternoon: we have not confirmed its
+relationship to the conference, and the first wording implied one). The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
 
 We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
 while really being a property of whatever did the scoring.
@@ -172,20 +173,21 @@ And 54 of the 102 workshops published no list we could reach, so we make no clai
 we could look, the negative results and the agent-safety work were almost entirely outside the list
 that every "what NeurIPS 2026 says" summary, ours included, is built on.
 
-### A layer that is on no programme page
+### A public collection of reproduction records
 
-There is a second place the conference's work is being checked, and it is not a workshop. On Hugging
-Face, an organisation named "[Neurips 2026 ML Intern Reproductions](https://huggingface.co/Neurips-2026-MLIntern-Repro)"
-lists 141 public datasets and 209 Spaces. The first dataset was created on 13 November and the newest on
+One more thing we found while looking, and we can only describe its listing. On Hugging
+Face, a public organisation named "[Neurips 2026 ML Intern Reproductions](https://huggingface.co/Neurips-2026-MLIntern-Repro)"
+currently lists 141 public datasets and 209 Spaces. The first dataset was created on 13 November and the newest on
 8 December. Sixty-one of the dataset names contain the word "trace" and four contain "audit". One, named
 "papers", shows 10,410 downloads.
 
-By their names and tags, these are records of attempts to re-run NeurIPS 2026 papers, many of them logs
-of an AI agent doing the re-running. We counted the public listing on 8 December. We are not reporting
-what any reproduction found, and we have not confirmed how the collection relates to the conference;
-Hugging Face does not mark the organisation as verified.
+The names and tags suggest records of attempts to re-run NeurIPS 2026 papers, many of them logs of an
+AI agent doing the re-running. That is a reading of names, not of contents. We counted the public
+listing on 8 December. We have not confirmed who runs the organisation or how it relates to the
+conference, and Hugging Face does not mark it as verified, so we are not calling it part of NeurIPS. We
+are not reporting what any reproduction found.
 
-What makes it worth a paragraph is the kind of object being published. It is the record of an evaluation,
+What makes it worth a paragraph is the kind of object the names describe: the record of an evaluation,
 with its steps, and not a paper describing one. That is the object this note keeps asking after.
 
 One of the two papers that does appear in both places, *AgentAbstain: Do LLM Agents Know When Not to
