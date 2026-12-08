@@ -172,6 +172,22 @@ rooms we would go to for this question. All are listed 8:00 to 17:00 AEDT; confi
 This is our selection by title, from the Sydney site only. Paris and Atlanta run their own workshops,
 and we have not read these workshops' papers beyond the lists described above.
 
+### A map of the Sydney workshop floor
+
+Four themes, counted by a word in the workshop's title ("agent", "world model", "robot", "embodied"
+or "physical AI", "interpret"). Of the 48 Sydney workshops:
+
+| Theme | Workshops | Titles (Fri 11 / Sat 12) |
+|---|---|---|
+| Agents | 12 | **Fri:** Managing Agents that Manage Agents; AgenticOS; The Third Workshop on Agents in the Wild; Physical Understanding for Decision-Making; Agentic AI for Biological Discovery; Agentic AI Benchmark and Application for Enterprise Tasks. **Sat:** Real-Time Conversational Agents; PTA; Continual Learning in the Era of Foundation Models and Embodied Agents; Interpreting Agent Behavior (IAB); Who Verifies the Agents? Toward Reliable Agent Development; The Third Workshop on GenAI for Health. |
+| World models | 4 | **Fri:** Foundation Models for Temporal Systems; World Models in Physical AI; Robot Learning with World Models. **Sat:** Continual World Models. |
+| Robots and embodiment | 6 | **Fri:** NEmo: Neuro-Symbolic Embodied Intelligence; World Models in Physical AI; Robot Learning with World Models. **Sat:** 2nd Embodied Spatial Reasoning (ESR) Workshop; Continual Learning in the Era of Foundation Models and Embodied Agents; 8th Robot Learning Workshop: Is Physical AI Going Zero-Shot? |
+| Interpretability | 3 | **Fri:** Interpretability as a Science. **Sat:** XAI4science; Interpreting Agent Behavior (IAB). |
+
+A workshop can sit in more than one row, and a title word is a crude sorter: a workshop about agents
+that does not say so in its name is not counted. A quarter of the Sydney workshops name agents in the
+title. That is a count of titles, not of papers or of attendance.
+
 ## Heard in the hall
 
 **Observation, not measurement.** These are things attendees are talking about this week. We have not
