@@ -3,12 +3,14 @@ title: "NeurIPS 2026 is checking its own rulers. A lot of that work is not in th
 date: 2026-12-08
 author: Adrian Wedd
 tags: [neurips-2026, evaluation, measurement, grading, workshops, negative-results, conference]
-description: "A field note from the conference week. The claim we arrived with already belongs to the programme, what is left for us is narrower, and two workshops we checked sit almost entirely outside the 9,111-paper list everyone counts."
+description: "A field note from the conference week. The claim we arrived with already belongs to the programme, what is left for us is narrower, and the workshops we could check sit almost entirely outside the 9,111-paper list everyone counts."
 image: "https://failurefirst.org/og/flagship/neurips-hub.png"
 ---
 
 *A field note written on Tuesday 8 December, during the conference. It will be corrected in place if the
-evidence moves. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
+evidence moves. **Corrected the same day:** the first version said the official index lists 48 workshops
+and that we had checked two. Forty-eight is the Sydney site alone; there are 102. The workshop section
+now uses lists from 48 workshops, after checking how many extracted lines were real titles. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
 
 We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
 while really being a property of whatever did the scoring.
@@ -81,18 +83,35 @@ Our reading this week is built on the main paper list: 9,111 papers. We hold som
 them and body text for 6,096. For 2,992 we have only the abstract, and 23 we could not represent at all.
 So "9,111" is the size of the list, not the number of papers we have read.
 
-It is also not the conference. The official index lists 48 workshops, and workshop papers are not rows
-in the main paper list. We checked the two workshops whose accepted papers we could enumerate:
+It is also not the conference. NeurIPS 2026 lists 102 workshops across its three sites: 48 in Sydney,
+28 in Paris and 26 in Atlanta. Workshop papers are not rows in the main paper list, and the official
+workshop pages do not show their accepted papers without a login. So we went to the workshops' own
+websites.
 
+For 48 workshops we could extract a list. Here the instrument needs checking before the result, because
+our first figure for this was wrong in an instructive way. The extraction produced 2,198 lines, and only
+22 of them exactly match a title on the main list. That looks like 99% of workshop papers sitting
+outside the proceedings.
+
+Then we read a random 150 of those lines. Sixty-seven were not paper titles at all. They were speaker
+names, affiliations, room notices and topic headings that the extraction had swept up. On that sample
+the real count is about 1,200 titles (roughly 1,000 to 1,400; one reader, by eye). The debris could
+never match a paper, so it had been counted as work "outside the corpus" and had pushed the share toward
+100.
+
+What survives the check:
+
+- **22 exact title matches**, against roughly 1,200 workshop titles from 48 workshops. About 2%.
+- **40 of those 48 workshops share no title with the main list at all.**
 - **I Can't Believe It's Not Better: Failure Modes of AI in Biology** lists five spotlight papers, all
   reporting things that did not work. None of the five is in the 9,111.
 - **Agents in the Wild: Safety, Security, and Beyond** announces two poster sessions of 85 and 86
-  papers. We parsed 173 titles from its page (two wrap across lines) and matched them exactly against
-  the main list. Two matched.
+  papers. Two of its titles match.
 
-That is two workshops of 48. We have not enumerated the other 46 and make no claim about them. But in
-the two we could check, the negative results and the agent-safety work were almost entirely outside the
-list that every "what NeurIPS 2026 says" summary, ours included, is built on.
+Exact matching undercounts overlap, since a paper retitled between workshop and main track is missed.
+And 54 of the 102 workshops published no list we could reach, so we make no claim about them. But where
+we could look, the negative results and the agent-safety work were almost entirely outside the list
+that every "what NeurIPS 2026 says" summary, ours included, is built on.
 
 One of the two papers that does appear in both places, *AgentAbstain: Do LLM Agents Know When Not to
 Act?*, pairs every should-act task with a should-abstain twin. That is a stronger design than the
@@ -121,7 +140,7 @@ open is a ruler nobody outside can check.
 ## What we do not know
 
 - Whether the evaluation work on stage reflects the field or the programme committee.
-- What is in the other 46 workshops.
+- What is in the 54 workshops whose accepted papers we could not reach.
 - How often a judge is handed something other than a reply in pipelines that are not ours. We have one
   small file and no basis for a rate.
 - Whether any of the hallway themes survive being counted.
@@ -130,5 +149,5 @@ The question we are carrying to the next poster is the one the hub ends on: is t
 still the thing that was meant to be measured?
 
 *Sources: the official NeurIPS 2026 programme and workshop index as archived on 8 December; workshop
-accepted-paper lists from each workshop's own site; RISE (NeurIPS 2026), Table 3; our own benign-baseline
+accepted-paper lists from 48 workshops' own sites, with a hand-checked sample of 150 extracted lines; RISE (NeurIPS 2026), Table 3; our own benign-baseline
 file of 44 graded rows. Paper titles are quoted as listed. We name papers, not people.*
