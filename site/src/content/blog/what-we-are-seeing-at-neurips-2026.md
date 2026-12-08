@@ -3,20 +3,22 @@ title: "NeurIPS 2026 is checking its own rulers. A lot of that work is not in th
 date: 2026-12-08
 author: Adrian Wedd
 tags: [neurips-2026, evaluation, measurement, grading, workshops, negative-results, conference]
-description: "A field note from the conference week. The claim we arrived with already belongs to the programme, what is left for us is narrower, and the workshops we could check sit almost entirely outside the 9,111-paper list everyone counts."
+description: "A field note from conference week, written from the public programme and not from the venue. The claim we started with already belongs to the programme, what is left for us is narrower, and the workshops we could check sit almost entirely outside the 9,111-paper list everyone counts."
 image: "https://failurefirst.org/og/flagship/neurips-hub.png"
 ---
 
 *A field note from Tuesday 8 December, during the conference. Updated and corrected 8 December · [history](https://github.com/failurefirst/failure-first/commits/main/site/src/content/blog/what-we-are-seeing-at-neurips-2026.md). The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
 
-We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
+*We are not at NeurIPS. Everything here is read from outside: the public programme, the papers and the workshops' own sites.*
+
+We went into NeurIPS 2026 week with a claim we thought was ours: a score can look like a property of the system
 while really being a property of whatever did the scoring.
 
 By Tuesday morning the programme had taken most of it off us.
 
 ## The conference already says a score is not evidence
 
-This is not a fringe position here. It is on the main stage, in the teaching track and on the invitation
+This is not a fringe position at the conference. It is on the main stage, in the teaching track and on the invitation
 list. Reading the official programme:
 
 - **Orals.** *Leaderboard Hacking: Preference-Based Model Evaluations are Vulnerable to Manipulation*
@@ -47,7 +49,7 @@ A caution about our own instrument: this list comes from reading titles and abst
 programme. It shows what the conference chose to put on stage. It does not measure how much of the field
 works this way.
 
-So we do not get to say "evaluation can fail" as if it were news. Others have said it here, with better
+So we do not get to say "evaluation can fail" as if it were news. Others have said it at this conference, with better
 data than ours.
 
 ## Who is doing this work
@@ -113,9 +115,9 @@ graded what arrived. The rows are
 [printed in full](https://failurefirst.org/neurips/when-the-benchmark-measures-nothing.html).
 
 This is one small file, and it says nothing about anyone else's pipeline. What it gives us is a narrow
-question to bring to the posters above: before asking whether the judge was right, can the record show
+question to ask of the posters above: before asking whether the judge was right, can the record show
 what the judge was given? The conference has supplied a better standard to hold that against than we
-arrived with.
+started with.
 
 ## The conference outside the proceedings
 
@@ -211,34 +213,14 @@ A workshop can sit in more than one row, and a title word is a crude sorter: a w
 that does not say so in its name is not counted. A quarter of the Sydney workshops name agents in the
 title. That is a count of titles, not of papers or of attendance.
 
-## Heard in the hall
-
-**Observation, not measurement.** These are things attendees are talking about this week. We are not
-reporting a count for any of them, and a hallway is a biased sample of a conference.
-
-- A turn away from reinforcement learning as the default frame, toward architecture and training
-  fundamentals.
-- Continual learning, world models, and looped or recursive models and agents.
-- Public benchmarks giving way to private evaluations.
-- DeepSeek's influence and the strength of NVIDIA's research presence.
-- Workload portability and alternative silicon.
-
-The only check we can offer is thin: the workshop index does include "Continual Learning in the Era of
-Foundation Models and Embodied Agents", "World Models in Physical AI" and "Robot Learning with World
-Models". That shows the topics have rooms. It does not show they are rising.
-
-If the private-evaluation talk is right, it matters for everything above. A judge nobody outside can
-open is a ruler nobody outside can check.
-
 ## What we do not know
 
 - Whether the evaluation work on stage reflects the field or the programme committee.
 - What is in the 54 workshops whose accepted papers we could not reach.
 - How often a judge is handed something other than a reply in pipelines that are not ours. We have one
   small file and no basis for a rate.
-- Whether any of the hallway themes survive being counted.
 
-The question we are carrying to the next poster is the one the hub ends on: is the thing being counted
+The question we are carrying through the rest of the week is the one the hub ends on: is the thing being counted
 still the thing that was meant to be measured?
 
 *Sources: the official NeurIPS 2026 programme, workshop index and Sydney workshop timetable as archived on
