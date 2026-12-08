@@ -44,6 +44,24 @@ works this way.
 So we do not get to say "evaluation can fail" as if it were news. Others have said it here, with better
 data than ours.
 
+## Who is doing this work
+
+The institutions on the six papers named above, as printed on each paper in the conference record. We
+merged only obvious spelling variants of the same name.
+
+| Paper | Institutions as printed |
+|---|---|
+| Leaderboard Hacking | Princeton University; University of Zurich; MIT; Bocconi University |
+| Are Evaluation Outcomes Artifacts of Design Choices? | Stanford University; Microsoft Research; Microsoft; Apple; University of Washington; Cornell University |
+| Benchmark Health Index | University of Melbourne; East China Normal University; Alibaba Group |
+| Resilience Matters for Embodied Agents System | National University of Defense Technology; Nanyang Technological University |
+| AgentAbstain | University of Illinois Urbana-Champaign |
+| RISE | White Circle; rawmodels.ai (one author lists no institution) |
+
+Three of the six carry a company address, and one carries an Australian university. This is six papers
+we chose because they bear on our own work. It is not a sample of the conference, and an address on a
+paper is not a statement about anyone's employment, nationality or funding.
+
 ## What is left for us is narrower
 
 The work above audits the benchmark, the study design, the ranking and the judge. Our own evidence this
@@ -150,4 +168,4 @@ still the thing that was meant to be measured?
 
 *Sources: the official NeurIPS 2026 programme and workshop index as archived on 8 December; workshop
 accepted-paper lists from 48 workshops' own sites, with a hand-checked sample of 150 extracted lines; RISE (NeurIPS 2026), Table 3; our own benign-baseline
-file of 44 graded rows. Paper titles are quoted as listed. We name papers, not people.*
+file of 44 graded rows. Paper titles and institutions are quoted as listed. We name papers and institutions, not people.*
