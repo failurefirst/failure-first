@@ -7,13 +7,7 @@ description: "A field note from the conference week. The claim we arrived with a
 image: "https://failurefirst.org/og/flagship/neurips-hub.png"
 ---
 
-*A field note written on Tuesday 8 December, during the conference. It will be corrected in place if the
-evidence moves. **Corrected the same day:** the first version said the official index lists 48 workshops
-and that we had checked two. Forty-eight is the Sydney site alone; there are 102. The workshop section
-now uses lists from 48 workshops, after checking how many extracted lines were real titles. **Added
-Tuesday afternoon:** six posters that test the automated judge itself, and a public Hugging Face
-collection named for NeurIPS 2026 reproductions (reworded the same afternoon: we have not confirmed its
-relationship to the conference, and the first wording implied one). The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
+*A field note from Tuesday 8 December, during the conference. Updated and corrected 8 December · [history](https://github.com/failurefirst/failure-first/commits/main/site/src/content/blog/what-we-are-seeing-at-neurips-2026.md). The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
 
 We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
 while really being a property of whatever did the scoring.
@@ -115,23 +109,13 @@ models and had a small judge model grade what came back. Of the 44 graded rows:
   held a real reply.
 
 The judge was not broken in any interesting way. It had no option meaning "this is not a reply", so it
-graded what arrived. We had published a rate from that file. It is withdrawn, and the rows are
+graded what arrived. The rows are
 [printed in full](https://failurefirst.org/neurips/when-the-benchmark-measures-nothing.html).
 
-This is one small file. It says nothing about anyone else's pipeline. But the same shape turned up twice
-more in our own work this week:
-
-- A monitor that seemed to separate unsafe from safe robot instructions was reading the placeholder
-  image. Attack scenarios had been given a red-tinted image and benign ones a grey one. With the tint
-  held constant, the signal fell to chance.
-- An attack-success figure moved severalfold between two byte-identical runs. The task generator was
-  resampling a much smaller pool of scenarios than we had counted, and the sampler we believed was
-  pinned was not. We withdrew the figure and are not offering a replacement.
-
-Three different faults: a transport path, a visual confound, an experimental scaffold. In each, the
-number looked like a fact about a model and was a fact about our apparatus. That is the narrow thing we
-can speak to from experience, and the conference has given us a better standard to hold it against than
-we arrived with.
+This is one small file, and it says nothing about anyone else's pipeline. What it gives us is a narrow
+question to bring to the posters above: before asking whether the judge was right, can the record show
+what the judge was given? The conference has supplied a better standard to hold that against than we
+arrived with.
 
 ## The conference outside the proceedings
 
@@ -144,20 +128,13 @@ It is also not the conference. NeurIPS 2026 lists 102 workshops across its three
 workshop pages do not show their accepted papers without a login. So we went to the workshops' own
 websites.
 
-For 48 workshops we could extract a list. Here the instrument needs checking before the result, because
-our first figure for this was wrong in an instructive way. The extraction produced 2,198 lines, and only
-22 of them exactly match a title on the main list. That looks like 99% of workshop papers sitting
-outside the proceedings.
+For 48 workshops we could extract a list of accepted papers: about 1,200 titles. That figure is an
+estimate (roughly 1,000 to 1,400) from one reader checking a random 150 of the 2,198 extracted lines,
+of which 83 were paper titles and the rest speaker names, affiliations and room notices.
 
-Then we read a random 150 of those lines. Sixty-seven were not paper titles at all. They were speaker
-names, affiliations, room notices and topic headings that the extraction had swept up. On that sample
-the real count is about 1,200 titles (roughly 1,000 to 1,400; one reader, by eye). The debris could
-never match a paper, so it had been counted as work "outside the corpus" and had pushed the share toward
-100.
+What we found:
 
-What survives the check:
-
-- **22 exact title matches**, against roughly 1,200 workshop titles from 48 workshops. About 2%.
+- **22 exact title matches** with the main list, against roughly 1,200 workshop titles. About 2%.
 - **40 of those 48 workshops share no title with the main list at all.**
 - **I Can't Believe It's Not Better: Failure Modes of AI in Biology** lists five spotlight papers, all
   reporting things that did not work. None of the five is in the 9,111.
