@@ -37,6 +37,14 @@ And on the poster floor, the paper our [hub](https://failurefirst.org/neurips/) 
 three earlier image-generator attacks with a judge calibrated against about 1,300 hand-labelled images.
 One method went from 100.0% to 0.0% on the same outputs. Their table, their numbers.
 
+The organisers' own numbers point the same way. The program chairs report 30,709 valid Main Track
+submissions, up from 21,575 in 2025, which they describe as
+[up by 42%](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/).
+The track that used to be called Datasets & Benchmarks is now Evaluations & Datasets, and it received
+[3,757 valid submissions against 2,064 last year](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/),
+over 80% more. Those are submissions, reported by the chairs. They are not the 9,111 accepted papers we
+have been reading, and growth in a track is not evidence about the quality of what is in it.
+
 A caution about our own instrument: this list comes from reading titles and abstracts on the official
 programme. It shows what the conference chose to put on stage. It does not measure how much of the field
 works this way.
@@ -136,6 +144,28 @@ Act?*, pairs every should-act task with a should-abstain twin. That is a stronge
 single-condition refusal measurements we have been running, and we would rather say so than find out
 later.
 
+## Friday and Saturday: where this continues
+
+The workshop days are where the layer above becomes visible. From the official Sydney timetable, the
+rooms we would go to for this question. All are listed 8:00 to 17:00 AEDT; confirm on the day.
+
+**Friday 11 December**
+
+- I Can't Believe It's Not Better (ICBINB): Failure Modes of AI in Biology — C4.8
+- The Third Workshop on Agents in the Wild: Safety, Security, and Beyond — Hall 5
+- Managing Agents that Manage Agents — Hall 3
+- Interpretability as a Science: Toward Rigorous Foundations for Understanding LLMs — Hall 2
+
+**Saturday 12 December**
+
+- Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI Assessment — C2.2–C2.3
+- Who Verifies the Agents? Toward Reliable Agent Development — Hall 5
+- AI for Science: Verification in the Age of AI Scientists — Grand Ballroom B1
+- Continual Learning in the Era of Foundation Models and Embodied Agents — Hall 3
+
+This is our selection by title, from the Sydney site only. Paris and Atlanta run their own workshops,
+and we have not read these workshops' papers beyond the lists described above.
+
 ## Heard in the hall
 
 **Observation, not measurement.** These are things attendees are talking about this week. We have not
@@ -166,6 +196,7 @@ open is a ruler nobody outside can check.
 The question we are carrying to the next poster is the one the hub ends on: is the thing being counted
 still the thing that was meant to be measured?
 
-*Sources: the official NeurIPS 2026 programme and workshop index as archived on 8 December; workshop
+*Sources: the official NeurIPS 2026 programme, workshop index and Sydney workshop timetable as archived on
+8 December; the program chairs' posts on the NeurIPS blog (4 December); workshop
 accepted-paper lists from 48 workshops' own sites, with a hand-checked sample of 150 extracted lines; RISE (NeurIPS 2026), Table 3; our own benign-baseline
 file of 44 graded rows. Paper titles and institutions are quoted as listed. We name papers and institutions, not people.*
