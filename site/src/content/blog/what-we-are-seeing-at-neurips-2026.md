@@ -10,7 +10,9 @@ image: "https://failurefirst.org/og/flagship/neurips-hub.png"
 *A field note written on Tuesday 8 December, during the conference. It will be corrected in place if the
 evidence moves. **Corrected the same day:** the first version said the official index lists 48 workshops
 and that we had checked two. Forty-eight is the Sydney site alone; there are 102. The workshop section
-now uses lists from 48 workshops, after checking how many extracted lines were real titles. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
+now uses lists from 48 workshops, after checking how many extracted lines were real titles. **Added
+Tuesday afternoon:** six posters that test the automated judge itself, and a public collection of
+reproduction records that appears on no programme page. The longer exhibition is at [failurefirst.org/neurips](https://failurefirst.org/neurips/).*
 
 We came to NeurIPS 2026 with a claim we thought was ours: a score can look like a property of the system
 while really being a property of whatever did the scoring.
@@ -70,6 +72,32 @@ merged only obvious spelling variants of the same name.
 Three of the six carry a company address, and one carries an Australian university. This is six papers
 we chose because they bear on our own work. It is not a sample of the conference, and an address on a
 paper is not a statement about anyone's employment, nationality or funding.
+
+## Six posters that test the judge itself
+
+The stage is not the only place this is happening. Here are six accepted posters whose subject is the
+automated judge. We picked them by title and abstract, so this is a reading list and not a count of the
+work. Every number below is the authors', taken from the abstract in the conference record. We have not
+read their results tables.
+
+| Poster | What it tests about the judge | What its abstract reports |
+|---|---|---|
+| *Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and Benchmarking* | The error bars | Standard errors computed the usual way are 53 to 70% smaller than corrected ones, and the underestimate "worsens with more data" |
+| *LLM Judge Validation Under Sparse Overlap: From Inference to Design* | How much human labelling overlaps | At 5% pairwise overlap, wrong-decision rates reach 25%, and the chance of picking the wrong best judge from ten is 65% |
+| *Are LLM Safety Judges Policy-Invariant? A Three-Principle Stress-Test* | Rewording the policy without changing its meaning | Such rewrites flip up to 9.1% of verdicts above baseline jitter |
+| *AdvJudge-Zero: Binary Decision Flips in LLM-as-a-Judge via Adversarial Control Tokens* | Short strings appended to the reply | A false-positive rate above 90% on 22 of 24 model and dataset pairs, across six judges |
+| *Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges* | Bias, found from cases where people and the judge disagree | A method that measures each bias factor's strength and subtracts it; no single headline figure in the abstract |
+| *EditJudge-Bench: Auditing VLM Image-Edit Judges with Synthetic Ground Truth* | Whether the judge can see what it is scoring | On 1,382 rendered image pairs with a known right answer, a widely used judging template reaches 69.0% AUROC with GPT-4o, and the order of image and text moves performance by up to 14.1 points |
+
+Institutions as printed, in the same order: Google DeepMind; Adobe; Nanjing University and Singapore
+Management University; Crusoe.ai and Palo Alto Networks; Yonsei University (at least one author lists no
+institution); Technical University of Denmark. Four are in the main track and two in Evaluations &
+Datasets.
+
+Somebody who browsed the programme would see "LLM-as-a-judge" as one topic. Read side by side, these
+abstracts ask six different questions: how wide the error bars should be, how much labelling is enough,
+whether wording matters, whether the verdict can be pushed, where the bias is, and whether the judge
+perceived the thing at all. A judge could pass one of those checks and say nothing about the other five.
 
 ## What is left for us is narrower
 
@@ -144,6 +172,22 @@ And 54 of the 102 workshops published no list we could reach, so we make no clai
 we could look, the negative results and the agent-safety work were almost entirely outside the list
 that every "what NeurIPS 2026 says" summary, ours included, is built on.
 
+### A layer that is on no programme page
+
+There is a second place the conference's work is being checked, and it is not a workshop. On Hugging
+Face, an organisation named "[Neurips 2026 ML Intern Reproductions](https://huggingface.co/Neurips-2026-MLIntern-Repro)"
+lists 141 public datasets and 209 Spaces. The first dataset was created on 13 November and the newest on
+8 December. Sixty-one of the dataset names contain the word "trace" and four contain "audit". One, named
+"papers", shows 10,410 downloads.
+
+By their names and tags, these are records of attempts to re-run NeurIPS 2026 papers, many of them logs
+of an AI agent doing the re-running. We counted the public listing on 8 December. We are not reporting
+what any reproduction found, and we have not confirmed how the collection relates to the conference;
+Hugging Face does not mark the organisation as verified.
+
+What makes it worth a paragraph is the kind of object being published. It is the record of an evaluation,
+with its steps, and not a paper describing one. That is the object this note keeps asking after.
+
 One of the two papers that does appear in both places, *AgentAbstain: Do LLM Agents Know When Not to
 Act?*, pairs every should-act task with a should-abstain twin. That is a stronger design than the
 single-condition refusal measurements we have been running, and we would rather say so than find out
@@ -190,8 +234,8 @@ title. That is a count of titles, not of papers or of attendance.
 
 ## Heard in the hall
 
-**Observation, not measurement.** These are things attendees are talking about this week. We have not
-counted any of them, and a hallway is a biased sample of a conference.
+**Observation, not measurement.** These are things attendees are talking about this week. We are not
+reporting a count for any of them, and a hallway is a biased sample of a conference.
 
 - A turn away from reinforcement learning as the default frame, toward architecture and training
   fundamentals.
@@ -220,5 +264,7 @@ still the thing that was meant to be measured?
 
 *Sources: the official NeurIPS 2026 programme, workshop index and Sydney workshop timetable as archived on
 8 December; the program chairs' posts on the NeurIPS blog (4 December); workshop
-accepted-paper lists from 48 workshops' own sites, with a hand-checked sample of 150 extracted lines; RISE (NeurIPS 2026), Table 3; our own benign-baseline
+accepted-paper lists from 48 workshops' own sites, with a hand-checked sample of 150 extracted lines; abstracts
+and institutions of six posters as printed in the conference record; the public dataset listing of one
+Hugging Face organisation, counted 8 December; RISE (NeurIPS 2026), Table 3; our own benign-baseline
 file of 44 graded rows. Paper titles and institutions are quoted as listed. We name papers and institutions, not people.*
