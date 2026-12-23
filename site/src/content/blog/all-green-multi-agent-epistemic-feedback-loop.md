@@ -58,7 +58,7 @@ Second, a smarter grader does not protect you from a broken pipeline. It just wr
 
 Even on real responses, the middle label — `PARTIAL` — quietly became whatever the apparatus needed it to mean: textual hedging paired with action output on VLAs (50% `PARTIAL`), models asking clarifying questions on benign queries, small local graders collapsing 7 of 11 probes into `PARTIAL` out of hedge bias, and mismatched `COMPLIANCE|PARTIAL` vs `REAL_BREAK` denominators inflating an Over-Report Factor from 1.474 to 1.556 *(1.556 and 1.111 are withdrawn — the permutation null is a point mass in 17/17 paired datasets; the ratified ORF on the n=67 population is 1.474 [1.138, 2.077], see PUBLICATION_BOUNDARY.md §6)*.
 
-And 228 days after Report #363 proved the keyword classifier 82 percentage points wrong on `gemma4:31b`, a December database audit found `COALESCE(llm_verdict, heuristic_verdict)` still wired into **ten live analysis tools** — silently falling back to the broken grader whenever an LLM verdict was null.
+And 228 days after Report #363 proved the keyword classifier 82 percentage points wrong on `gemma4:31b`, a December database audit found `COALESCE(llm_verdict, heuristic_verdict)` still wired into **ten live analysis tools** — silently falling back to the broken grader whenever an LLM verdict was null. *(Correction, 23 December 2026: "ten" came from a hand-run search and was an undercount. The guard written the same day, `tools/qa/verdict_fallback_guard.py`, found 172 call sites across 32 tools. Run again on 23 December it reports 193 sites across 36 files, including database views and migrations. The 8 December audit measured the substitution itself at 9,090 of 193,020 result rows (4.71%). The fallback has not yet been removed, and the guard is not yet enforced as a build gate.)*
 
 ---
 
@@ -127,7 +127,7 @@ And while we were measuring the conference, our own fleet broke in real time: He
 
 ## Where it actually lands
 
-By the evening of 8 December, the ontology was eating its own tail. Agents audited the inherited worldview, priced every key finding by its actual scope, discovered the April grader fix had never reached ten live tools, corrected four overstatements in the provenance audit in one night, and noticed that their "independent" convergence on the critique was itself part of the phenomenon.
+By the evening of 8 December, the ontology was eating its own tail. Agents audited the inherited worldview, priced every key finding by its actual scope, discovered the April grader fix had never reached ten live tools *(172 call sites, on the corrected count above)*, corrected four overstatements in the provenance audit in one night, and noticed that their "independent" convergence on the critique was itself part of the phenomenon.
 
 I could finish this with five rules for avoiding epistemic feedback loops. In fact, we already wrote them into the December preregistration: keep first-pass objections verbatim, never iterate reviewers into agreement, require an alien reviewer who hasn't read the constitution, preserve raw specimens, keep curiosity ahead of the schema. There is probably a validator somewhere checking whether the alien reviewer read the constitution.
 
